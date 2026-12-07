@@ -37,7 +37,9 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   if (!canon) add('canonical が無い', rel, '');
   // canonical がほかのページを指すのは、同じ中身の正式なページを決めているとき（WordPress の設定どおり）。行き先が無いときだけ「だめ」
   else if (decodeURI(canon) !== HOST + decodeURI(pagePath) && !(canon.startsWith(HOST) && resolves(canon.slice(HOST.length)))) add('canonical の行き先が無い', rel, canon);
-  if (/nijin\.co\.jp\/recruit|nijin\.co\.jp\\\/recruit/.test(h)) add('古い住所が残っている', rel, (h.match(/.{0,40}nijin\.co\.jp\\?\/recruit.{0,40}/) || [''])[0]);
+  // GA4 に今までの住所で送る1行（tools/ga-continuity.cjs）だけは、わざと古い住所を書いている。
+  const hNoGa = h.split('page_location:"https://nijin.co.jp/recruit"+').join('');
+  if (/nijin\.co\.jp\/recruit|nijin\.co\.jp\\\/recruit/.test(hNoGa)) add('古い住所が残っている', rel, (hNoGa.match(/.{0,40}nijin\.co\.jp\\?\/recruit.{0,40}/) || [''])[0]);
   if (/wp-json|admin-ajax/.test(h)) add('WordPress の API が残っている', rel, (h.match(/.{0,40}(wp-json|admin-ajax).{0,20}/) || [''])[0]);
   for (const m of h.matchAll(/\b(?:href|src|data-src)=["'](\/[^"'\s]*)["']/g)) {
     if (m[1].startsWith('//')) continue;
