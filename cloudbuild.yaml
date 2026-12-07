@@ -32,7 +32,7 @@ steps:
         gcloud run deploy nijin-recruit-site \
           --image=asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/recruit-site:${_TAG} \
           --region=asia-northeast1 --platform=managed \
-          --port=8080 --cpu=1 --memory=256Mi --concurrency=200 \
+          --port=8080 --cpu=1 --memory=1Gi --concurrency=200 \
           --min-instances=0 --max-instances=5 \
           --revision-suffix=${_TAG} $extra
 images:
