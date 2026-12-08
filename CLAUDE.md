@@ -33,3 +33,8 @@
 2. PR ごとに確認用のページ（Cloud Run のタグ付きの住所）ができる
 3. 採用のリーダーが確認用のページを見て、PR を承認してマージ
 4. main に入ると、自動で recruit.nijin.co.jp に出る
+
+## 記事の CTA（2026-12-08 校長）
+- 日本語の記事の CTA は「上・中・下の3つ」にそろえています（`.nj-cta3`）。記事を足したり直したりしたら `node tools/cta3.cjs` を走らせてください（何度走らせても同じ結果になります）。記事の中に自分で CTA を書き足さない。
+- 見た目は `site/assets/nj-cta3.css`、計測は `site/assets/nj-cta3.js`。GA4 に `cta_view_top/mid/bottom`（見られた）と `cta_click_top/mid/bottom`（押された）が届きます。応募の `utm_content` は `<スラッグ>-cta-top/mid/bottom`。
+- 文に、インタビューに無い言葉を「」で作って入れない。数字や「〜が多数」は、募集ページに書いてあることだけ。

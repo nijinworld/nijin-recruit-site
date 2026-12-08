@@ -1,0 +1,41 @@
+/* 記事の CTA（上・中・下の3つ）。tools/cta3.cjs が全記事に入れる。2026-12-08 */
+.nj-cta3{--nj-red:#fc3131;--nj-navy:#1f2a44;box-sizing:border-box;margin:32px 0;border-radius:18px;overflow:hidden;font-feature-settings:"palt";line-height:1.7}
+.nj-cta3 *{box-sizing:border-box}
+.nj-cta3 p{margin:0}
+.nj-cta3__eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--nj-red);color:#fff}
+.nj-cta3__title{margin:10px 0 6px!important;font-size:20px;font-weight:800;line-height:1.5;color:var(--nj-navy)}
+.nj-cta3__text{font-size:14px;color:#4a5365}
+.nj-cta3__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.nj-cta3 a.nj-cta3__btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--nj-red);color:#fff!important;font-weight:800;font-size:16px;text-decoration:none!important;box-shadow:0 6px 16px rgba(252,49,49,.28);transition:transform .15s,box-shadow .15s}
+.nj-cta3 a.nj-cta3__btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(252,49,49,.35)}
+.nj-cta3 a.nj-cta3__btn--sub{background:#fff;color:var(--nj-navy)!important;border:2px solid var(--nj-navy);box-shadow:none}
+.nj-cta3__note{margin-top:8px!important;font-size:12px;color:#7a8296}
+.nj-cta3__img{display:block;width:100%;height:100%;object-fit:cover;margin:0!important;border-radius:0!important}
+/* 上：写真つきの横長カード */
+.nj-cta3--top{display:flex;flex-wrap:wrap;background:#fff;border:2px solid #ffd9d9;box-shadow:0 8px 24px rgba(31,42,68,.08)}
+.nj-cta3--top .nj-cta3__media{flex:1 1 220px;min-height:170px;max-height:260px}
+.nj-cta3--top .nj-cta3__body{flex:2 1 300px;padding:20px 22px}
+/* 中：働く人の声 */
+.nj-cta3--mid{display:flex;flex-wrap:wrap;background:linear-gradient(135deg,#fff4ec 0%,#fff 60%);border:1px solid #f3dccd}
+.nj-cta3--mid .nj-cta3__media{flex:0 1 260px;min-height:200px}
+.nj-cta3--mid .nj-cta3__body{flex:1 1 300px;padding:22px 24px}
+/* 下：写真の上に重ねた大きな帯 */
+.nj-cta3--bottom{position:relative;color:#fff;text-align:center;background:#1f2a44}
+.nj-cta3--bottom .nj-cta3__media{position:absolute;inset:0}
+.nj-cta3--bottom .nj-cta3__media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,42,68,.55) 0%,rgba(31,42,68,.88) 70%)}
+.nj-cta3--bottom .nj-cta3__body{position:relative;padding:44px 22px 36px}
+.nj-cta3--bottom .nj-cta3__title{font-size:24px;color:#fff}
+.nj-cta3--bottom .nj-cta3__text{max-width:620px;margin:0 auto;color:#eef1f7}
+.nj-cta3--bottom .nj-cta3__btns{justify-content:center}
+.nj-cta3--bottom a.nj-cta3__btn{min-width:240px;font-size:17px}
+.nj-cta3--bottom a.nj-cta3__btn--sub{background:transparent;color:#fff!important;border-color:#fff}
+.nj-cta3--bottom .nj-cta3__note{color:#d5dbe8}
+.nj-cta3__points{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0;padding:0!important;list-style:none!important}
+.nj-cta3__points li{margin:0!important;padding:4px 12px!important;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:700}
+.nj-cta3__points li:before{display:none!important}
+@media (max-width:600px){
+  .nj-cta3__title{font-size:18px}
+  .nj-cta3--bottom .nj-cta3__title{font-size:20px}
+  .nj-cta3 a.nj-cta3__btn{width:100%}
+  .nj-cta3--top .nj-cta3__media{max-height:180px}
+}
