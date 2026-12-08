@@ -79,6 +79,7 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
   run('gen-lang-pages.cjs', []);
   run('ga-continuity.cjs', []);
   run('cta-2612.cjs', []); // 記事の CTA を上・中・下の3つにそろえる（WordPress から来た古い CTA を入れかえる）
+  run('after-sync-zz-jugyoterrace-host.cjs', []); // 授業てらすの古い住所 jugyoterrace.nijin.co.jp を jugyoterrace.com に（2026-12-08 の引っ越し）
   fs.rmSync(tmp, { recursive: true, force: true });
   run('check-site.cjs', []);
 })().catch(e => { console.error('止めました：', e.message); process.exit(1); });
