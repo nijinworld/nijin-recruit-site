@@ -49,12 +49,24 @@ CLAUDE.md の決まりは、ここでも全部守ります。
 - 構造化データ（`application/ld+json`）の `headline`・`description`・`dateModified`、`article:modified_time` を今日の日付（日本時間）に。
 - 記事の上の「更新日」の表示（`c-postTimes__modified`）があれば今日に。無ければ、公開日の横に同じ形で足す。
 - `site/sitemap.xml` のその記事の `<lastmod>` を今日に。
-- 一覧（トップ・カテゴリ）に題名が出ていれば、そこも新しい題名に。
-- `tools/data/rewrites/<日付>-<スラッグ>.json` に記録を1つ足す：
+- **ほかのページ（人気記事の欄・トップやカテゴリの一覧・ほかの記事の「あわせて読みたい」カード）は、この PR では直さない。**
+  題名は約900ページに出ていて、PR が大きくなり、同じ日の PR どうしがぶつかるため。週に1回 `node tools/sync-titles.cjs` でまとめて直す（下の「週に1回」）。
+- `tools/data/rewrites/<日付>-<スラッグ>.json` に記録を1つ足す。`oldTitle`・`newTitle` は `<h1>`（一覧に出る題名）の前と後。説明文を変えたら `oldDescription`・`newDescription` も（`<meta name="description">` の前と後）。sync-titles がこれを使う：
   ```json
-  { "date": "2026-12-08", "slug": "…", "group": "B", "position": 6.4, "impressions": 115255, "clicks": 709, "goal": "A（4位以内）", "mainQuery": "…", "changes": ["題名に「2026年度」を入れた", "FAQ を4問足した"] }
+  { "date": "2026-12-08", "slug": "…", "group": "B", "position": 6.4, "impressions": 115255, "clicks": 709, "goal": "A（4位以内）", "mainQuery": "…",
+    "oldTitle": "…", "newTitle": "…", "oldDescription": "…", "newDescription": "…",
+    "changes": ["題名に「2026年度」を入れた", "FAQ を4問足した"] }
   ```
+- リライトの PR で変わるファイルは、**その記事・`site/sitemap.xml`・記録ファイルの3つだけ**。
 - 最後に `node tools/check-site.cjs` で「だめ 0件」を確かめる。
+
+## 週に1回（月曜の朝）：一覧の題名をまとめて直す
+1. main から新しいブランチを作り、`node tools/sync-titles.cjs` を動かす（マージ済みのリライトの題名が、ほかのページに写る）。
+2. `node tools/check-site.cjs` で「だめ 0件」。変わったページが0なら PR は出さない。
+3. PR の題名は `一覧の題名をまとめて新しくする（<日付>）`。本文に、どの記事の題名を何か所置きかえたかを書く。
+
+## 確かめるときに開けるサイト
+この環境（nijin-recruit-site）では、文部科学省・総務省・人事院・内閣官房・個人情報保護委員会・e-Gov法令検索・こども家庭庁・厚生労働省・国会・e-Stat・首相官邸・国税庁・東京都・東京都教育委員会・NIJIN のサイトを、原文で開けます。数字や制度は、検索結果の文だけでなく原文で確かめる。
 
 ## PR
 - **1本の記事＝1つの PR**。題名は `リライト：<スラッグ>（B 6.4位 → A をねらう）` の形。
