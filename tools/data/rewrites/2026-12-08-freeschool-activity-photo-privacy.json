@@ -17,5 +17,9 @@
     "本文に手で書かれていた古い応募の囲み（infocta・recruit-mid・recruit-final）を消し、CTA を cta-2612 の3つだけにした",
     "内部リンク：freeschool-shashin-keisai-doui・nihonban-dbs-juku・futoko-hogosha-mendan-shigoto・tankyuu-chiiki-kyouryoku-irai・freeschool-katsudou-kiroku",
     "更新日の表示を足し、article:modified_time・dateModified・sitemap の lastmod を 2026-12-08 にした"
-  ]
+  ],
+  "oldTitle": "フリースクールの活動写真｜撮影・共有・公開前の4つの確認",
+  "newTitle": "フリースクールの写真とSNS｜個人情報・同意書・投稿前の10項目",
+  "oldDescription": "フリースクールの活動写真を扱う際に、用途、撮影範囲、氏名や持ち物の写り込み、保管と公開の担当を確認します。活動を顔出しせず伝える撮り方、保護者へ用途を説明する例、個人情報保護委員会の資料も紹介します。",
+  "newDescription": "フリースクールの活動写真をSNSやホームページに載せる前に確かめたい10項目を、最初にまとめました。個人情報保護委員会の資料をもとにした写真と個人情報・肖像権の基本、同意書に入れる項目、位置情報（Exif）の消し方、不登校の子ならではの配慮まで整理します。"
 }
