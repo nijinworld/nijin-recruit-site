@@ -103,9 +103,8 @@ function removeOld(h) {
       break;
     }
     const where = /nj-cta-middle|nj-cta3--mid/.test(cls) ? 'mid' : /nj-cta-bottom|x-final|nj-botcta|nj-cta3--bottom/.test(cls) ? 'bottom' : /nj-cta-top|nj-upcta|nj-cta3--top/.test(cls) ? 'top' : 'other';
-    spots.push({ where, at: s });
-    h = h.slice(0, s) + h.slice(e);
-    for (const x of spots) if (x !== spots[spots.length - 1] && x.at > s) x.at -= (e - s);
+    spots.push(where);
+    h = h.slice(0, s) + `\u0001O:${where}\u0001` + h.slice(e);
   }
   return { h, spots };
 }
@@ -118,16 +117,17 @@ function fixPage(file, slug) {
   const head = h.slice(0, ps), tail = h.slice(pe);
   let body = h.slice(ps, pe);
   // 前にこの道具で入れたものを消し、その場所を覚える（もう一度動かしても同じ場所に入る）
-  const mine = [];
-  for (;;) {
-    const m = body.match(/<!-- nj-cta2612:(top|mid|bottom):start -->[\s\S]*?<!-- nj-cta2612:\1:end -->/); if (!m) break;
-    for (const x of mine) if (x.at > m.index) x.at -= m[0].length;
-    mine.push({ where: m[1], at: m.index });
-    body = body.slice(0, m.index) + body.slice(m.index + m[0].length);
-  }
-  const r = removeOld(body); body = r.spots.length ? r.h : body;
+  // 消した場所には目印の文字（\u0001M:上など）をいったん置き、ほかの部分を消し終えてから場所を数える（消すたびに場所がずれないように）
+  body = body.replace(/<!-- nj-cta2612:(top|mid|bottom):start -->[\s\S]*?<!-- nj-cta2612:\1:end -->/g, (_, w) => `\u0001M:${w}\u0001`);
+  const r = removeOld(body); body = r.h;
   body = body.replace(/<!--\s*nj-upcta:(?:start|end)\s*-->\n?/g, ''); // 中身のない目印だけ残ったもの
-  const firstSpot = w => ((mine.length ? mine : r.spots).find(x => x.where === w) || {}).at;
+  const mine = [], olds = [];
+  body = body.replace(/\u0001([MO]):(top|mid|bottom|other)\u0001/g, (all, k, w, off, str) => {
+    const at = off - (str.slice(0, off).match(/\u0001[MO]:(?:top|mid|bottom|other)\u0001/g) || []).join('').length;
+    (k === 'M' ? mine : olds).push({ where: w, at });
+    return '';
+  });
+  const firstSpot = w => ((mine.length ? mine : olds).find(x => x.where === w) || {}).at;
   // 上：前の上の CTA の場所 → なければ最初の h2 の前 → なければ本文の頭
   const h2s = [...body.matchAll(/<h2\b/g)].map(m => m.index);
   let top = firstSpot('top'); if (top === undefined) top = h2s.length ? h2s[0] : body.indexOf('>') + 1;
