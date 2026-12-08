@@ -1222,6 +1222,10 @@ html{overflow-x:clip}
 #njj .njj-chip:hover{border-color:var(--njj-ink)}
 #njj .njj-chip:focus-visible{outline:3px solid var(--njj-sky);outline-offset:2px}
 #njj .njj-chip[aria-pressed="true"]{background:var(--njj-ink);border-color:var(--njj-ink);color:#fff}
+#njj .njj-chip__n{display:inline-block;min-width:1.6em;margin-left:8px;padding:1px 7px;border-radius:999px;background:rgba(23,32,51,.08);font-size:12px;font-weight:700;line-height:1.6;text-align:center}
+#njj .njj-chip[aria-pressed="true"] .njj-chip__n{background:rgba(255,255,255,.22);color:#fff}
+#njj .njj-chip:disabled{opacity:.35;cursor:not-allowed;border-style:dashed}
+#njj .njj-chip:disabled:hover{border-color:var(--njj-line)}
 #njj .njj-result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--njj-line)}
 #njj .njj-result__count{font-size:15px;font-weight:700}
 #njj .njj-result__count b{color:var(--njj-tred);font-size:24px;margin:0 3px}
@@ -2021,8 +2025,19 @@ html{overflow-x:clip}
     empty.classList.toggle('is-show', shown === 0);
     groups.forEach(function(g){
       var key = g.getAttribute('data-group');
+      var other = (key === 'way') ? 'biz' : 'way';
       Array.prototype.forEach.call(g.querySelectorAll('.njj-chip'), function(chip){
-        chip.setAttribute('aria-pressed', chip.getAttribute('data-value') === state[key] ? 'true' : 'false');
+        var val = chip.getAttribute('data-value');
+        chip.setAttribute('aria-pressed', val === state[key] ? 'true' : 'false');
+        /* そのボタンを押したら何件になるか（もう片方の選択はそのまま）を数えて出す。0件のボタンは押せなくする */
+        var n = 0;
+        cards.forEach(function(card){ if(has(card, key, val) && has(card, other, state[other])){ n = n + 1; } });
+        var badge = chip.querySelector('.njj-chip__n');
+        if(!badge){ badge = document.createElement('span'); badge.className = 'njj-chip__n'; chip.appendChild(badge); }
+        badge.textContent = String(n);
+        var off = (n === 0 && val !== state[key]);
+        chip.disabled = off;
+        chip.setAttribute('aria-disabled', off ? 'true' : 'false');
       });
     });
   }
