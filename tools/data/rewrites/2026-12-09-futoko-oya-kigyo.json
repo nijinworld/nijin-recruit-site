@@ -18,7 +18,9 @@
     "本文に手で書かれていた教室長募集の囲み（nj-biz）を外した",
     "FAQ に補助金の問いを足し、7問を新しい中身にそろえた",
     "内部リンク：freeschool-setsuritsu-joken・futoukou-oya-shigoto・freeschool-kaigyo-hojokin・freeschool-kaigyo-shikin・freeschool-keiei・freeschool-kaigyo-shikaku・freeschool-shashin-keisai-doui",
-    "更新日の表示を足し、article:modified_time・dateModified・sitemap の lastmod を 2026-12-09 にした"
+    "更新日の表示を足し、article:modified_time・dateModified・sitemap の lastmod を 2026-12-09 にした",
+    "原文で確かめ直した：NPO法人の要件（社員10人以上・報酬を受ける役員は3分の1以下・営利を目的としない）と設立の流れ（縦覧2週間・その後2か月以内に認証の決定・登記で成立）を内閣府NPOホームページ「認証制度について」と特定非営利活動促進法（第2条・第10条・第12条）の原文で確かめ、合っていた。確認日を2026年12月9日にそろえ、出典に e-Gov 法令検索の法律の原文を足した",
+    "原文で確かめ直した：不登校の数（令和7年度 359,424人・小学校140,946人・中学校216,762人・特別支援学校1,716人・前年度355,401人・増加率1.1％・割合 小2.4％／中6.9％）を文部科学省の令和7年度 調査結果の概要（PDF）で確かめ、合っていた"
   ],
   "oldTitle": "不登校の親が起業するには｜居場所を開く3つの形と始める時期・6ステップ",
   "newTitle": "不登校の親が起業するには｜居場所を開く3つの形と時期【2026年】",
