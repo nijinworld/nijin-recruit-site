@@ -133,6 +133,23 @@ function fixPage(file, slug) {
   let top = firstSpot('top'); if (top === undefined) top = h2s.length ? h2s[0] : body.indexOf('>') + 1;
   // 真ん中：前の真ん中の CTA の場所 → なければ真ん中あたりの h2 の前（h2 が3つ以上のとき）
   let mid = firstSpot('mid'); if (mid === undefined && h2s.length >= 3) mid = h2s[Math.floor(h2s.length / 2)];
+  // 見出しが少ない記事：上と終わりのまん中にいちばん近い h2・h3 の前（なければ段落の終わりのあと）
+  if (mid === undefined) {
+    const end = body.length - '</div>'.length, half = (top + end) / 2;
+    // 本文のいちばん外側の要素の頭だけを候補にする（囲みの中に入らないように）
+    const outer = [], VOID = /^(img|br|hr|input|meta|link|source|wbr|col|embed|area|track|param)$/i;
+    let depth = 0;
+    for (const m of body.matchAll(/<!--[\s\S]*?-->|<(\/?)([a-z][a-z0-9]*)\b[^>]*?(\/?)>/gi)) {
+      if (!m[2]) continue;
+      if (m[1]) { depth--; continue; }
+      if (depth === 1) outer.push({ at: m.index, tag: m[2].toLowerCase() });
+      if (!VOID.test(m[2]) && !m[3]) depth++;
+    }
+    const inRange = x => x.at > top + 200 && x.at < end - 200;
+    let cands = outer.filter(x => inRange(x) && /^h[23]$/.test(x.tag)).map(x => x.at);
+    if (!cands.length) cands = outer.filter(inRange).map(x => x.at);
+    if (cands.length) mid = cands.reduce((a, b) => Math.abs(b - half) < Math.abs(a - half) ? b : a);
+  }
   // 下：いつも本文の終わり（閉じタグの前）。前の下の CTA は記事の途中にあることもあったので、その場所は使わない。
   const bottom = body.length - '</div>'.length;
   const ins = [{ at: top, html: topBlock(slug) }, ...(mid !== undefined && mid > top ? [{ at: mid, html: midBlock(slug) }] : []), { at: Math.max(bottom, top), html: bottomBlock(slug) }].sort((a, b) => b.at - a.at);
