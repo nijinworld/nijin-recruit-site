@@ -1,0 +1,63 @@
+/* 記事の CTA（2026-12-08 校長「CTA が甘い・ビジュアルが良くない。全部変える」）。中身は tools/cta-2612.cjs が入れる。 */
+.nj26{--r:#d92626;--rd:#b31b1b;--ink:#1f2328;--mut:#5b6470;--bg:#fff7f5;position:relative;margin:36px 0;padding:26px 24px 22px;border-radius:18px;background:var(--bg);border:1px solid #f3d2cc;color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.7;box-shadow:0 6px 24px rgba(217,38,38,.08);overflow:hidden}
+.nj26 *{box-sizing:border-box}
+.nj26 p,.nj26 ul{margin:0}
+.nj26 ul{padding:0;list-style:none}
+.nj26 li::before{content:none!important}
+.nj26-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--r);background:#fff;border:1px solid #f3c4bc;border-radius:999px;padding:3px 12px;margin-bottom:10px!important}
+.nj26 .nj26-h{font-size:24px;font-weight:800;line-height:1.45;letter-spacing:.01em;margin-bottom:8px!important;word-break:keep-all;overflow-wrap:anywhere}
+.nj26-t{font-size:15px;color:var(--mut);margin-bottom:12px!important}
+.nj26-chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:16px!important}
+.nj26-chips li{font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:1px solid #eadad6;border-radius:8px;padding:4px 10px;margin:0!important}
+.nj26-chips li::after{content:"";}
+.nj26-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.nj26 a.nj26-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border-radius:999px;background:var(--r);color:#fff!important;font-size:17px;font-weight:800;text-decoration:none!important;box-shadow:0 6px 16px rgba(217,38,38,.28);transition:transform .15s,background .15s}
+.nj26 a.nj26-btn::after{content:"→";margin-left:10px;font-weight:700}
+.nj26 a.nj26-btn:hover{background:var(--rd);transform:translateY(-1px)}
+.nj26 a.nj26-btn-o{background:#fff;color:var(--r)!important;border:2px solid var(--r);box-shadow:none}
+.nj26 a.nj26-btn-o:hover{background:#fff2ef}
+.nj26 a.nj26-sub{font-size:14px;font-weight:700;color:var(--r)!important;text-decoration:underline!important;text-underline-offset:3px}
+.nj26-note{font-size:12px;color:var(--mut);margin-top:10px!important}
+/* 上：赤い帯で目立たせる */
+.nj26-top{background:linear-gradient(135deg,#fff 0%,#fff5f2 60%,#ffe9e4 100%);border:2px solid var(--r)}
+.nj26-top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--r)}
+.nj26-top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:0 22px;align-items:center}
+.nj26-top .nj26-main{grid-column:1;grid-row:1}
+.nj26-top img.nj26-photo{grid-column:2;grid-row:1;width:220px!important;height:220px!important;object-fit:cover;border-radius:16px;margin:0!important;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+/* 真ん中：インタビューのカード */
+.nj26-mid{background:#fff;border:1px solid #e8e2df}
+.nj26-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 18px!important}
+.nj26-card{margin:0!important;padding:0!important}
+.nj26-card a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:100%;padding:16px;border-radius:14px;background:var(--bg);border:1px solid #f1dcd7;color:var(--ink)!important;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
+.nj26-card a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.nj26-card img{width:72px!important;height:72px!important;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12);margin:0!important}
+.nj26-card-b{display:flex;flex-direction:column;gap:6px}
+.nj26-card-q{font-size:15px;font-weight:800;line-height:1.5}
+.nj26-card-n{font-size:14px;font-weight:700;color:var(--r)}
+.nj26-card-n small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.nj26-card-m{font-size:12px;color:var(--mut);line-height:1.6}
+.nj26-card-l{font-size:13px;font-weight:700;color:var(--r);margin-top:auto}
+/* 下：会社の案内（落ち着いた濃い色） */
+.nj26-bottom{background:#1f2328;border:0;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.nj26-bottom .nj26-eyebrow{background:transparent;color:#ffb4a8;border-color:#5a3a36}
+.nj26-bottom .nj26-h{font-size:26px;color:#fff}
+.nj26-bottom .nj26-t{color:#d5d9de}
+.nj26-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px!important}
+.nj26-points li{margin:0!important;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;color:#d5d9de;line-height:1.6}
+.nj26-points b{display:block;font-size:15px;color:#fff;margin-bottom:4px}
+.nj26-bottom a.nj26-sub{color:#ffb4a8!important}
+@media (max-width:820px){
+  .nj26{margin:28px -4px;padding:22px 16px 18px;border-radius:14px}
+  .nj26 .nj26-h{font-size:19px!important;line-height:1.5}
+  .nj26-top{display:block}
+  .nj26-top img.nj26-photo{width:100%!important;height:150px!important;margin:0 0 14px!important;border-radius:12px}
+  .nj26-bottom .nj26-h{font-size:21px!important}
+  .nj26-t{font-size:14px}
+  .nj26 a.nj26-btn{width:100%;font-size:16px;min-height:56px}
+  .nj26-btns{flex-direction:column;align-items:stretch;text-align:center}
+  .nj26-cards{grid-template-columns:1fr;gap:10px}
+  .nj26-card a{flex-direction:row;align-items:center;padding:12px}
+  .nj26-card img{width:64px!important;height:64px!important;flex:0 0 64px}
+  .nj26-card-m{display:none}
+  .nj26-points{grid-template-columns:1fr}
+}

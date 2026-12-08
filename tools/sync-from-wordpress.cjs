@@ -78,7 +78,7 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
   run('gen-sitemap.cjs', []);
   run('gen-lang-pages.cjs', []);
   run('ga-continuity.cjs', []);
-  run('cta3.cjs', []); // 記事の CTA を上・中・下の3つにそろえる（WordPress から来た古い CTA を入れかえる）
+  run('cta-2612.cjs', []); // 記事の CTA を上・中・下の3つにそろえる（WordPress から来た古い CTA を入れかえる）
   fs.rmSync(tmp, { recursive: true, force: true });
   run('check-site.cjs', []);
 })().catch(e => { console.error('止めました：', e.message); process.exit(1); });
