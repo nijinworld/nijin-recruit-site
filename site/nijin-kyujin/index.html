@@ -873,6 +873,85 @@ html{overflow-x:clip}
 <link rel="stylesheet" href="/wp-content/themes/swell/build/css/print.css" media="print" >
 <link rel="stylesheet" href="/assets/nj-cta-2612.css?v=1">
 <script defer src="/assets/nj-cta-2612.js?v=3"></script>
+
+<style>
+article.nj-article .njv-figs{margin:26px 0}
+article.nj-article figure.njv{margin:24px 0;border-radius:14px;overflow:hidden;border:1px solid #eee;background:#fff}
+article.nj-article figure.njv img{display:block;width:100%;height:auto;margin:0}
+article.nj-article figure.njv figcaption{font-size:13px;color:#666;line-height:1.7;padding:10px 14px;background:#fafafa;margin:0}
+article.nj-article .njv-people{list-style:none;margin:22px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article.nj-article .njv-people>li{margin:0}
+article.nj-article a.njv-p{display:block;height:100%;text-decoration:none!important;color:inherit!important;background:#fff;border:1px solid var(--nj-line);border-radius:14px;padding:16px 14px 14px;text-align:center;box-shadow:0 2px 10px rgba(40,20,20,.05)}
+article.nj-article a.njv-p:hover{border-color:var(--nj-main);transform:translateY(-2px);box-shadow:0 8px 20px rgba(40,20,20,.1)}
+article.nj-article .njv-p img{width:74px;height:74px;border-radius:50%;object-fit:cover;margin:0 auto 9px;display:block;background:#f2f2f2}
+article.nj-article .njv-p .nk{display:block;font-size:15.5px;font-weight:800;color:var(--nj-main-d);line-height:1.4}
+article.nj-article .njv-p .nn{display:block;font-size:12px;color:#777;margin-bottom:8px}
+article.nj-article .njv-p .nb{display:block;font-size:12.5px;line-height:1.65;color:#444;text-align:left;border-top:1px dashed var(--nj-line);padding-top:8px}
+article.nj-article .njv-p .nb b{color:#222}
+article.nj-article .njv-p .ng{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--nj-main-d)}
+article.nj-article .njv-flow{list-style:none;margin:22px 0;padding:0;counter-reset:nf}
+article.nj-article .njv-flow>li{counter-increment:nf;position:relative;margin:0 0 8px;padding:12px 14px 12px 54px;background:#fff;border:1px solid var(--nj-line);border-radius:10px;font-size:14.5px;line-height:1.7}
+article.nj-article .njv-flow>li::before{content:counter(nf);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--nj-main-d);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+article.nj-article .njv-flow>li::after{content:"";position:absolute;left:26px;bottom:-8px;width:2px;height:8px;background:var(--nj-line)}
+article.nj-article .njv-flow>li:last-child::after{display:none}
+article.nj-article .njv-flow b{display:block;color:var(--nj-main-d);font-size:15px;margin-bottom:1px}
+article.nj-article .njv-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+article.nj-article .njv-steps>div{background:var(--nj-soft2);border:1px solid var(--nj-line);border-radius:12px;padding:14px 14px 12px}
+article.nj-article .njv-steps .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--nj-main-d);color:#fff;font-size:13px;font-weight:800;margin-bottom:6px}
+article.nj-article .njv-steps b{display:block;font-size:14.5px;color:#222;margin-bottom:3px;line-height:1.5}
+article.nj-article .njv-steps p{margin:0;font-size:13px;line-height:1.7;color:#555}
+article.nj-article .njv-score{margin:22px 0;border:1px solid var(--nj-line);border-radius:14px;background:#fff;overflow:hidden}
+article.nj-article .njv-score__top{display:flex;align-items:center;gap:18px;padding:18px 20px;border-bottom:1px solid var(--nj-line)}
+article.nj-article .njv-num{flex:0 0 auto;text-align:center}
+article.nj-article .njv-num b{display:block;font-size:40px;font-weight:800;line-height:1.05;color:#222}
+article.nj-article .njv-num .st{display:block;font-size:15px;letter-spacing:2px;color:#f5a623;margin-top:2px}
+article.nj-article .njv-num small{display:block;font-size:11.5px;color:#888;margin-top:4px;line-height:1.5}
+article.nj-article ul.njv-dist{flex:1 1 auto;list-style:none;margin:0;padding:0;min-width:0}
+article.nj-article ul.njv-dist li{display:flex;align-items:center;gap:8px;margin:0 0 5px;font-size:12.5px}
+article.nj-article ul.njv-dist li:last-child{margin-bottom:0}
+article.nj-article ul.njv-dist .k{flex:0 0 42px;color:#5b5252;font-weight:700}
+article.nj-article ul.njv-dist .bar{flex:1 1 auto;height:8px;border-radius:99px;background:#f1eaea;overflow:hidden}
+article.nj-article ul.njv-dist .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fdbb3c,#f5a623)}
+article.nj-article ul.njv-dist .v{flex:0 0 32px;text-align:right;font-weight:800;color:#222}
+article.nj-article ul.njv-items{list-style:none;margin:0;padding:16px 20px}
+article.nj-article ul.njv-items li{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:13px}
+article.nj-article ul.njv-items li:last-child{margin-bottom:0}
+article.nj-article ul.njv-items .k{flex:0 0 96px;color:#5b5252;font-weight:700}
+article.nj-article ul.njv-items .bar{flex:1 1 auto;height:8px;border-radius:99px;background:#f1eaea;overflow:hidden}
+article.nj-article ul.njv-items .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a7a,#d92626)}
+article.nj-article ul.njv-items .v{flex:0 0 30px;text-align:right;font-weight:800;color:#222}
+article.nj-article .njv-fit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+article.nj-article .njv-fit>div{border-radius:12px;padding:14px 16px 10px;border:1px solid}
+article.nj-article .njv-fit .ok{background:#f6fbf6;border-color:#cfe6cf}
+article.nj-article .njv-fit .ng{background:#fffaf5;border-color:#f0ddc8}
+article.nj-article .njv-fit h4{margin:0 0 8px;font-size:14.5px;font-weight:800}
+article.nj-article .njv-fit .ok h4{color:#2f7d32}
+article.nj-article .njv-fit .ng h4{color:#b8701a}
+article.nj-article .njv-fit ul{margin:0;padding-left:1.15em;font-size:13px;line-height:1.75}
+article.nj-article .njv-fit li{margin:0 0 5px}
+article.nj-article a.njv-iv{display:flex;gap:14px;align-items:center;margin:24px 0;padding:14px;background:#fff;border:1px solid var(--nj-line);border-radius:14px;text-decoration:none!important;color:inherit!important;box-shadow:0 2px 12px rgba(40,20,20,.06)}
+article.nj-article a.njv-iv:hover{border-color:var(--nj-main);box-shadow:0 8px 22px rgba(40,20,20,.1)}
+article.nj-article .njv-iv img{flex:0 0 96px;width:96px;height:96px;border-radius:12px;object-fit:cover;margin:0;background:#f2f2f2}
+article.nj-article .njv-iv .b{min-width:0}
+article.nj-article .njv-iv .e{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--nj-main-d);margin-bottom:3px}
+article.nj-article .njv-iv .t{display:block;font-size:15px;font-weight:800;line-height:1.5;color:#222;margin-bottom:4px}
+article.nj-article .njv-iv .s{display:block;font-size:12.5px;color:#666;line-height:1.65}
+article.nj-article .njv-iv .g{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--nj-main-d)}
+@media(max-width:600px){
+article.nj-article .njv-people{grid-template-columns:1fr 1fr;gap:9px}
+article.nj-article a.njv-p{padding:13px 9px 11px}
+article.nj-article .njv-p img{width:62px;height:62px}
+article.nj-article .njv-p .nk{font-size:14px}
+article.nj-article .njv-p .nb{font-size:11.5px}
+article.nj-article .njv-steps{grid-template-columns:1fr}
+article.nj-article .njv-fit{grid-template-columns:1fr}
+article.nj-article .njv-score__top{flex-direction:column;align-items:stretch;gap:14px}
+article.nj-article .njv-num{display:flex;align-items:center;gap:12px;text-align:left}
+article.nj-article .njv-num b{font-size:32px}
+article.nj-article a.njv-iv{flex-direction:column;align-items:flex-start}
+article.nj-article .njv-iv img{width:100%;height:170px;flex:none}
+}
+</style>
 </head>
 <body>
 <div id="body_wrap" class="wp-singular post-template-default single single-post postid-17214 single-format-standard wp-theme-swell wp-child-theme-swell_child -body-solid -index-off -sidebar-on -frame-off id_17214" >
@@ -1311,6 +1390,7 @@ article.nj-article figure.zukai svg{max-width:100%;height:auto;}article.nj-artic
 <tr><th>つなぐ・伝える</th><td>にじいろ（不登校のポータルサイト）、星野起業塾（社内起業）、YouTube「脱・学校のタツロー校長」、NIJIN教育ラボ</td></tr>
 </tbody></table></div>
 
+<figure class="njv"><img src="/wp-content/uploads/2026/03/メタバース校舎で交流.jpg" alt="ヘッドホンをつけて、自宅のパソコンからメタバース校舎の授業に参加する子ども" width="384" height="311" loading="lazy"><figcaption>子どもたちは自宅から、パソコンでメタバース校舎に通います。</figcaption></figure>
 <h3>中心にあるのは「NIJINアカデミー」</h3>
 <p>求人の多くは、NIJINアカデミーに関わる仕事です。学校に行きづらい小中学生が、自宅からメタバース（インターネット上の校舎）に通います。</p>
 <ul>
@@ -1349,15 +1429,7 @@ article.nj-article figure.zukai svg{max-width:100%;height:auto;}article.nj-artic
 
 <h2 id="sec3"><span class="h2no">3</span>どんな人が働いている？一緒に実習を受けるのは？</h2>
 <p>「ニジン 評判」と調べる人がいちばん知りたいのは、<strong>中にどんな人がいるか</strong>だと思います。インタビューに出てくれたメンバーを、前の仕事で分けると次のようになります。</p>
-<div class="tbl-wrap scroll"><table class="cmp">
-<thead><tr><th>前の仕事</th><th>メンバーの例</th><th>いまの仕事</th></tr></thead>
-<tbody>
-<tr><th>学校の先生</th><td><a href="/interview-haiji/">ハイジ（松本 真実さん）</a>：公立の小中学校に8年<br><a href="/interview-seren/">せれてぃー（菊地 世恋さん）</a>：小学校の教員を5年目で退職</td><td>メタバース担任・校舎長・広報／担任・企業連携</td></tr>
-<tr><th>会社員（兼業）</th><td><a href="/interview-issa/">いっさ（伊佐 隆さん）</a>：民間企業で働きながら</td><td>2クラスの担任・企業や自治体との共創</td></tr>
-<tr><th>教員経験なし・子育て中</th><td><a href="/interview-ponmizu/">ぽんみづ（荒川 みづほさん）</a></td><td>子育てしながら在宅で、メタバース校舎長</td></tr>
-<tr><th>海外から</th><td><a href="/interview-sakumo/">さくも（左雲 翔太さん）</a>：タイ在住。ライター・編集者</td><td>ともだちじゃぱん・メタバース担任の実習を経て参画</td></tr>
-<tr><th>エンジニア（兼業）</th><td><a href="/interview-shota/">しょーた（中川 翔太さん）</a>：住宅設備機器メーカーの設計</td><td>夜と休日にNIJINのエンジニア</td></tr>
-</tbody></table></div>
+<ul class="njv-people"><li><a class="njv-p" href="/interview-haiji/"><img src="/wp-content/uploads/2026/03/IMG_3271-e1774166937279-150x150.jpg" alt="ハイジ（松本 真実さん）" width="74" height="74" loading="lazy"><span class="nk">ハイジ</span><span class="nn">松本 真実さん</span><span class="nb"><b>前：</b>公立の小中学校に8年<br><b>いま：</b>メタバース担任・校舎長・広報</span><span class="ng">インタビューを読む →</span></a></li><li><a class="njv-p" href="/interview-seren/"><img src="/wp-content/uploads/2026/08/緑-白-シンプル-副業-アイキャッチ-ブログバナー-150x150.jpg" alt="せれてぃー（菊地 世恋さん）" width="74" height="74" loading="lazy"><span class="nk">せれてぃー</span><span class="nn">菊地 世恋さん</span><span class="nb"><b>前：</b>小学校の教員。5年目で退職<br><b>いま：</b>メタバース担任・企業連携</span><span class="ng">インタビューを読む →</span></a></li><li><a class="njv-p" href="/interview-issa/"><img src="/wp-content/uploads/2026/05/採用HP-職種-17-150x150.jpg" alt="いっさ（伊佐 隆さん）" width="74" height="74" loading="lazy"><span class="nk">いっさ</span><span class="nn">伊佐 隆さん</span><span class="nb"><b>前：</b>民間企業で働きながら（兼業）<br><b>いま：</b>2クラスの担任・企業や自治体との共創</span><span class="ng">インタビューを読む →</span></a></li><li><a class="njv-p" href="/interview-ponmizu/"><img src="/wp-content/uploads/2026/01/%E5%90%8D%E7%A7%B0%E6%9C%AA%E8%A8%AD%E5%AE%9A%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-1.jpg" alt="ぽんみづ（荒川 みづほさん）" width="74" height="74" loading="lazy"><span class="nk">ぽんみづ</span><span class="nn">荒川 みづほさん</span><span class="nb"><b>前：</b>教員経験なし<br><b>いま：</b>子育てしながら在宅で担任</span><span class="ng">インタビューを読む →</span></a></li><li><a class="njv-p" href="/interview-sakumo/"><img src="/wp-content/uploads/2026/11/IMG_6854（大）-300x225.png" alt="さくも（左雲 翔太さん）" width="74" height="74" loading="lazy"><span class="nk">さくも</span><span class="nn">左雲 翔太さん</span><span class="nb"><b>前：</b>ライター・編集者。タイ在住<br><b>いま：</b>ともだちじゃぱん</span><span class="ng">インタビューを読む →</span></a></li><li><a class="njv-p" href="/interview-shota/"><img src="/wp-content/uploads/2026/11/IMG_5792.jpg" alt="しょーた（中川 翔太さん）" width="74" height="74" loading="lazy"><span class="nk">しょーた</span><span class="nn">中川 翔太さん</span><span class="nb"><b>前：</b>住宅設備機器メーカーの設計<br><b>いま：</b>夜と休日にNIJINのエンジニア</span><span class="ng">インタビューを読む →</span></a></li></ul>
 <p>学校の先生だった人が多い一方で、教員経験のない人、会社に勤めながらの人、海外に住む人もいます。ほかのメンバーは<a href="/staff/">社員・メンバーのページ</a>で紹介しています。</p>
 
 <h3>一緒に実習を受ける人</h3>
@@ -1367,26 +1439,13 @@ article.nj-article figure.zukai svg{max-width:100%;height:auto;}article.nj-artic
 
 <h2 id="sec4"><span class="h2no">4</span>選考と実習の仕組み｜約1か月で何をする？</h2>
 <p>NIJINアカデミーの先生の選考は、次の流れで進みます（状況により変わることがあります）。</p>
-<ol class="steps">
-<li><b>エントリー・書類選考</b>：応募フォーム・履歴書・顔写真。結果は1週間ほどを目安にメールでお知らせします</li>
-<li><b>グループ面接（オンライン）</b>：ほかの応募者と一緒に行います。日時はご案内から選んで予約します</li>
-<li><b>実習前の同意</b>：説明動画を見て、個人情報の取り扱いと業務委託契約の内容に同意します。契約書は応募の前から公開しています</li>
-<li><b>オンライン実習（約1か月）</b>：メタバース校舎で、NIJINの日常を体験します</li>
-<li><b>最終プレゼン</b>：実習の最後に、先生たちが集まる会で発表します</li>
-<li><b>採用可否のご連絡</b>：実習のあとに辞退することもできます</li>
-</ol>
+<ol class="njv-flow"><li><b>エントリー・書類選考</b>応募フォーム・履歴書・顔写真。結果は1週間ほどを目安にメールでお知らせします</li><li><b>グループ面接（オンライン）</b>ほかの応募者と一緒に行います。日時はご案内から選んで予約します</li><li><b>実習前の同意</b>説明動画を見て、個人情報の取り扱いと業務委託契約の内容に同意します。契約書は応募の前から公開しています</li><li><b>オンライン実習（約1か月）</b>メタバース校舎で、NIJINの日常を体験します</li><li><b>最終プレゼン</b>実習の最後に、先生たちが集まる会で発表します</li><li><b>採用可否のご連絡</b>実習のあとに辞退することもできます</li></ol>
 
 <h3>実習でする4つのこと</h3>
-<div class="tbl-wrap"><table class="cmp" style="min-width:0">
-<thead><tr><th>場面</th><th>すること</th></tr></thead>
-<tbody>
-<tr><th>① NIJINの日常を知る</th><td>進め方を確かめ、メタバース校舎やチームの雰囲気を知る。職員会議や過去の会議の録画も見られます</td></tr>
-<tr><th>② 授業・クラス会議を見学</th><td>子どもの様子や、先生の声かけを見る。見学する授業は自分で選べます</td></tr>
-<tr><th>③ 授業実習（2回）</th><td>自分で授業をして、録画を見ながらふり返る</td></tr>
-<tr><th>④ 最終プレゼン</th><td>実習で学んだことと、NIJINでやりたいことを話す</td></tr>
-</tbody></table></div>
+<div class="njv-steps"><div><span class="no">1</span><b>NIJINの日常を知る</b><p>進め方を確かめ、メタバース校舎やチームの雰囲気を知る。職員会議や過去の会議の録画も見られます</p></div><div><span class="no">2</span><b>授業・クラス会議を見学</b><p>子どもの様子や、先生の声かけを見る。見学する授業は自分で選べます</p></div><div><span class="no">3</span><b>授業実習（2回）</b><p>自分で授業をして、録画を見ながらふり返る</p></div><div><span class="no">4</span><b>最終プレゼン</b><p>実習で学んだことと、NIJINでやりたいことを話す</p></div></div>
 <p>途中には、先輩の先生と1対1で話す<strong>メンタリング</strong>の時間があります。実習を終えるごとにレポートも出します。くわしい中身は<a href="/nijinacademy-education-practicum/">ニジンアカデミーの教育実習とは</a>で紹介しています。</p>
 
+<figure class="njv"><img src="/wp-content/uploads/2026/05/事業代表会議の様子.png" alt="オンラインで集まるNIJINのメンバーの会議の様子" width="1207" height="679" loading="lazy"><figcaption>実習中は、スタッフのオンライン会議にも入れます。資料ではなく、動いている現場をそのまま見られます。</figcaption></figure>
 <h3>実習生の一日（左雲翔太さんの場合）</h3>
 <div class="tbl-wrap"><table class="cmp kv">
 <tbody>
@@ -1417,17 +1476,18 @@ article.nj-article figure.zukai svg{max-width:100%;height:auto;}article.nj-artic
 <h3>自分から動けるようになった</h3>
 <p>実習のあいだに変わったこととして、左雲さんは「自分が動かないと何も始まらない」と気づいたことを挙げています。最初に入ったチームで思い切って発言してみたら、すぐに応えてもらえた。それをきっかけに、どんどん動けるようになったそうです。</p>
 <div class="pull">「住んでいる場所や経験に関係なく、たとえ面白くない人でも、ドライな性格でも、自分の得意・好きを活かして『わたしが今いるところ』から働ける環境です。」</div>
-<p>インタビューの全文は<a href="/interview-sakumo/">左雲翔太さんのインタビュー</a>で読めます。</p>
+<a class="njv-iv" href="/interview-sakumo/"><img src="/wp-content/uploads/2026/11/IMG_6854（大）-768x576.png" alt="左雲翔太（さくも）さん" width="96" height="96" loading="lazy"><span class="b"><span class="e">INTERNSHIP REPORT</span><span class="t">NIJINアカデミーの実習体験記｜タイから参加した左雲翔太さんの1か月</span><span class="s">一日の過ごし方から、最終プレゼンでの出来事まで。実習の1か月をふり返ります。</span><span class="g">インタビューの全文を読む →</span></span></a>
 
 <h2 id="sec6"><span class="h2no">6</span>評判：実習を終えた13人のアンケート</h2>
 <p>NIJINでは、実習を終えた人全員にアンケートをお願いしています。採用になった人も、ならなかった人も含みます。</p>
-<div class="tbl-wrap"><table class="cmp kv">
-<tbody>
-<tr><th>満足度</th><td><strong>平均3.8／5点</strong></td></tr>
-<tr><th>回答数</th><td>13件（送信15件・回答率87%）</td></tr>
-<tr><th>点数の内わけ</th><td>5点が4件・4点が4件・3点が4件・2点が1件・1点は0件</td></tr>
-<tr><th>項目別</th><td>メンタリング4.5／授業の見学4.4／授業実習4.1／最終プレゼン4.0／レポート3.8</td></tr>
-</tbody></table></div>
+<div class="njv-score">
+<div class="njv-score__top">
+<div class="njv-num"><b>3.8</b><span class="st">★★★★<span style="color:#e2dcdc">★</span></span><small>5点満点<br>13件の回答</small></div>
+<ul class="njv-dist"><li><span class="k">5点</span><span class="bar"><i style="width:100%"></i></span><span class="v">4件</span></li><li><span class="k">4点</span><span class="bar"><i style="width:100%"></i></span><span class="v">4件</span></li><li><span class="k">3点</span><span class="bar"><i style="width:100%"></i></span><span class="v">4件</span></li><li><span class="k">2点</span><span class="bar"><i style="width:25%"></i></span><span class="v">1件</span></li><li><span class="k">1点</span><span class="bar"><i style="width:0%"></i></span><span class="v">0件</span></li></ul>
+</div>
+<ul class="njv-items"><li><span class="k">メンタリング</span><span class="bar"><i style="width:90%"></i></span><span class="v">4.5</span></li><li><span class="k">授業の見学</span><span class="bar"><i style="width:88%"></i></span><span class="v">4.4</span></li><li><span class="k">授業実習</span><span class="bar"><i style="width:82%"></i></span><span class="v">4.1</span></li><li><span class="k">最終プレゼン</span><span class="bar"><i style="width:80%"></i></span><span class="v">4.0</span></li><li><span class="k">レポート</span><span class="bar"><i style="width:76%"></i></span><span class="v">3.8</span></li></ul>
+</div>
+<p class="src">※2026年12月7日時点。送信15件・回答率87%。項目別は各8件の回答です。</p>
 <p class="src">※2026年12月7日時点。項目別は各8件の回答です。</p>
 <p>まとめると、<strong>評価が高かったのは「人」で、低かったのは「進め方」</strong>でした。</p>
 
@@ -1479,14 +1539,7 @@ article.nj-article figure.zukai svg{max-width:100%;height:auto;}article.nj-artic
 
 <h2 id="sec7"><span class="h2no">7</span>向いている人・向いていない人</h2>
 <p>アンケートとインタビューから見えることを、正直に書きます。</p>
-<div class="tbl-wrap"><table class="cmp" style="min-width:0">
-<thead><tr><th>向いている人</th><th>苦労しやすい人</th></tr></thead>
-<tbody>
-<tr><td>分からないことを、自分から聞きにいける人</td><td>手順書どおりに進めたい人</td></tr>
-<tr><td>子どもの「やってみたい」に、じっくり付き合いたい人</td><td>「家でできる仕事」だけを探している人</td></tr>
-<tr><td>教育に加えて、広報や企業連携にも挑戦したい人</td><td>オンラインの道具（Slackなど）にまったく慣れていない人</td></tr>
-<tr><td>自分の得意や「好き」を授業にしたい人</td><td>必須の時間帯（平日10:00〜11:00を週3日、水曜12:00〜13:30）に参加できない人</td></tr>
-</tbody></table></div>
+<div class="njv-fit"><div class="ok"><h4>◎ 向いている人</h4><ul><li>分からないことを、自分から聞きにいける人</li><li>子どもの「やってみたい」に、じっくり付き合いたい人</li><li>教育に加えて、広報や企業連携にも挑戦したい人</li><li>自分の得意や「好き」を授業にしたい人</li></ul></div><div class="ng"><h4>△ 苦労しやすい人</h4><ul><li>手順書どおりに進めたい人</li><li>「家でできる仕事」だけを探している人</li><li>オンラインの道具（Slackなど）にまったく慣れていない人</li><li>必須の時間帯（平日10:00〜11:00を週3日、水曜12:00〜13:30）に参加できない人</li></ul></div></div>
 <p>在宅で働けますが、8人のクラスを受け持ち、保護者と面談し、学習計画に責任を持つ仕事です。画面の向こうには、学校に行けなくなった子どもがいます。実習を1か月置いているのは、それをお互いに確かめるためです。</p>
 
 <h2 id="sec8"><span class="h2no">8</span>よくある質問</h2>
