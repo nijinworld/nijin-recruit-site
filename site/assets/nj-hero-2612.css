@@ -1,0 +1,188 @@
+/* =====================================================================
+   採用サイト：各ページのヒーロー（最初の画面）を縦長に（2026-12-08 校長）
+   お手本：NIJIN アカデミーのサイト（スマホで画面いっぱいに近い縦長・大きな写真・大きな見出し）
+   - このファイルは tools/hero-2612.cjs が全ページの <head> に読みこませる。
+   - 記事・一覧・英語のインタビューなどの「njh」の部品も tools/hero-2612.cjs が足す。
+   - 各ページに元からある CSS に勝つように、html body:not(#njh) から書いて（ID と同じ強さ）!important を付けている。
+   ===================================================================== */
+:root{--njh-head:72px;--njh-red:#fc3131;--njh-rainbow:linear-gradient(90deg,#ff3333 0 14%,#ff8017 14% 28%,#f7c928 28% 42%,#65cd4d 42% 57%,#35aae5 57% 71%,#3154c8 71% 86%,#9149e7 86% 100%)}
+@media (min-width:960px){:root{--njh-head:100px}}
+
+/* ---------- 1. 足したヒーロー（njh）：記事・インタビュー・一覧・英語のページ ---------- */
+html body:not(#njh) .njh{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;color:#fff;background:#1a1716;border-radius:22px;margin:0 0 44px;padding:56px 48px 44px;min-height:min(72vh,640px);box-sizing:border-box}
+html body:not(#njh) .njh::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;z-index:3;background:var(--njh-rainbow)}
+html body:not(#njh) .njh__bg{position:absolute;inset:0;z-index:-2;margin:0;overflow:hidden}
+html body:not(#njh) .njh__bg img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;filter:blur(26px) saturate(1.25) brightness(.62);transform:scale(1.25)}
+html body:not(#njh) .njh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,10,9,.86) 0%,rgba(14,10,9,.5) 42%,rgba(14,10,9,.18) 100%)}
+html body:not(#njh) .njh__in{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+/* 題名 */
+html body:not(#njh) .njh .p-articleHead,html body:not(#njh) .njh .c-pageTitle{margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important;display:block!important}
+html body:not(#njh) .njh .c-postTitle__ttl,html body:not(#njh) .njh .c-pageTitle,html body:not(#njh) .njh .c-pageTitle__inner,html body:not(#njh) .njh .njh__ttl{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#fff!important;font-family:"Noto Sans JP",sans-serif!important;font-weight:900!important;font-size:clamp(30px,3.1vw,44px)!important;line-height:1.36!important;letter-spacing:.01em!important;text-shadow:0 2px 18px rgba(0,0,0,.45);overflow-wrap:anywhere;word-break:normal;line-break:strict}
+html body:not(#njh) .njh .c-pageTitle::before,html body:not(#njh) .njh .c-pageTitle::after,html body:not(#njh) .njh .c-pageTitle__inner::before,html body:not(#njh) .njh .c-pageTitle__inner::after{display:none!important}
+html body:not(#njh) .njh .c-postTitle__date{display:none!important}
+html body:not(#njh) .njh h1.c-pageTitle{visibility:visible!important;opacity:1!important;height:auto!important;pointer-events:auto!important}
+html body:not(#njh) .njh .c-pageTitle__subTitle{display:block!important;margin:10px 0 0!important;color:rgba(255,255,255,.8)!important;font-size:13px!important;font-weight:700!important;letter-spacing:.18em!important;text-transform:uppercase}
+/* カテゴリ・日付 */
+html body:not(#njh) .njh .p-articleMetas{order:-1;display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0!important;padding:0!important;color:#fff!important;font-size:13px}
+html body:not(#njh) .njh .p-articleMetas__termList{display:flex!important;flex-wrap:wrap;gap:8px;margin:0!important}
+html body:not(#njh) .njh .p-articleMetas__termList::before{display:none!important}
+html body:not(#njh) .njh .c-categoryList__link{margin:0!important;padding:6px 14px!important;border-radius:999px!important;background:var(--njh-red)!important;color:#fff!important;font-size:12.5px!important;font-weight:800!important;line-height:1.3!important;letter-spacing:.04em!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html body:not(#njh) .njh .c-postTimes,html body:not(#njh) .njh .c-postTimes *{color:rgba(255,255,255,.9)!important;font-size:13px!important}
+html body:not(#njh) .njh__eyebrow{order:-2;margin:0!important;display:flex;align-items:center;gap:12px;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+html body:not(#njh) .njh__eyebrow::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--njh-red)}
+html body:not(#njh) .njh__more{margin:0!important;color:rgba(255,255,255,.86);font-size:12px;font-weight:700;letter-spacing:.14em}
+html body:not(#njh) .njh__more::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+/* 記事の写真（カード） */
+html body:not(#njh) .njh .p-articleThumb{position:relative;z-index:1;margin:0!important;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000}
+html body:not(#njh) .njh .p-articleThumb img,html body:not(#njh) .njh .p-articleThumb__img{display:block;width:100%!important;height:auto!important;margin:0!important;border-radius:0!important}
+/* インタビュー：写真を大きく、文字はその上に */
+html body:not(#njh) .njh--photo .njh__bg{display:none}
+html body:not(#njh) .njh--photo .p-articleThumb{position:absolute!important;inset:0;z-index:-2;border-radius:0;box-shadow:none}
+html body:not(#njh) .njh--photo .p-articleThumb img,html body:not(#njh) .njh--photo .p-articleThumb__img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 30%}
+html body:not(#njh) .njh--photo::before{background:linear-gradient(0deg,rgba(14,10,9,.88) 0%,rgba(14,10,9,.55) 34%,rgba(14,10,9,0) 62%)}
+html body:not(#njh) .njh--photo{min-height:min(86vh,780px)}
+html body:not(#njh) .njh--page .njh__bg img{filter:none;transform:none;object-position:50% 30%}
+html body:not(#njh) .njh--page::before{background:linear-gradient(0deg,rgba(14,10,9,.88) 0%,rgba(14,10,9,.5) 38%,rgba(14,10,9,0) 66%)}
+html body:not(#njh) .njh--list{min-height:min(52vh,460px)}
+/* パソコン：記事は「左に題名・右に写真」 */
+@media (min-width:960px){
+ html body:not(#njh) .njh--card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:40px;padding:64px 44px 56px}
+ html body:not(#njh) .njh--card .p-articleThumb{align-self:center}
+ html body:not(#njh) .njh--card .c-postTitle__ttl{font-size:clamp(26px,2.3vw,36px)!important}
+ html body:not(#njh) .njh--card .njh__more{display:none}
+}
+/* スマホ：画面いっぱいの縦長 */
+@media (max-width:959px){
+ html body:not(#njh) .njh{width:100vw;max-width:none;margin:-27px 0 32px calc(50% - 50vw);border-radius:0;padding:40px 22px 30px;min-height:calc(100svh - var(--njh-head));gap:20px}
+ html body:not(#njh) .njh--card{justify-content:center}
+ html body:not(#njh) .njh--list{min-height:62svh}
+ html body:not(#njh) .njh .c-postTitle__ttl,html body:not(#njh) .njh .c-pageTitle,html body:not(#njh) .njh .c-pageTitle__inner,html body:not(#njh) .njh .njh__ttl{font-size:clamp(26px,7.6vw,38px)!important;line-height:1.38!important}
+ html body:not(#njh) .njh--card .c-postTitle__ttl{font-size:clamp(24px,6.6vw,34px)!important}
+}
+
+/* ---------- 2. トップ（rt2-hero） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) .njv .rt2-hero{height:calc(100svh - var(--njh-head))!important;min-height:560px!important;max-height:900px}
+ html body:not(#njh) .njv .rt2-hero .rt2-slide img{object-position:58% 0%!important}
+ html body:not(#njh) .njv .rt2-hero .rt2-copy{bottom:96px!important;font-size:min(9.4vw,44px)!important;line-height:1.24!important;letter-spacing:-.02em!important}
+ html body:not(#njh) .njv .rt2-hero .rt2-hero__in{padding:16px 20px 22px!important}
+ html body:not(#njh) .post_content .njv .rt2-hero h1.rt2-h1{font-size:12px!important;line-height:1.6!important}
+ html body:not(#njh) .njv .rt2-hero .njv-btns .njv-btn{height:52px!important;font-size:14.5px!important}
+ html body:not(#njh) .njv .rt2-hero .rt2-slide::after{background:linear-gradient(0deg,rgba(10,8,6,.82) 0%,rgba(10,8,6,.42) 34%,rgba(10,8,6,0) 58%),linear-gradient(180deg,rgba(10,8,6,.5) 0%,rgba(10,8,6,0) 22%)!important}
+}
+
+/* ---------- 3. 仕事のページ（njv-hero：エンジニア・国ごとのチームなど） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) .njv .njv-full.njv-hero{display:flex!important;flex-direction:column;justify-content:flex-end;align-items:stretch;min-height:calc(100svh - var(--njh-head))!important;padding:0!important}
+ html body:not(#njh) .njv .njv-full.njv-hero>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:76% 26%!important;z-index:0!important}
+ html body:not(#njh) .njv .njv-full.njv-hero::before{display:block!important;background:linear-gradient(0deg,rgba(12,12,12,.94) 0%,rgba(12,12,12,.8) 44%,rgba(12,12,12,.25) 72%,rgba(12,12,12,0) 100%)!important;height:auto!important;inset:0!important}
+ html body:not(#njh) .njv .njv-full.njv-hero .njv-hero__in{padding:40svh 22px 34px!important;background:none!important}
+ html body:not(#njh) .post_content .njv .njv-full.njv-hero h1{font-size:clamp(34px,10vw,44px)!important;line-height:1.22!important}
+ html body:not(#njh) .post_content .njv .njv-full.njv-hero h1.em-h1{font-size:clamp(34px,9.4vw,42px)!important;line-height:1.3!important}
+}
+
+/* ---------- 4. 国の責任者（njg-hero）：写真を足して暗い帯に白い字 ---------- */
+html body:not(#njh) .njg-hero{color:#fff!important;background:#151312!important;display:flex;flex-direction:column;justify-content:center;min-height:min(84vh,760px)}
+html body:not(#njh) .njg-hero>.njh-img{position:absolute;inset:0;z-index:-2;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;object-position:60% 35%}
+html body:not(#njh) .njg-hero::before{background:linear-gradient(90deg,rgba(17,15,14,.92) 0%,rgba(17,15,14,.74) 44%,rgba(17,15,14,.2) 100%)!important}
+html body:not(#njh) .njg-hero h1{color:#fff!important}
+html body:not(#njh) .njg-hero .njg-lead,html body:not(#njh) .njg-hero p{color:rgba(255,255,255,.92)!important}
+html body:not(#njh) .njg-hero .njg-eyebrow{color:#ff8f8f!important}
+@media (max-width:767px){
+ html body:not(#njh) .njg-hero{min-height:calc(100svh - var(--njh-head))!important;justify-content:flex-end;padding:40svh 22px 34px!important;margin-top:-27px!important}
+ html body:not(#njh) .njg-hero::before{background:linear-gradient(0deg,rgba(17,15,14,.95) 0%,rgba(17,15,14,.82) 46%,rgba(17,15,14,.2) 76%,rgba(17,15,14,0) 100%)!important}
+ html body:not(#njh) .njg-hero>.njh-img{object-position:78% 28%}
+ html body:not(#njh) .njg-hero h1{font-size:clamp(32px,9.4vw,42px)!important;line-height:1.12!important}
+ html body:not(#njh) .njg-hero .njg-lead{font-size:15.5px!important;line-height:1.75!important}
+}
+
+/* ---------- 5. ニジ高（写真のスライドの上に文字） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) .nijin-hero-slider-wrapper{min-height:calc(100svh - var(--njh-head))!important;display:flex!important;flex-direction:column;justify-content:center}
+ html body:not(#njh) .nijin-hero-slider-wrapper .cover-main-catch{font-size:clamp(32px,9.2vw,40px)!important;line-height:1.4!important}
+}
+
+/* ---------- 6. ボランティア（写真を背景にして画面いっぱい） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) .njv-hero:not(.njv-full){position:relative!important;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--njh-head));display:flex!important;flex-direction:column;justify-content:flex-end;background:#1a1716!important;padding:40svh 0 34px!important}
+ html body:not(#njh) .njv-hero:not(.njv-full)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,10,9,.95) 0%,rgba(14,10,9,.82) 50%,rgba(14,10,9,.2) 80%,rgba(14,10,9,0) 100%)}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-wrap,html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-layout{position:static!important;transform:none!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-visual{position:absolute!important;inset:0!important;z-index:-2;margin:0!important;display:block!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-photo-main{position:absolute!important;inset:0!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-photo-main img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;border-radius:0!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-subphotos,html body:not(#njh) .njv-hero:not(.njv-full) figcaption{display:none!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-copy,html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-copy p,html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-meta{color:#fff!important;text-align:left!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-copy h1{color:#fff!important;text-align:left!important;font-size:clamp(32px,9.2vw,40px)!important;line-height:1.3!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-grad{-webkit-text-fill-color:initial!important;background:none!important;color:#ffd66b!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important;text-align:left!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-hero-copy>p:not(.njv-hero-meta){font-size:14.5px!important;line-height:1.8!important}
+ html body:not(#njh) .njv-hero:not(.njv-full) .njv-btn-ghost{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+}
+
+/* ---------- 7. 先生・リアル教室・専任サポート（at/ar/as） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) #academy-teacher .at-hero,html body:not(#njh) #academy-real .ar-hero{min-height:calc(100svh - var(--njh-head))!important}
+ html body:not(#njh) #academy-support .as-hero{display:flex!important;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - var(--njh-head))!important;padding-top:0!important}
+ html body:not(#njh) #academy-support .as-hero-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:70% 20%!important}
+ html body:not(#njh) #academy-support .as-shade{height:auto!important;bottom:0!important;background:linear-gradient(0deg,#2c2b28 0%,rgba(44,43,40,.86) 40%,rgba(44,43,40,0) 72%)!important}
+ html body:not(#njh) #academy-support .as-hero-content{padding:30svh 0 30px!important}
+}
+
+/* ---------- 8. 募集ポジション一覧（njj-hero）：写真を背景に ---------- */
+@media (max-width:767px){
+ html body:not(#njh) #njj .njj-hero{display:flex!important;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - var(--njh-head));background:#1a1716!important;isolation:isolate}
+ html body:not(#njh) #njj .njj-hero__photos{position:absolute!important;inset:0!important;aspect-ratio:auto!important;z-index:-2;margin:0!important;border-radius:0!important}
+ html body:not(#njh) #njj .njj-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,10,9,.94) 0%,rgba(14,10,9,.78) 46%,rgba(14,10,9,.1) 78%,rgba(14,10,9,0) 100%)}
+ html body:not(#njh) #njj .njj-hero__bar{position:absolute;top:0;left:0;right:0}
+ html body:not(#njh) #njj .njj-hero__inner{padding:36svh 0 30px!important}
+ html body:not(#njh) #njj .njj-hero__title,html body:not(#njh) #njj .njj-hero__line{color:#fff!important}
+ html body:not(#njh) #njj .njj-hero__count{color:rgba(255,255,255,.85)!important}
+ html body:not(#njh) #njj .njj-hero__count b{color:#ff7a7a!important}
+ html body:not(#njh) #njj .njj-hero__en{color:#ff8f8f!important}
+ html body:not(#njh) #njj .njj-hero__en::before{background:#ff8f8f!important}
+}
+
+/* ---------- 9. 英語・スペイン語のトップ・国の責任者の一覧（nijin-fv） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) .njx .nijin-fv{min-height:calc(100svh - var(--njh-head))!important;background:#1a1716!important;color:#fff}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__inner{min-height:calc(100svh - var(--njh-head))!important;align-items:flex-end!important;padding:38svh 22px 32px!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__photo{display:block!important;background-position:40% 30%!important;background-size:cover!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__overlay{background:linear-gradient(0deg,rgba(14,10,9,.95) 0%,rgba(14,10,9,.8) 48%,rgba(14,10,9,.15) 80%,rgba(14,10,9,0) 100%)!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__content{width:100%!important}
+ html body:not(#njh) .post_content .njx .nijin-fv .nijin-fv__title,html body:not(#njh) .njx .nijin-fv .nijin-fv__title *{color:#fff!important;text-align:left!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__title .nijin-fv__red{color:#ff7a7a!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__title-main{font-size:clamp(38px,11vw,50px)!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__label{color:#ff8f8f!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__label::before{background:#ff8f8f!important}
+ html body:not(#njh) .njx .nijin-fv p,html body:not(#njh) .njx .nijin-fv .nijin-fv__lead{color:rgba(255,255,255,.9)!important;text-align:left!important}
+ html body:not(#njh) .njx .nijin-fv .nijin-fv__button:not(.nijin-fv__button--primary){color:#fff!important;border-color:rgba(255,255,255,.75)!important;background:rgba(255,255,255,.1)!important}
+}
+
+/* ---------- 10. 社員・メンバー（nijin-mv） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) .nijin-mv{min-height:calc(100svh - var(--njh-head))!important;margin-top:-27px!important;align-items:flex-end!important;padding-bottom:40px}
+ html body:not(#njh) .nijin-mv::before{background:linear-gradient(0deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 38%,rgba(255,255,255,.25) 70%,rgba(255,255,255,0) 100%)!important}
+ html body:not(#njh) .nijin-mv .mv-main-copy-large{font-size:clamp(42px,12vw,54px)!important}
+}
+html body:not(#njh) .nijin-mv{min-height:max(clamp(360px,46vw,600px),min(84vh,720px))}
+
+/* ---------- 11. よくある質問（njf-head）：写真の帯 ---------- */
+html body:not(#njh) #njf .njf-head{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(62vh,540px);margin:0 0 36px;padding:56px 40px 44px;border-radius:22px;color:#fff;text-align:left;background:#1a1716}
+html body:not(#njh) #njf .njf-head>.njh-img{position:absolute;inset:0;z-index:-2;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;object-position:50% 40%}
+html body:not(#njh) #njf .njf-head::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,10,9,.9) 0%,rgba(14,10,9,.55) 45%,rgba(14,10,9,.1) 100%)}
+html body:not(#njh) #njf .njf-head::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--njh-rainbow)}
+html body:not(#njh) #njf .njf-head *{color:#fff!important;text-align:left!important}
+html body:not(#njh) #njf .njf-title{font-size:clamp(34px,5vw,52px)!important}
+@media (max-width:767px){
+ html body:not(#njh) #njf .njf-head{width:100vw;margin:-27px 0 30px calc(50% - 50vw);border-radius:0;padding:40px 22px 32px;min-height:calc(100svh - var(--njh-head))}
+ html body:not(#njh) #njf .njf-title{font-size:clamp(34px,10vw,44px)!important}
+}
+
+/* ---------- 12. ラニアス（rnx の hero） ---------- */
+@media (max-width:767px){
+ html body:not(#njh) .rnx>.hero{min-height:calc(100svh - var(--njh-head) - 40px);display:flex!important;flex-direction:column;justify-content:center}
+ html body:not(#njh) .rnx>.hero h1{font-size:clamp(34px,10vw,44px)!important;line-height:1.12!important}
+}
+
+/* ---------- 13. 写真の無い記事（題名だけ）：ぼかした写真の上に題名 ---------- */
+@media (min-width:960px){html body:not(#njh) .njh--nofig{display:flex}}
