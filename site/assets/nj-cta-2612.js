@@ -25,6 +25,9 @@
   }
   var v = pick('nj26v', VARIANTS), ph = pick('nj26p', PHOTOS);
   function send(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) { /* 送れなくても画面はそのまま */ } }
+  // Studio の「採用サイトの CTA」が GA4 のカスタムディメンションなしで位置・案ごとに数えられるように、
+  // 位置と案をイベント名に入れたもの（cta_view_top_B3・cta_click_mid など）も送る（2026-12-08 校長「CTAのクリック率をアナリティクスで見られるようにして」）。
+  function sendNamed(kind, p) { send('cta_' + kind + '_' + p.cta_position + (p.cta_variant ? '_' + p.cta_variant + p.cta_photo : ''), p); }
   function run() {
     var blocks = document.querySelectorAll('[data-nj26]');
     for (var i = 0; i < blocks.length; i++) (function (el) {
@@ -41,12 +44,13 @@
       var photo = pos === 'top' ? ph : '';
       var p = { cta_position: pos, cta_variant: variant, cta_photo: photo, article: slug };
       if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { send('nj_cta_view', p); io.disconnect(); } }, { threshold: 0.5 });
+        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { send('nj_cta_view', p); sendNamed('view', p); io.disconnect(); } }, { threshold: 0.5 });
         io.observe(el);
       }
       el.addEventListener('click', function (e) {
         var link = e.target.closest ? e.target.closest('a') : null; if (!link) return;
-        send('nj_cta_click', { cta_position: pos, cta_variant: variant, cta_photo: photo, article: slug, link_url: link.getAttribute('href') || '', interview: link.getAttribute('data-nj26-iv') || '' });
+        var cp = { cta_position: pos, cta_variant: variant, cta_photo: photo, article: slug, link_url: link.getAttribute('href') || '', interview: link.getAttribute('data-nj26-iv') || '' };
+        send('nj_cta_click', cp); sendNamed('click', cp);
       });
     })(blocks[i]);
   }

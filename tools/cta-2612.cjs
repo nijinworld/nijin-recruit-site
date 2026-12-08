@@ -19,7 +19,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'site');
 const APPLY = 'https://studio.nijin.app/recruit/apply';
 const CSS = '<link rel="stylesheet" href="/assets/nj-cta-2612.css?v=1">';
-const JS = '<script defer src="/assets/nj-cta-2612.js?v=2"></script>';
+const JS = '<script defer src="/assets/nj-cta-2612.js?v=3"></script>';
 
 // 真ん中に出す3人（GA4 の表示回数の多い順。2026-09-09〜12-07：ハイジ 487・せれてぃー 472・いっさ 456）。
 // インタビューの記事の中では、その人の代わりに4番目（こばはる 353）を出す。
