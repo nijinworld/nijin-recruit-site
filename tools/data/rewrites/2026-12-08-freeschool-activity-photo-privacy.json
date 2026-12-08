@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "slug": "freeschool-activity-photo-privacy",
+  "group": "C",
+  "position": 20.7,
+  "impressions": 1399,
+  "clicks": 4,
+  "goal": "B（20位以内）",
+  "mainQuery": "フリースクール 写真 SNS",
+  "changes": [
+    "題名を「フリースクールの写真とSNS｜個人情報・同意書・投稿前の10項目」に変え、ディスクリプション・OGP・構造化データ・一覧の題名をそろえた",
+    "見出しを12個から15個に組み立てなおし、最初に「SNSに載せる前の確認リスト10項目」を置いた",
+    "個人情報と肖像権の基本を足した（個人情報保護委員会ガイドライン通則編 2-1 事例3・Q&A1-62、こども基本法 第3条第3号、最高裁 平成17年11月10日判決）",
+    "同意書に入れる項目の表と文例、位置情報（Exif）の消し方、不登校の子どもならではの配慮、オンライン・メタバース授業の画面の扱いを足した",
+    "私物スマートフォンの撮影ルールに、こども性暴力防止法（日本版DBS）の資料の「不適切な行為」の例を足した",
+    "FAQ を6問に（ストーリーズ・同意書の見直しを足した）。参考資料を確かめた公の出どころに入れかえた",
+    "本文に手で書かれていた古い応募の囲み（infocta・recruit-mid・recruit-final）を消し、CTA を cta-2612 の3つだけにした",
+    "内部リンク：freeschool-shashin-keisai-doui・nihonban-dbs-juku・futoko-hogosha-mendan-shigoto・tankyuu-chiiki-kyouryoku-irai・freeschool-katsudou-kiroku",
+    "更新日の表示を足し、article:modified_time・dateModified・sitemap の lastmod を 2026-12-08 にした"
+  ]
+}
