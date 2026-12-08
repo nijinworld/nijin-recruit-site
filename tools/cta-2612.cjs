@@ -74,15 +74,23 @@ function elementEnd(h, start, tag) {
   while ((m = re.exec(h))) { if (m[1]) { depth--; if (depth === 0) return re.lastIndex; } else if (!m[0].endsWith('/>')) depth++; }
   return -1;
 }
-const OLD = ['nj-upcta', 'nj-cta', 'x-cta', 'nj-ivcta', 'nj-ivcta2', 'nj-acad', 'nj-botcta'];
-const oldRe = new RegExp(`<(div|aside|section)\\b[^>]*class="(${OLD.join('|')})(?:[ "])[^>]*>`, 'g');
+const OLD = ['nj-upcta', 'nj-cta', 'x-cta', 'nj-ivcta', 'nj-ivcta2', 'nj-acad', 'nj-botcta', 'nj-cta3'];
+// 名前がありふれた古い CTA（cta・cta-mini など）は、応募・募集のページへのリンクを含むときだけ消す（12/8 の別案 tools/cta3.cjs の一覧を引きつぐ）
+const OLD_IF_RECRUIT = ['cta', 'cta-mini', 'nj-cta-inline', 'nj-rv-cta', 'info-cta', 'sd-cta', 'mid-cta', 'nj-rw-cta', 'first-cta', 'ay-cta', 'hn-cta', 'sc-cta', 'yk-cta', 'nk-cta', 'cta-early', 'njtc-cta-box'];
+const RECRUIT_LINK = /studio\.nijin\.app\/recruit\/apply|href="(?:https:\/\/(?:recruit\.)?nijin\.co\.jp(?:\/recruit)?)?\/(?:positions|nijinacademy-teacher|nijinacademy-real|freeschool-kyoshitsucho-boshu|employment|engineer)?\/?(?:\?[^"]*)?"/;
+const oldRe = new RegExp(`<(div|aside|section)\\b[^>]*class="(${[...OLD, ...OLD_IF_RECRUIT].join('|')})(?:[ "])[^>]*>`, 'g');
 
 /** 前の CTA を消す。消した場所（文字の位置）と、どれだったか（上・真ん中・下）を返す。 */
 function removeOld(h) {
   const spots = [];
   for (;;) {
-    oldRe.lastIndex = 0; const m = oldRe.exec(h); if (!m) break;
-    let s = m.index, e = elementEnd(h, s, m[1]); if (e < 0) throw new Error('終わりのタグが見つからない：' + m[0]);
+    oldRe.lastIndex = 0; let m, e;
+    while ((m = oldRe.exec(h))) {
+      e = elementEnd(h, m.index, m[1]); if (e < 0) throw new Error('終わりのタグが見つからない：' + m[0]);
+      if (OLD.includes(m[2]) || RECRUIT_LINK.test(h.slice(m.index, e))) break;
+    }
+    if (!m) break;
+    let s = m.index;
     const cls = m[0].match(/class="([^"]+)"/)[1], base = m[2];
     // 直後の目印のコメント
     const after = h.slice(e).match(/^\s*<!--\s*[a-z0-9-]+:end\s*-->/); if (after) e += after[0].length;
@@ -94,7 +102,7 @@ function removeOld(h) {
       if (st) { const classes = [...st[1].matchAll(/\.([a-z][\w-]*)/gi)].map(x => x[1]); if (classes.length && classes.every(x => x.startsWith(base))) { s -= st[0].length; continue; } }
       break;
     }
-    const where = /nj-cta-middle/.test(cls) ? 'mid' : /nj-cta-bottom|x-final|nj-botcta/.test(cls) ? 'bottom' : /nj-cta-top|nj-upcta/.test(cls) ? 'top' : 'other';
+    const where = /nj-cta-middle|nj-cta3--mid/.test(cls) ? 'mid' : /nj-cta-bottom|x-final|nj-botcta|nj-cta3--bottom/.test(cls) ? 'bottom' : /nj-cta-top|nj-upcta|nj-cta3--top/.test(cls) ? 'top' : 'other';
     spots.push({ where, at: s });
     h = h.slice(0, s) + h.slice(e);
     for (const x of spots) if (x !== spots[spots.length - 1] && x.at > s) x.at -= (e - s);
@@ -118,6 +126,7 @@ function fixPage(file, slug) {
     body = body.slice(0, m.index) + body.slice(m.index + m[0].length);
   }
   const r = removeOld(body); body = r.spots.length ? r.h : body;
+  body = body.replace(/<!--\s*nj-upcta:(?:start|end)\s*-->\n?/g, ''); // 中身のない目印だけ残ったもの
   const firstSpot = w => ((mine.length ? mine : r.spots).find(x => x.where === w) || {}).at;
   // 上：前の上の CTA の場所 → なければ最初の h2 の前 → なければ本文の頭
   const h2s = [...body.matchAll(/<h2\b/g)].map(m => m.index);
@@ -129,6 +138,7 @@ function fixPage(file, slug) {
   const ins = [{ at: top, html: topBlock(slug) }, ...(mid !== undefined && mid > top ? [{ at: mid, html: midBlock(slug) }] : []), { at: Math.max(bottom, top), html: bottomBlock(slug) }].sort((a, b) => b.at - a.at);
   for (const x of ins) body = body.slice(0, x.at) + x.html + body.slice(x.at);
   h = head + body + tail;
+  h = h.replace(/<link[^>]*id="nj-cta3-css"[^>]*><script[^>]*id="nj-cta3-js"[^>]*><\/script>\n?/, ''); // 12/8 の別案（nj-cta3）の読みこみを外す
   if (!h.includes('/assets/nj-cta-2612.css')) h = h.replace('</head>', `${CSS}\n${JS}\n</head>`);
   if (h === before) return 'same';
   fs.writeFileSync(file, h);
