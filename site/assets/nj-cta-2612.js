@@ -13,9 +13,9 @@
   };
   // 写真も見出しとは別に出し分ける（2026-12-08 校長「どの言葉・どの写真がいちばんクリック率がいいか、毎週追う」）。番号は utm_content の「top-A2」の 2。
   var PHOTOS = {
-    1: { src: '/wp-content/uploads/2026/06/NIJINアカデミー-メタバース授業-768x576.jpg', alt: 'NIJINアカデミーのメタバースの授業', w: 768, h: 576, pos: '50% 50%' },
-    2: { src: '/wp-content/uploads/2026/04/採用HP-職種-3-768x432.jpg', alt: '自宅からオンラインで授業をするNIJINアカデミーの先生', w: 768, h: 432, pos: '60% 40%' },
-    3: { src: '/images/2026-12/nj26-children-600.jpg', alt: 'NIJINアカデミーの子どもたち', w: 600, h: 600, pos: '50% 45%' }
+    1: { src: '/wp-content/uploads/2026/06/NIJINアカデミー-メタバース授業-768x576.jpg', alt: 'NIJINアカデミーのメタバースの授業', w: 768, h: 576, pos: '58% 8%' },
+    2: { src: '/wp-content/uploads/2026/04/採用HP-職種-3-768x432.jpg', alt: '自宅からオンラインで授業をするNIJINアカデミーの先生', w: 768, h: 432, pos: '58% 6%' },
+    3: { src: '/images/2026-12/nj26-children-600.jpg', alt: 'NIJINアカデミーの子どもたち', w: 600, h: 600, pos: '50% 58%' }
   };
   function pick(key, table) {
     var ks = Object.keys(table), x;
