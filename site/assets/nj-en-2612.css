@@ -1,0 +1,141 @@
+/* =====================================================================
+   英語・スペイン語のページ（2026-12-09 校長「英語の記事のヒーロービューが全然ダメ。いい記事を真似て」
+   「英語なのに下の方に日本語」「図解を増やして」「CTA を上・中・下にちゃんと」）
+   - 中身は tools/en-2612.cjs が入れる（<html lang="en|es"> のページだけ）。
+   - ヒーローは「よく読まれている英語のキャリア記事」の形：明るい地に大きな題名・一文の要約・書き手と出典・
+     くっきりした大きな写真。暗いぼかしの枠はやめる。
+   - nj-hero-2612.css（日本語のページと共通）より強くするため、:is([lang]) を足して書く。
+   ===================================================================== */
+:root{--nje-r:#d92626;--nje-ink:#1f2328;--nje-mut:#5b6470;--nje-line:#ece6e3}
+
+/* ---------- 1. 記事のヒーロー ---------- */
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post{color:var(--nje-ink);background:linear-gradient(160deg,#ffffff 0%,#fff8f5 55%,#ffefe9 100%);border:1px solid var(--nje-line);min-height:0;padding:44px 44px 40px;gap:18px;box-shadow:0 10px 34px rgba(31,35,40,.06)}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post::before{display:none}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .njh__bg{display:none}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .njh__more{display:none}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .c-postTitle__ttl{color:var(--nje-ink)!important;font-size:clamp(28px,2.6vw,40px)!important;line-height:1.22!important;font-weight:800!important;letter-spacing:-.01em!important;text-shadow:none!important}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .c-postTimes,html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .c-postTimes *{color:var(--nje-mut)!important}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .p-articleMetas{color:var(--nje-mut)!important}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .p-articleThumb{background:#fff;box-shadow:0 16px 40px rgba(31,35,40,.16);border-radius:18px}
+.nje-dek{margin:0!important;font-size:18px;line-height:1.65;color:#3b424a;max-width:44em}
+.nje-by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:2px 0 0!important;padding:12px 0 0;border-top:1px solid var(--nje-line);font-size:13.5px;color:var(--nje-mut);line-height:1.5}
+.nje-by__av{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff3333,#ff8017,#f7c928,#65cd4d,#35aae5,#3154c8,#9149e7,#ff3333);color:#fff;font-weight:900;font-size:15px;box-shadow:inset 0 0 0 3px #fff}
+.nje-by__av span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--nje-r)}
+.nje-by__who{display:flex;flex-direction:column}
+.nje-by__who b{color:var(--nje-ink);font-size:14px}
+.nje-by__tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--nje-line);font-weight:700;color:#2f6b3a;font-size:12.5px}
+.nje-by__tag::before{content:"✓";font-weight:900}
+.nje-by__read{font-weight:700;color:var(--nje-ink)}
+@media (min-width:960px){
+ html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post.njh--card{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:44px 44px 40px}
+ html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .p-articleThumb{width:100%;aspect-ratio:16/9}
+ html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .p-articleThumb img{height:100%!important;object-fit:cover}
+}
+@media (max-width:959px){
+ html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post{min-height:0;padding:26px 18px 22px;margin:-27px 0 26px calc(50% - 50vw);border:0;border-bottom:1px solid var(--nje-line);box-shadow:none;justify-content:flex-start}
+ html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .c-postTitle__ttl{font-size:clamp(25px,7vw,32px)!important;line-height:1.25!important}
+ html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .p-articleThumb{border-radius:14px;box-shadow:0 10px 26px rgba(31,35,40,.14)}
+ .nje-dek{font-size:16px;line-height:1.65}
+ .nje-by{font-size:12.5px}
+}
+
+/* ---------- 2. 図解（手順は線でつないだ流れの図に） ---------- */
+html:is([lang^="en"],[lang^="es"]) .njg .njg-steps{position:relative;margin:1.6em 0;padding:0}
+html:is([lang^="en"],[lang^="es"]) .njg .njg-steps::before{content:"";position:absolute;left:30px;top:24px;bottom:24px;width:3px;border-radius:2px;background:linear-gradient(#fc3131,#ff8017 50%,#f7c928)}
+html:is([lang^="en"],[lang^="es"]) .njg .njg-steps li{background:#fff;border:1px solid #f1dcd7;box-shadow:0 4px 14px rgba(31,35,40,.05);padding:16px 18px 16px 70px;margin:0 0 14px}
+html:is([lang^="en"],[lang^="es"]) .njg .njg-steps li::before{left:13px;top:12px;width:38px;height:38px;line-height:38px;font-size:16px;box-shadow:0 0 0 5px #fff}
+html:is([lang^="en"],[lang^="es"]) .njg .njg-stats .njg-stat{background:#fff;border:1px solid #f3d2cc;box-shadow:0 4px 14px rgba(217,38,38,.06)}
+
+/* 図解の部品（新しい記事・リライトで使う。表は図解に数えない）
+   njd-flow  … 横並びの流れ（矢印つき）        <ol class="njd-flow"><li><b>1</b>…</li></ol>
+   njd-ladder… 段の図（給与・役職の段）        <ol class="njd-ladder"><li><b>名前</b><span>数字</span></li></ol>（上が高い）
+   njd-bars  … 横棒グラフ                       <ul class="njd-bars"><li style="--v:72%"><b>名前</b><span>数字</span></li></ul>
+   njd-vs    … 2つを並べて比べる               <div class="njd-vs"><div><h4>A</h4><ul>…</ul></div><div><h4>B</h4><ul>…</ul></div></div>
+   njd-map   … 地域・州ごとのカード            <ul class="njd-map"><li><b>地域</b><span>違い</span></li></ul>
+   どれも <figure class="njd"> … <figcaption>出典・年</figcaption></figure> で囲む。 */
+figure.njd{margin:1.8em 0!important;padding:20px 18px 14px;border-radius:16px;background:#fffaf8;border:1px solid #f3dcd6}
+figure.njd figcaption{margin-top:10px;font-size:12.5px;color:var(--nje-mut);text-align:left}
+.njd-ttl{margin:0 0 12px!important;font-weight:800;font-size:16px;color:var(--nje-ink)}
+.njd-flow{display:flex;flex-wrap:wrap;gap:10px;list-style:none!important;padding:0!important;margin:0!important;counter-reset:njd}
+.njd-flow li{position:relative;flex:1 1 150px;margin:0!important;padding:14px 14px 14px;border-radius:12px;background:#fff;border:2px solid #fbd5d5;font-size:14px;line-height:1.55}
+.njd-flow li::before{content:none!important}
+.njd-flow li b{display:block;color:var(--nje-r);font-size:13px;letter-spacing:.04em;margin-bottom:4px}
+.njd-flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:12px;height:12px;border-top:3px solid var(--nje-r);border-right:3px solid var(--nje-r);transform:translateY(-50%) rotate(45deg);background:transparent;z-index:1}
+.njd-ladder{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:6px}
+.njd-ladder li{margin:0!important;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;color:#fff;background:var(--nje-r);font-size:14.5px}
+.njd-ladder li::before{content:none!important}
+.njd-ladder li:nth-child(1){margin-right:0!important}
+.njd-ladder li:nth-child(2){margin-right:6%!important;background:#e2473a}
+.njd-ladder li:nth-child(3){margin-right:12%!important;background:#ea6a43}
+.njd-ladder li:nth-child(4){margin-right:18%!important;background:#ef8a4d}
+.njd-ladder li:nth-child(n+5){margin-right:24%!important;background:#f3a35d}
+.njd-ladder span{font-weight:800;white-space:nowrap}
+.njd-bars{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:10px}
+.njd-bars li{margin:0!important;display:grid;grid-template-columns:minmax(90px,30%) 1fr;align-items:center;gap:10px;font-size:14px}
+.njd-bars li::before{content:none!important}
+.njd-bars li span{position:relative;display:block;height:30px;border-radius:8px;background:#f6e7e3;overflow:hidden;font-weight:800;line-height:30px;padding-left:10px;color:var(--nje-ink);z-index:0}
+.njd-bars li span::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v,50%);background:linear-gradient(90deg,#fc3131,#ff8a5b);border-radius:8px;z-index:-1}
+.njd-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.njd-vs>div{background:#fff;border-radius:12px;border:2px solid #fbd5d5;padding:14px 16px}
+.njd-vs>div:last-child{border-color:#bcd8f5}
+.njd-vs h4{margin:0 0 8px!important;font-size:16px;border:0!important;padding:0!important}
+.njd-vs ul{margin:0!important;padding-left:1.1em!important;font-size:14px}
+.njd-map{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.njd-map li{margin:0!important;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #eadad6;font-size:13.5px;line-height:1.55}
+.njd-map li::before{content:none!important}
+.njd-map li b{display:block;font-size:15px;color:var(--nje-r)}
+@media (max-width:640px){
+ .njd-flow{flex-direction:column}
+ .njd-flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-10px;transform:translateX(-50%) rotate(135deg)}
+ .njd-vs{grid-template-columns:1fr}
+ .njd-ladder li:nth-child(n){margin-right:0!important}
+}
+
+/* ---------- 3. CTA（英語・スペイン語）：nj-cta-2612.css の形を使い、文字だけ英語の書体に ---------- */
+html:is([lang^="en"],[lang^="es"]) .nj26{font-family:inherit}
+html:is([lang^="en"],[lang^="es"]) .nj26 .nj26-h{word-break:normal;letter-spacing:-.005em}
+.nj26-local{display:block;margin-top:12px!important;font-size:13.5px;color:var(--nje-mut)}
+.nj26-local a{color:var(--nje-r)!important;font-weight:700}
+.nj26-bottom .nj26-local{color:#c9ced4}
+.nj26-bottom .nj26-local a{color:#ffb4a8!important}
+
+/* ---------- 4. 横の列（英語・スペイン語） ---------- */
+.nje-side{display:flex;flex-direction:column;gap:18px}
+.nje-sc{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--nje-line);box-shadow:0 6px 20px rgba(31,35,40,.06)}
+.nje-sc img{display:block;width:100%!important;height:150px!important;object-fit:cover;margin:0!important}
+.nje-sc__b{padding:14px 16px 16px}
+.nje-sc__ey{margin:0 0 4px!important;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--nje-r)}
+.nje-sc__h{margin:0 0 6px!important;font-size:17px;font-weight:800;line-height:1.35;color:var(--nje-ink)}
+.nje-sc__t{margin:0 0 12px!important;font-size:13.5px;line-height:1.6;color:var(--nje-mut)}
+.nje-sc a.nje-btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--nje-r);color:#fff!important;font-weight:800;font-size:15px;text-decoration:none!important}
+.nje-sc a.nje-btn-o{background:#fff;color:var(--nje-r)!important;border:2px solid var(--nje-r)}
+.nje-side__ttl{margin:4px 0 0!important;padding:0 0 8px;font-weight:800;font-size:16px;border-bottom:3px solid #fc3131;color:var(--nje-ink)}
+.nje-side ul{list-style:none!important;margin:0!important;padding:0!important}
+.nje-side ul li{margin:0!important;padding:0!important}
+.nje-side ul li::before{content:none!important}
+.nje-list a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:var(--nje-ink)!important;font-size:14px;font-weight:700;line-height:1.45;text-decoration:none!important}
+.nje-list a:hover{color:var(--nje-r)!important}
+.nje-more{font-size:14px;font-weight:700;color:var(--nje-r)!important}
+.nje-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nje-chips a{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid #eadad6;background:#fff;font-size:13px;font-weight:700;color:var(--nje-ink)!important;text-decoration:none!important}
+.nje-chips a:hover{border-color:var(--nje-r);color:var(--nje-r)!important}
+
+/* ---------- 5. 下の帯（フッター・英語・スペイン語） ---------- */
+.nje-foot{background:#1f2328;color:#d5d9de;padding:48px 0 36px;margin:0}
+.nje-foot__in{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+.nje-foot__brand p{margin:0 0 10px!important;font-size:14px;line-height:1.7}
+.nje-foot__brand .nje-foot__h{font-size:22px;font-weight:800;color:#fff;line-height:1.35}
+.nje-foot h3{margin:0 0 10px!important;font-size:13px!important;letter-spacing:.1em;text-transform:uppercase;color:#ffb4a8!important;border:0!important;padding:0!important;background:none!important}
+.nje-foot ul{list-style:none!important;margin:0!important;padding:0!important}
+.nje-foot li{margin:0 0 8px!important;padding:0!important}
+.nje-foot li::before{content:none!important}
+.nje-foot a{color:#e9ecef!important;font-size:14px;text-decoration:none!important}
+.nje-foot a:hover{color:#fff!important;text-decoration:underline!important}
+@media (max-width:820px){.nje-foot__in{grid-template-columns:1fr 1fr}.nje-foot__brand{grid-column:1/-1}}
+/* 下の CTA の見出しは h2（目次から飛べるように）。記事の h2 の線・余白を消す */
+html:is([lang^="en"],[lang^="es"]) .njg .nj26 h2.nj26-h,html:is([lang^="en"],[lang^="es"]) .nj26 h2.nj26-h{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font-size:26px;line-height:1.35;color:#fff}
+html:is([lang^="en"],[lang^="es"]) .nj26 h2.nj26-h::before,html:is([lang^="en"],[lang^="es"]) .nj26 h2.nj26-h::after{content:none!important;display:none!important}
+.nje-foot{border-radius:18px}
+/* 段の図：狭い画面では数字を次の行に（切れないように） */
+.njd-ladder li{flex-wrap:wrap}
+@media (max-width:640px){.njd-ladder li{flex-direction:column;align-items:flex-start;gap:2px}.njd-ladder span{white-space:normal;overflow-wrap:anywhere}.njd-bars li{grid-template-columns:1fr}.njd-bars li span{font-size:13px}}

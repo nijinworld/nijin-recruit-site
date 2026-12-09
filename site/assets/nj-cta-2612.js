@@ -17,13 +17,42 @@
     2: { src: '/wp-content/uploads/2026/04/採用HP-職種-3-768x432.jpg', alt: '自宅からオンラインで授業をするNIJINアカデミーの先生', w: 768, h: 432, pos: '58% 6%' },
     3: { src: '/images/2026-12/nj26-children-600.jpg', alt: 'NIJINアカデミーの子どもたち', w: 600, h: 600, pos: '50% 58%' }
   };
+  // 英語・スペイン語の記事（2026-12-09 校長「英語の記事も CTA を上・中・下に。NIJINアカデミーでやりたい・NIJINで働きたいと思ってもらえる記事に」）。
+  // 中身は tools/en-2612.cjs。案は日本語と別に数える（ブラウザに覚えるキーも別）。utm_content の形は同じ（スラッグ|top-A1）。
+  var LANG = (document.documentElement.getAttribute('lang') || 'ja').slice(0, 2);
+  if (LANG === 'en') {
+    VARIANTS = {
+      A: { h: 'Teach the children school didn’t fit. From home.', t: 'NIJIN Academy is an alternative school from Japan with a metaverse campus. We are forming founding teacher teams in 14 countries and regions.' },
+      B: { h: 'Your teaching experience matters even more outside school.', t: 'Be a homeroom teacher on NIJIN Academy’s metaverse campus: small live online classes, from home, for children who find school hard.' },
+      C: { h: 'Small live classes. A metaverse campus. Your home.', t: 'NIJIN Academy has welcomed 1,000+ children in Japan since 2023. Now we are looking for founding teachers in 14 countries and regions.' },
+      D: { h: 'Not quitting teaching. Teaching differently.', t: 'Keep your current job or start fresh. NIJIN Academy teachers work remotely, and dual-career roles let you teach and help build a school.' }
+    };
+    PHOTOS = {
+      1: { src: '/wp-content/uploads/2026/06/NIJINアカデミー-メタバース授業-768x576.jpg', alt: 'A live class on the NIJIN Academy metaverse campus', w: 768, h: 576, pos: '58% 8%' },
+      2: { src: '/wp-content/uploads/2026/11/nj-team-role-teacher.jpg', alt: 'A teacher teaching a live online class with a headset', w: 1280, h: 715, pos: '50% 30%' },
+      3: { src: '/images/2026-12/nj26-children-600.jpg', alt: 'Children at NIJIN Academy in Japan', w: 600, h: 600, pos: '50% 58%' }
+    };
+  } else if (LANG === 'es') {
+    VARIANTS = {
+      A: { h: 'Funda NIJIN Academy en tu país.', t: 'Una escuela alternativa de Japón con campus en el metaverso. Buscamos a la persona que la dirija como responsable de negocio y directora. No hace falta haber sido docente.' },
+      B: { h: 'Una escuela para quienes no encajan. Dirígela tú.', t: 'Más de 1.000 niños y niñas en Japón desde 2023. Ahora buscamos a quien funde y dirija NIJIN Academy en su país.' },
+      C: { h: 'De dar clases a dirigir tu propia escuela.', t: 'Como Director/a de País, lideras el negocio y la escuela. Puedes empezar con un contrato de servicios, sin dejar tu trabajo actual.' },
+      D: { h: 'No es una franquicia: es tu escuela.', t: 'Creamos juntos una empresa local y tú tienes el 20 % de las acciones. Como guía, el 10 % de los ingresos es para ti.' }
+    };
+    PHOTOS = {
+      1: { src: '/wp-content/uploads/2026/06/NIJINアカデミー-メタバース授業-768x576.jpg', alt: 'Una clase en el campus del metaverso de NIJIN Academy', w: 768, h: 576, pos: '58% 8%' },
+      2: { src: '/wp-content/uploads/2026/11/nj-team-remote.jpg', alt: 'Una docente en una videollamada con su equipo desde casa', w: 1280, h: 715, pos: '50% 30%' },
+      3: { src: '/images/2026-12/nj26-children-600.jpg', alt: 'Niños y niñas de NIJIN Academy en Japón', w: 600, h: 600, pos: '50% 58%' }
+    };
+  }
+  var KEY = LANG === 'en' ? '-en' : LANG === 'es' ? '-es' : '';
   function pick(key, table) {
     var ks = Object.keys(table), x;
     try { x = localStorage.getItem(key); } catch (e) { x = null; }
     if (!table[x]) { x = ks[Math.floor(Math.random() * ks.length)]; try { localStorage.setItem(key, x); } catch (e) { /* 覚えられなくても出す */ } }
     return x;
   }
-  var v = pick('nj26v', VARIANTS), ph = pick('nj26p', PHOTOS);
+  var v = pick('nj26v' + KEY, VARIANTS), ph = pick('nj26p' + KEY, PHOTOS);
   function send(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) { /* 送れなくても画面はそのまま */ } }
   // Studio の「採用サイトの CTA」が GA4 のカスタムディメンションなしで位置・案ごとに数えられるように、
   // 位置と案をイベント名に入れたもの（cta_view_top_B3・cta_click_mid など）も送る（2026-12-08 校長「CTAのクリック率をアナリティクスで見られるようにして」）。
@@ -42,14 +71,14 @@
         if (a) a.href = a.href.replace(/(utm_content=[^&]*%7Ctop-)[A-Z][0-9]?/, '$1' + v + ph);
       }
       var photo = pos === 'top' ? ph : '';
-      var p = { cta_position: pos, cta_variant: variant, cta_photo: photo, article: slug };
+      var p = { cta_position: pos, cta_variant: variant, cta_photo: photo, article: slug, cta_lang: LANG };
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { send('nj_cta_view', p); sendNamed('view', p); io.disconnect(); } }, { threshold: 0.5 });
         io.observe(el);
       }
       el.addEventListener('click', function (e) {
         var link = e.target.closest ? e.target.closest('a') : null; if (!link) return;
-        var cp = { cta_position: pos, cta_variant: variant, cta_photo: photo, article: slug, link_url: link.getAttribute('href') || '', interview: link.getAttribute('data-nj26-iv') || '' };
+        var cp = { cta_position: pos, cta_variant: variant, cta_photo: photo, article: slug, cta_lang: LANG, link_url: link.getAttribute('href') || '', interview: link.getAttribute('data-nj26-iv') || '' };
         send('nj_cta_click', cp); sendNamed('click', cp);
       });
     })(blocks[i]);
