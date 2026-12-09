@@ -21,6 +21,8 @@ const pngPairs = [];
 for (const [from, to] of Object.entries(pngMap)) {
   const enc = encodeURI(from), encTo = encodeURI(to);
   pngPairs.push([from, to]);
+  // 構造化データ（JSON-LD）の中は「\/」の形。ここも置きかえないと、記事の画像が 404 のままになる（2026-12-09：137 枚）
+  pngPairs.push([from.split('/').join('\\/'), to.split('/').join('\\/')]);
   if (enc !== from) { pngPairs.push([enc, encTo]); pngPairs.push([enc.replace(/%[0-9A-F]{2}/g, m => m.toLowerCase()), encTo.replace(/%[0-9A-F]{2}/g, m => m.toLowerCase())]); }
 }
 pngPairs.sort((a, b) => b[0].length - a[0].length); // 長い名前から（-300x200.png などの取り違えを防ぐ）
