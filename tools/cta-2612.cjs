@@ -24,7 +24,7 @@ const JS = '<script defer src="/assets/nj-cta-2612.js?v=3"></script>';
 // 真ん中に出す3人（GA4 の表示回数の多い順。2026-09-09〜12-07：ハイジ 487・せれてぃー 472・いっさ 456）。
 // インタビューの記事の中では、その人の代わりに4番目（こばはる 353）を出す。
 const PEOPLE = [
-  { slug: 'interview-haiji', nick: 'ハイジ', name: '松本 真実さん', img: '/wp-content/uploads/2026/03/IMG_3271-e1774166937279-150x150.jpg', before: '公立小中学校の教員を8年', now: 'メタバース担任・校舎長・広報', quote: '自分の挑戦を、子どもたちの幸せに。' },
+  { slug: 'interview-haiji', nick: 'ハイジ', name: '松本 真実さん', img: '/images/2026-12/haiji-avatar.jpg', before: '公立小中学校の教員を8年', now: 'メタバース担任・校舎長・広報', quote: '自分の挑戦を、子どもたちの幸せに。' },
   { slug: 'interview-seren', nick: 'せれてぃー', name: '菊地 世恋さん', img: '/wp-content/uploads/2026/08/緑-白-シンプル-副業-アイキャッチ-ブログバナー-150x150.jpg', before: '小学校の教員。5年目で退職', now: 'メタバース担任・企業連携', quote: '先生自身が挑戦し、子どもの世界を広げる。' },
   { slug: 'interview-issa', nick: 'いっさ', name: '伊佐 隆さん', img: '/wp-content/uploads/2026/05/採用HP-職種-17-150x150.jpg', before: '民間企業で働きながら（兼業）', now: '2クラスの担任・企業や自治体との共創', quote: '本業と教育の二刀流で、自分も成長できる。' },
   { slug: 'interview-kobaharu', nick: 'こばはる', name: '小林 遥さん', img: '/wp-content/uploads/2026/05/採用HP-職種-5-300x169.jpg', before: '高校・中学校・英語教室', now: '3児を育てながら在宅でメタバース担任', quote: '3人の育児も、一人ひとりへの教育も。' },
