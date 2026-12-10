@@ -35,12 +35,12 @@ const exists = rel => fs.existsSync(path.join(ROOT, rel, 'index.html'));
 // ---- 先生のインタビュー（日本語の CTA と同じ人。英語・スペイン語のインタビューがある人だけ） ----
 const PEOPLE = {
   en: [
-    { slug: 'interview-haiji', nick: 'Haiji', name: 'Mami Matsumoto', img: '/wp-content/uploads/2026/03/IMG_3271-e1774166937279-150x150.jpg', before: '8 years as a public school teacher in Japan', now: 'Metaverse homeroom teacher, campus lead and PR', quote: 'My own challenges lead to children’s happiness.' },
+    { slug: 'interview-haiji', nick: 'Haiji', name: 'Mami Matsumoto', img: '/images/2026-12/haiji-avatar.jpg', before: '8 years as a public school teacher in Japan', now: 'Metaverse homeroom teacher, campus lead and PR', quote: 'My own challenges lead to children’s happiness.' },
     { slug: 'interview-issa', nick: 'Issa', name: 'Takashi Isa', img: '/wp-content/uploads/2026/05/採用HP-職種-17-150x150.jpg', before: 'Working at a private company', now: 'Homeroom teacher of two classes, alongside his company job', quote: 'Business and education together. I grow in both.' },
     { slug: 'interview-kobaharu', nick: 'Kobaharu', name: 'Haruka Kobayashi', img: '/wp-content/uploads/2026/05/採用HP-職種-5-300x169.jpg', before: 'High school, junior high and English school teacher', now: 'Raising three children, teaching from home', quote: 'Raising three kids, and still there for every child.' },
   ],
   es: [
-    { slug: 'interview-haiji', nick: 'Haiji', name: 'Mami Matsumoto', img: '/wp-content/uploads/2026/03/IMG_3271-e1774166937279-150x150.jpg', before: '8 años como docente en escuelas públicas de Japón', now: 'Tutora en el metaverso, responsable de campus y comunicación', quote: 'Mis propios retos llevan a la felicidad de los niños.' },
+    { slug: 'interview-haiji', nick: 'Haiji', name: 'Mami Matsumoto', img: '/images/2026-12/haiji-avatar.jpg', before: '8 años como docente en escuelas públicas de Japón', now: 'Tutora en el metaverso, responsable de campus y comunicación', quote: 'Mis propios retos llevan a la felicidad de los niños.' },
     { slug: 'interview-issa', nick: 'Issa', name: 'Takashi Isa', img: '/wp-content/uploads/2026/05/採用HP-職種-17-150x150.jpg', before: 'Trabajaba en una empresa privada', now: 'Tutor de dos clases, sin dejar su empresa', quote: 'Empresa y educación a la vez: crezco en las dos.' },
     { slug: 'interview-kobaharu', nick: 'Kobaharu', name: 'Haruka Kobayashi', img: '/wp-content/uploads/2026/05/採用HP-職種-5-300x169.jpg', before: 'Docente de bachillerato, secundaria e inglés', now: 'Cría a tres hijos y enseña desde casa', quote: 'Tres hijos, y aun así presente para cada niño.' },
   ],
