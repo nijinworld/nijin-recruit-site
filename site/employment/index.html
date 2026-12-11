@@ -1579,6 +1579,14 @@ html,body{overflow-x:clip}
 .njv .em-pts{grid-template-columns:1fr}
 .njv .em-ba{grid-template-columns:1fr}
 }
+.njv .em-vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;max-width:960px;margin:40px auto 0}
+.post_content .njv .em-vids .njg-video img{width:100%;height:100%;object-fit:cover}
+.njv .em-vids figure{margin:0 !important}
+.njv .em-vids figcaption{padding:16px 4px 0}
+.njv .em-vids .em-vids__who{display:block;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;font-size:17px;color:var(--ink)}
+.njv .em-vids .em-vids__role{display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--rs)}
+.njv .em-vids .em-vids__t{margin:9px 0 10px !important;font-size:14.5px;line-height:1.7;color:var(--sub)}
+.njv .em-vids figcaption a{font-size:14px;font-weight:700}
 </style>
 <div class="njv">
 <section class="njv-full njv-hero em-hero">
@@ -1751,6 +1759,17 @@ html,body{overflow-x:clip}
 </ul>
 </div>
 </div>
+<p class="njv-lead" style="max-width:860px;margin:44px auto 0;text-align:center"><span class="bx">その​変化を、​本人の​言葉で。</span></p>
+<div class="em-vids">
+<figure>
+<a class="njg-video" data-yt="VzeK7HcA_QQ" data-lang="ja" href="https://www.youtube.com/watch?v=VzeK7HcA_QQ" target="_blank" rel="noopener"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://i.ytimg.com/vi/VzeK7HcA_QQ/maxresdefault.jpg" alt="菊地世恋さん（せれてぃー）が話す採用動画" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/VzeK7HcA_QQ/hqdefault.jpg'" class="lazyload" ><noscript><img decoding="async" src="https://i.ytimg.com/vi/VzeK7HcA_QQ/maxresdefault.jpg" alt="菊地世恋さん（せれてぃー）が話す採用動画" loading="lazy"></noscript><span class="njg-video__play" aria-hidden="true"></span></a>
+<figcaption><b class="em-vids__who">菊地 世恋さん（せれてぃー）</b><span class="em-vids__role">メタバース担任・企業連携・WEB</span><p class="em-vids__t">「不登校だった」と堂々と言える日まで｜元小学校教員がNIJINに参画した理由</p><a href="/interview-seren/">インタビューを読む →</a></figcaption>
+</figure>
+<figure>
+<a class="njg-video" data-yt="krcT9rS1Mp4" data-lang="ja" href="https://www.youtube.com/watch?v=krcT9rS1Mp4" target="_blank" rel="noopener"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://i.ytimg.com/vi/krcT9rS1Mp4/maxresdefault.jpg" alt="小林遥さん（こばはる）が話す採用動画" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/krcT9rS1Mp4/hqdefault.jpg'" class="lazyload" ><noscript><img decoding="async" src="https://i.ytimg.com/vi/krcT9rS1Mp4/maxresdefault.jpg" alt="小林遥さん（こばはる）が話す採用動画" loading="lazy"></noscript><span class="njg-video__play" aria-hidden="true"></span></a>
+<figcaption><b class="em-vids__who">小林 遥さん（こばはる）</b><span class="em-vids__role">メタバース担任・自治体連携</span><p class="em-vids__t">3人の子どもを育てながら、在宅でメタバースのクラス担任をしています。</p><a href="/interview-kobaharu/">インタビューを読む →</a></figcaption>
+</figure>
+</div>
 <p class="njv-src em-people__all"><a href="/staff/">メンバーのインタビューを読む →</a></p>
 </section>
 <section class="njv-sec njv-sec--tint" id="pay">
@@ -1851,6 +1870,9 @@ html,body{overflow-x:clip}
 <div class="njv-btns"><a class="njv-btn" href="https://studio.nijin.app/recruit/apply?job=corporate&amp;utm_source=nijin.co.jp&amp;utm_medium=recruit_page&amp;utm_campaign=employment&amp;utm_content=final_cta&#038;article_id=employment%7Cother">正社員にエントリー&nbsp;→</a><a class="njv-btn njv-btn--ghost" href="/positions/">ほかの募集を見る</a></div>
 </div>
 </section>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.njg-video');if(!a||a.classList.contains('is-on'))return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;a.classList.add('is-on');a.appendChild(f);});
+</script>
 <a class="njv-sticky" href="https://studio.nijin.app/recruit/apply?job=corporate&amp;utm_source=nijin.co.jp&amp;utm_medium=recruit_page&amp;utm_campaign=employment&amp;utm_content=sticky&#038;article_id=employment%7Cother">正社員にエントリー&nbsp;→</a>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "正社員（教育×事業）｜メタバース・リアル教室・放課後プロジェクトの担任とウェブ・企業連携", "description": "<p>NIJINの正社員は、教育の現場と事業の両方を受け持ちます。</p><ul><li>メタバース校舎で3クラスの担任（週2）</li><li>リアル教室の担当（週2）</li><li>放課後プロジェクトの担当（週2）</li><li>ウェブや企業との連携などの事業の仕事</li></ul><p>勤務地：東京駅周辺に開設予定のオフィス（フルタイムで出社できる方）。勤務時間：フレックスタイム制、1日8時間（休憩1時間）。報酬：年収600万円スタート／800万円スタート（昇給・賞与は評価制度にもとづく）。固定残業代（月40時間分）を含む。賞与年2回。家賃補助月3万円・社会保険完備・交通費支給。入社時期2027年4月。土日祝休み、夏季休暇・年末年始休暇・有給休暇。試用期間6か月。定年なし。</p>", "identifier": {"@type": "PropertyValue", "name": "株式会社NIJIN", "value": "corporate-fulltime"}, "datePosted": "2026-11-20", "validThrough": "2027-05-31T23:59:59+09:00", "employmentType": "FULL_TIME", "hiringOrganization": {"@type": "Organization", "name": "株式会社NIJIN", "sameAs": "https://nijin.co.jp/", "logo": "https://recruit.nijin.co.jp/wp-content/uploads/2026/03/1.jpg"}, "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressCountry": "JP"}}, "baseSalary": {"@type": "MonetaryAmount", "currency": "JPY", "value": {"@type": "QuantitativeValue", "minValue": 6000000, "maxValue": 8000000, "unitText": "YEAR"}}, "url": "https://recruit.nijin.co.jp/employment/"}</script>
