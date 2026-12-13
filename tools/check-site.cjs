@@ -5,6 +5,7 @@
 //   - 古い住所（nijin.co.jp/recruit・WordPress の API）が残っていないか
 //   - どのページにも <title> と canonical（recruit.nijin.co.jp の同じページ）があるか
 //   - hreflang（日本語・英語・スペイン語の対応）の行き先があるか
+//   - PR のぶつかりの印（<<<<<<< など）が残っていないか
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'site');
 const HOST = 'https://recruit.nijin.co.jp';
@@ -33,6 +34,8 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   if (rel === '/404.html') continue;
   const pagePath = rel.replace(/index\.html$/, '');
   if (!/<title>[^<]+<\/title>/.test(h)) add('タイトルが無い', rel, '');
+  // PR のぶつかりを直しきれずに残った印（<<<<<<< / >>>>>>>）。そのまま公開すると、題名や本文が2つずつ出てしまう
+  if (/^(<{7}|>{7})( |$)/m.test(h)) add('ぶつかりの印が残っている', rel, '<<<<<<< や >>>>>>> の行');
   const canon = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
   if (!canon) add('canonical が無い', rel, '');
   // canonical がほかのページを指すのは、同じ中身の正式なページを決めているとき（WordPress の設定どおり）。行き先が無いときだけ「だめ」
