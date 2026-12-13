@@ -82,6 +82,42 @@
         send('nj_cta_click', cp); sendNamed('click', cp);
       });
     })(blocks[i]);
+    bar(blocks);
+  }
+  // スマホの下の小さな応募の帯（2026-12-10）。日本語の記事だけ・上の CTA を読み過ぎてから・どの CTA も見えていないときだけ出す。
+  // 応募ボタンは上の CTA と同じ応募先で、utm_medium=article_sticky・utm_content=スラッグ|sticky にする（Studio の記録で帯からの応募を数えられる）。
+  // ×で閉じたら、そのタブでは出さない。GA4 には nj_cta_view・nj_cta_click（cta_position: sticky）と cta_view_sticky・cta_click_sticky を送る。
+  function bar(blocks) {
+    if (LANG !== 'ja' || !('IntersectionObserver' in window)) return;
+    var top = document.querySelector('[data-nj26=top]'), a = top && top.querySelector('[data-nj26-apply]');
+    if (!a) return;
+    try { if (sessionStorage.getItem('nj26bar') === 'x') return; } catch (e) { /* 覚えられなくても出す */ }
+    var slug = top.getAttribute('data-slug') || '';
+    var href = a.getAttribute('href').replace('utm_medium=article_top', 'utm_medium=article_sticky').replace(/(utm_content=[^&]*%7C)top-[A-Z][0-9]?/, '$1sticky');
+    var el = document.createElement('div');
+    el.className = 'nj26-bar'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'NIJINアカデミーの先生の募集');
+    el.innerHTML = '<p class="nj26-bar-t"><b>NIJINアカデミーの先生を募集中</b>フルリモート・週3日から・副業OK</p><a class="nj26-bar-btn" href="">応募する</a><button type="button" class="nj26-bar-x" aria-label="閉じる">×</button>';
+    el.querySelector('a').setAttribute('href', href);
+    document.body.appendChild(el);
+    var p = { cta_position: 'sticky', cta_variant: '', cta_photo: '', article: slug, cta_lang: LANG };
+    var passedTop = false, seen = 0, shown = false, closed = false;
+    function update() {
+      var on = !closed && passedTop && seen === 0;
+      el.classList.toggle('is-on', on); document.documentElement.classList.toggle('nj26-bar-on', on);
+      if (on && !shown) { shown = true; send('nj_cta_view', p); sendNamed('view', p); }
+    }
+    var io = new IntersectionObserver(function (es) {
+      for (var k = 0; k < es.length; k++) {
+        var e = es[k], was = e.target.__nj26in;
+        e.target.__nj26in = e.isIntersecting;
+        if (e.isIntersecting !== !!was) seen += e.isIntersecting ? 1 : (was ? -1 : 0);
+        if (e.target === top) passedTop = !e.isIntersecting && e.boundingClientRect.top < 0;
+      }
+      update();
+    });
+    for (var i = 0; i < blocks.length; i++) io.observe(blocks[i]);
+    el.querySelector('a').addEventListener('click', function () { var cp = {}; for (var k in p) cp[k] = p[k]; cp.link_url = href; cp.interview = ''; send('nj_cta_click', cp); sendNamed('click', cp); });
+    el.querySelector('.nj26-bar-x').addEventListener('click', function () { closed = true; try { sessionStorage.setItem('nj26bar', 'x'); } catch (e) { /* そのままで */ } update(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
