@@ -20,10 +20,25 @@ const escLite = s => s.replace(/&/g, '&amp;');
 // 古い順に並べる（同じ記事を2回リライトしたとき、1回目→2回目の順に置きかえる）
 const logs = fs.existsSync(LOG_DIR) ? fs.readdirSync(LOG_DIR).filter(f => f.endsWith('.json')).sort()
   .map(f => JSON.parse(fs.readFileSync(path.join(LOG_DIR, f), 'utf8'))) : [];
-const pairs = [];
+// その記事の「いま公開されている題名・説明文」を読む（記録が古いまま広がるのを防ぐため）
+function live(slug) {
+  const f = path.join(ROOT, slug, 'index.html');
+  if (!fs.existsSync(f)) return null;
+  const h = fs.readFileSync(f, 'utf8');
+  const t = h.match(/<title>([^<]*)<\/title>/);
+  const d = h.match(/<meta name="description" content="([^"]*)"/);
+  const un = x => x ? x.replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').trim() : '';
+  return { title: un(t && t[1]), desc: un(d && d[1]) };
+}
+
+const pairs = [], skipped = [];
 for (const e of logs) {
-  for (const [o, n] of [[e.oldTitle, e.newTitle], [e.oldDescription, e.newDescription]]) {
+  const cur = live(e.slug);
+  if (!cur) { skipped.push(`${e.slug}：記事が見つかりません`); continue; }
+  for (const [o, n, kind, now] of [[e.oldTitle, e.newTitle, '題名', cur.title], [e.oldDescription, e.newDescription, '説明文', cur.desc]]) {
     if (!o || !n || o === n) continue;
+    // 記録が古い（記事の今の中身と違う）ときは広げない
+    if (now !== n.trim()) { skipped.push(`${e.slug}：記録の${kind}が今の記事と違うので飛ばしました`); continue; }
     for (const [a, b] of [[o, n], [esc(o), esc(n)], [escLite(o), escLite(n)]]) {
       if (!pairs.some(p => p.from === a && p.slug === e.slug)) pairs.push({ slug: e.slug, from: a, to: b });
     }
@@ -37,10 +52,19 @@ for (const f of walk(ROOT)) {
   let h = fs.readFileSync(f, 'utf8'), n = 0;
   for (const p of pairs) {
     if (rel === `${p.slug}/index.html`) continue;
-    const parts = h.split(p.from);
-    if (parts.length > 1) { n += parts.length - 1; bySlug[p.slug] = (bySlug[p.slug] || 0) + parts.length - 1; h = parts.join(p.to); }
+    // 新しい題名が古い題名を含むとき（例：末尾に【2027年度】を足した）、
+    // そのまま置きかえると動かすたびに足され続けるので、先に新しい題名を目印に逃がす
+    const MARK = '\u0000SYNC\u0000';
+    let t = p.to.includes(p.from) ? h.split(p.to).join(MARK) : h;
+    const parts = t.split(p.from);
+    if (parts.length > 1) { n += parts.length - 1; bySlug[p.slug] = (bySlug[p.slug] || 0) + parts.length - 1; t = parts.join(p.to); }
+    h = t.split(MARK).join(p.to);
   }
   if (n) { changedFiles++; changes += n; if (!dry) fs.writeFileSync(f, h); }
 }
 console.log(`${dry ? '（ためし）' : ''}置きかえ ${changes} か所・ページ ${changedFiles}`);
 for (const [s, c] of Object.entries(bySlug)) console.log(`  ${s}: ${c} か所`);
+if (skipped.length) {
+  console.log(`飛ばした記録 ${skipped.length} 件（記録と記事の中身が合っていません。記録を直してください）:`);
+  for (const m of skipped) console.log(`  ${m}`);
+}
