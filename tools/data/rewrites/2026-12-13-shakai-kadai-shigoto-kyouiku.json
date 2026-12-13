@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-13",
+  "slug": "shakai-kadai-shigoto-kyouiku",
+  "group": "順位データなし",
+  "position": null,
+  "impressions": null,
+  "goal": "上位（順位データなし。主役ワードで10位以内）",
+  "mainQuery": "社会課題を解決する仕事（順位の表が見られなかったため、題名から推定）",
+  "oldTitle": "社会課題を解決する仕事がしたい人へ｜教育で事業をつくるという選択と3つの関わり方",
+  "newTitle": "社会課題を解決する仕事がしたい人へ｜教育で事業をつくる3つの関わり方と始め方",
+  "changes": [
+    "題名に「始め方」を入れ、記事の6章（始めるための3ステップ）と合わせた",
+    "よくある質問を2問足した（立場の違い・資格）。内部リンク2本（/kyouiku-gyoukai-tenshoku-shikaku/・/igyoushu-kara-kyouiku-gyoukai/）",
+    "FAQPage の構造化データを新しく入れた（6問）",
+    "記事の上に「更新日」を足し、更新日を 2026-12-13 に"
+  ]
+}
