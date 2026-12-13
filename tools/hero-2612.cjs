@@ -44,6 +44,12 @@ function njgImage(slug) {
   return k ? `/wp-content/uploads/2026/11/nj-team-${k}-hero.jpg` : '/wp-content/uploads/2026/11/nj-team-remote.jpg';
 }
 const FAQ_IMG = '/wp-content/uploads/2026/03/02-1024x684.jpg';
+// 一覧の表紙：写真がはっきり見えるように、決めた写真を使う（ぼかさない）（2026-12-13 こっちゃん）
+const LIST_IMG = [
+  [/^category\/career-tips\/career-change(\/|$)/, '/wp-content/uploads/2026/05/採用HP-職種-17-1536x864.jpg', '58% 28%'], // 先生から転職したい：いっささん
+  [/^category\/(workplace\/)?子育て中(\/|$)/, '/wp-content/uploads/2026/05/採用HP-職種-5-1536x864.jpg', '30% 30%'], // 子育て中：こばはるさん
+  [/^category\/career-tips(\/|$)/, '/wp-content/uploads/2026/03/02-1024x684.jpg', '50% 45%'], // 教育キャリアコラム：みんなの集合写真
+];
 // もともとヒーローがあるページ（CSS だけで縦長にする）
 const OWN_HERO = /class="[^"]*\b(rt2-hero|njv-hero|njg-hero|at-hero|ar-hero|as-hero|njj-hero|nijin-fv|nijin-mv|njf-head)\b|nijin-hero-slider-wrapper|class="rnx"/;
 
@@ -85,9 +91,11 @@ function transform(h, slug) {
         const t = out.slice(m.index).match(/<img[^>]*class="c-postThumb__img[^"]*"[^>]*>/);
         bg = t ? smallest(t[0]) : null;
       } else bg = localUrl((out.match(/<meta property="og:image" content="([^"]*)"/) || [])[1]);
-      const kind = isList ? 'list' : 'page';
+      const hit = isList ? LIST_IMG.find(([rx]) => rx.test(slug)) : null;
+      const kind = isList ? (hit ? 'list njh--clear' : 'list') : 'page';
       const eyebrow = isList ? '' : `<p class="njh__eyebrow">NIJIN ${/^(en|es)\//.test(slug) ? (slug.startsWith('es/') ? 'Trabaja con nosotros' : 'Careers') : '採用情報'}</p>`;
-      const open = `<!--njh-a--><div class="njh njh--${kind}">${bg ? bgImg(bg) : ''}<div class="njh__in">${eyebrow}<!--/njh-a-->`;
+      const bgHtml = hit ? `<div class="njh__bg" aria-hidden="true"><img src="${esc(hit[1])}" alt="" decoding="async" fetchpriority="high" style="object-position:${hit[2]}"></div>` : (bg ? bgImg(bg) : '');
+      const open = `<!--njh-a--><div class="njh njh--${kind}">${bgHtml}<div class="njh__in">${eyebrow}<!--/njh-a-->`;
       const end = `<!--njh-b--></div></div><!--/njh-b-->`;
       out = out.slice(0, m.index) + open + m[0] + end + out.slice(m.index + m[0].length);
     }
