@@ -26,9 +26,12 @@ function live(slug) {
   if (!fs.existsSync(f)) return null;
   const h = fs.readFileSync(f, 'utf8');
   const t = h.match(/<title>([^<]*)<\/title>/);
+  const SUFFIX = ' - NIJINの採用情報｜教育スタートアップ'; // 一部のページの <title> の末尾に付くサイト名
   const d = h.match(/<meta name="description" content="([^"]*)"/);
   const un = x => x ? x.replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').trim() : '';
-  return { title: un(t && t[1]), desc: un(d && d[1]) };
+  let title = un(t && t[1]);
+  if (title.endsWith(SUFFIX)) title = title.slice(0, -SUFFIX.length).trim();
+  return { title, desc: un(d && d[1]) };
 }
 
 const pairs = [], skipped = [];
