@@ -119,5 +119,42 @@
     el.querySelector('a').addEventListener('click', function () { var cp = {}; for (var k in p) cp[k] = p[k]; cp.link_url = href; cp.interview = ''; send('nj_cta_click', cp); sendNamed('click', cp); });
     el.querySelector('.nj26-bar-x').addEventListener('click', function () { closed = true; try { sessionStorage.setItem('nj26bar', 'x'); } catch (e) { /* そのままで */ } update(); });
   }
+  // 記事ごとに「エントリー」「募集要項」「募集ポジション」へのクリックを数える（2026-12-15 こっちゃん「ABCだけじゃなくて、エントリー・募集要項・募集ポジションにクリックした回数も追いたい」）。
+  // 応募の囲みの中だけでなく、上のメニュー・横の列・本文・フッターのリンクも数える。nj_cta_click はそのまま（別のイベント）。
+  // GA4 に nj_job_click（link_type: entry / youkou / positions、link_area: どこのリンクか、article: 記事のスラッグ）を送る。
+  // カスタムディメンションなしでも数えられるように、job_click_entry・job_click_youkou・job_click_positions も送る（ページのパスで記事ごとに分けられる）。
+  var JOBS = /^\/(?:(?:en|es)\/)?(?:nijinacademy-teacher|nijinacademy-real|nijinacademy-personal-support|nijin-high-school|nijin-academy-country-head|houkago-project|engineer|employment|volunteer|training|ranius-research-collaboration-pro-bono)\/?$/;
+  function jobType(a) {
+    var u;
+    try { u = new URL(a.getAttribute('href') || '', location.href); } catch (e) { return ''; }
+    if (u.hostname === 'studio.nijin.app' && u.pathname.indexOf('/recruit/apply') === 0) return 'entry';
+    if (u.hostname !== location.hostname) return '';
+    var p = u.pathname.replace(/^\/recruit(?=\/)/, '');
+    if (/^\/(?:(?:en|es)\/)?positions\/?$/.test(p) || ((p === '/' || p === '') && u.hash === '#positions')) return 'positions';
+    if (JOBS.test(p)) return 'youkou';
+    return '';
+  }
+  function jobArea(a) {
+    var b = a.closest('[data-nj26]');
+    if (b) return 'cta_' + b.getAttribute('data-nj26');
+    if (a.closest('.nj26-bar')) return 'cta_sticky';
+    if (a.closest('#header, .l-header, .l-fixHeader, #sp_menu, .p-spMenu')) return 'header';
+    if (a.closest('#sidebar, .l-sidebar')) return 'sidebar';
+    if (a.closest('#footer, .l-footer, #breadcrumb')) return 'footer';
+    if (a.closest('.c-postContent, .post_content, article, main')) return 'body';
+    return 'other';
+  }
+  function jobSlug() {
+    var t = document.querySelector('[data-nj26][data-slug]');
+    if (t) return t.getAttribute('data-slug');
+    var m = location.pathname.replace(/^\/recruit(?=\/)/, '').match(/^\/(?:(?:en|es)\/)?([^\/]+)\/?$/);
+    return m ? decodeURIComponent(m[1]) : (location.pathname === '/' ? 'top' : '');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+    var type = jobType(a); if (!type) return;
+    var jp = { link_type: type, link_area: jobArea(a), article: jobSlug(), link_url: a.getAttribute('href') || '', cta_lang: LANG };
+    send('nj_job_click', jp); send('job_click_' + type, jp);
+  }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
