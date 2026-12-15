@@ -12,6 +12,11 @@
 //   上（top）   ：NIJINアカデミーの先生に応募。見出しは4つの案（A〜D）を assets/nj-cta-2612.js が人ごとに出し分け、
 //                 応募ボタンの utm_content に案の印（top-A など）を付ける。Studio の応募の記録で、どの案から応募が来たか数えられる。
 //   真ん中（mid）：社員インタビュー3人（GA4 の 9/9〜12/7 でいちばん読まれた3本：ハイジ・せれてぃー・いっさ）。
+//   仕事（job） ：その記事を読む人に合う「仕事の中身」のページへ（2026-12-16 せれてぃー
+//                 「記事を読んで『もっと知りたい』と思ったときに、その職種の詳細ページに飛びづらい・隠れている」）。
+//                 在宅・子育ての文脈の記事 → /nijinacademy-teacher/（NIJINアカデミーの先生）
+//                 転職・ビジネス・正社員・スタートアップの文脈の記事 → /employment/（株式会社NIJINの正社員）
+//                 真ん中（インタビュー）のすぐ前に入れる。応募ボタンではなく「仕事の中身を見る」ボタン。
 //   下（bottom）：株式会社NIJIN「教育問題を、仕組みから解決する。」エントリー・募集ポジション。
 // 消すもの（前の CTA。ほかの部分はさわらない）：nj-upcta・nj-cta（上・真ん中・下）・x-cta・nj-ivcta・nj-ivcta2・nj-acad・nj-botcta と、
 //   その直前にある「その CTA だけの <style>」・目印のコメント。
@@ -44,6 +49,71 @@ function topBlock(slug) {
 <div class="nj26-btns"><a class="nj26-btn" data-nj26-apply href="${applyUrl(slug, 'article_top', `${slug}|top-A`, 'academy-teacher')}">NIJINアカデミーの先生に応募する</a><a class="nj26-sub" href="/nijinacademy-teacher/">仕事の中身を見る →</a></div>
 <p class="nj26-note">応募は約20〜30分。途中で保存して、あとから続けられます。</p></div>
 </aside><!-- nj-cta2612:top:end -->`;
+}
+
+// ---- 「仕事の中身」へ案内する囲み（2026-12-16 せれてぃー）----
+// どちらのページへ案内するかは、記事の題名・説明文・スラッグの言葉で決める。
+//   A＝在宅・子育ての文脈 → /nijinacademy-teacher/　B＝転職・ビジネス・正社員の文脈 → /employment/
+// 強い言葉は3点、弱い言葉は1点。同点なら A。どちらも0点の記事には入れない（むりに入れない）。
+const JOB_A_STRONG = ['在宅', 'リモート', 'テレワーク', '自宅', '子育て', '育児', 'ママ', 'ワーママ', '主婦', '産休', '育休', '時短', '扶養', 'ダブルワーク'];
+const JOB_A_WEAK = ['副業', '兼業', 'パート', '家庭', '不登校', 'フリースクール', '担任', '学童', '保育', 'すきま'];
+const JOB_B_STRONG = ['正社員', 'スタートアップ', 'ベンチャー', 'ビジネス', '起業', '経営', 'マーケティング', 'エンジニア', '営業', '広報', '二刀流', '転職', '異業種', '第二新卒', '民間', '一般企業', '会社員'];
+const JOB_B_WEAK = ['就職', '事業', 'キャリア', '年収', '給料', '昇給', '退職', '管理職', '面接', '職務経歴書', '志望動機', '求人', '社会人', '辞めたい', '辞める', 'やめたい', '向いてない', '休職', '復職', '働き方'];
+
+/** この記事に出す「仕事の中身」の案内（'A'・'B'・null）。 */
+function jobVariant(slug, h) {
+  // NIJIN 自身の仕事の記事・社員インタビューは、いつも NIJINアカデミーの先生の案内
+  if (/^(interview|nijin)/.test(slug)) return 'A';
+  const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+  const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  const t = slug + ' ' + title + ' ' + desc;
+  const n = ks => ks.filter(k => t.includes(k)).length;
+  const a = 3 * n(JOB_A_STRONG) + n(JOB_A_WEAK), b = 3 * n(JOB_B_STRONG) + n(JOB_B_WEAK);
+  if (!a && !b) return null;
+  return a >= b ? 'A' : 'B';
+}
+
+const JOBS = {
+  A: {
+    label: 'NIJINアカデミーの先生の仕事',
+    href: '/nijinacademy-teacher/',
+    img: '/images/2026-12/kyouin-menkyo-zaitaku-work-rw1.jpg',
+    alt: '自宅からオンラインで授業をする先生',
+    w: 1200, h: 675,
+    eyebrow: 'NIJINアカデミーの先生　仕事の中身',
+    head: '自宅から、<wbr>8人のクラスの担任を。',
+    text: '一日の流れ、必要な時間帯、報酬の目安、選考の進み方まで。先生の仕事の中身を、1ページにまとめています。',
+    chips: ['一日の流れ', '必要な時間帯', '報酬の目安', '選考の進み方'],
+    btn: '先生の仕事の中身を見る',
+    note: '読むのに5分ほど。応募の前に、仕事の中身だけ見られます。',
+  },
+  B: {
+    label: '株式会社NIJINの正社員の仕事',
+    href: '/employment/',
+    img: '/wp-content/uploads/2026/10/edu-startup-tenshoku-small-office-standing-desk-tablet-morning.jpg',
+    alt: 'オフィスでパソコンに向かって働く人たち',
+    w: 1024, h: 576,
+    eyebrow: '株式会社NIJIN　正社員募集',
+    head: '教えて、つくる。<wbr>教育とビジネスの二刀流。',
+    text: '子どもの担任をしながら、事業づくり・企業連携・広報にも関わる正社員の仕事です。一日の流れと条件を、1ページにまとめています。',
+    chips: ['年収600万円／800万円スタート', '東京駅周辺に出社', 'フレックス（1日8時間）', '2027年4月入社'],
+    btn: '正社員の仕事の中身を見る',
+    note: '読むのに5分ほど。応募の前に、仕事の中身だけ見られます。',
+  },
+};
+
+function jobBlock(slug, v) {
+  const j = JOBS[v];
+  const chips = j.chips.map(c => `<li>${esc(c)}</li>`).join('');
+  return `<!-- nj-cta2612:job:start --><aside class="nj26 nj26-top nj26-job" data-nj26="job" data-slug="${esc(slug)}" aria-label="${esc(j.label)}">
+<img class="nj26-photo" src="${j.img}" alt="${esc(j.alt)}" width="${j.w}" height="${j.h}" loading="lazy">
+<div class="nj26-main"><p class="nj26-eyebrow">${esc(j.eyebrow)}</p>
+<p class="nj26-h">${j.head}</p>
+<p class="nj26-t">${esc(j.text)}</p>
+<ul class="nj26-chips">${chips}</ul>
+<div class="nj26-btns"><a class="nj26-btn" href="${j.href}">${esc(j.btn)}</a><a class="nj26-sub" href="/positions/">ほかの募集も見る →</a></div>
+<p class="nj26-note">${esc(j.note)}</p></div>
+</aside><!-- nj-cta2612:job:end -->`;
 }
 
 function midBlock(slug) {
@@ -118,6 +188,7 @@ function fixPage(file, slug) {
   let body = h.slice(ps, pe);
   // 前にこの道具で入れたものを消し、その場所を覚える（もう一度動かしても同じ場所に入る）
   // 消した場所には目印の文字（\u0001M:上など）をいったん置き、ほかの部分を消し終えてから場所を数える（消すたびに場所がずれないように）
+  body = body.replace(/<!-- nj-cta2612:job:start -->[\s\S]*?<!-- nj-cta2612:job:end -->/g, ''); // 「仕事の中身」はいつも真ん中の前に入れ直すので、場所は覚えない
   body = body.replace(/<!-- nj-cta2612:(top|mid|bottom):start -->[\s\S]*?<!-- nj-cta2612:\1:end -->/g, (_, w) => `\u0001M:${w}\u0001`);
   const r = removeOld(body); body = r.h;
   body = body.replace(/<!--\s*nj-upcta:(?:start|end)\s*-->\n?/g, ''); // 中身のない目印だけ残ったもの
@@ -152,14 +223,21 @@ function fixPage(file, slug) {
   }
   // 下：いつも本文の終わり（閉じタグの前）。前の下の CTA は記事の途中にあることもあったので、その場所は使わない。
   const bottom = body.length - '</div>'.length;
-  const ins = [{ at: top, html: topBlock(slug) }, ...(mid !== undefined && mid > top ? [{ at: mid, html: midBlock(slug) }] : []), { at: Math.max(bottom, top), html: bottomBlock(slug) }].sort((a, b) => b.at - a.at);
+  const hasMid = mid !== undefined && mid > top;
+  const jv = jobVariant(slug, h); // 「仕事の中身」の案内（A＝先生・B＝正社員・null＝入れない）
+  const ins = [
+    { at: top, html: topBlock(slug) },
+    ...(hasMid ? [{ at: mid, html: midBlock(slug) }] : []),
+    ...(jv && hasMid ? [{ at: mid, html: jobBlock(slug, jv) }] : []),
+    { at: Math.max(bottom, top), html: bottomBlock(slug) },
+  ].sort((a, b) => b.at - a.at);
   for (const x of ins) body = body.slice(0, x.at) + x.html + body.slice(x.at);
   h = head + body + tail;
   h = h.replace(/<link[^>]*id="nj-cta3-css"[^>]*><script[^>]*id="nj-cta3-js"[^>]*><\/script>\n?/, ''); // 12/8 の別案（nj-cta3）の読みこみを外す
   if (!h.includes('/assets/nj-cta-2612.css')) h = h.replace('</head>', `${CSS}\n${JS}\n</head>`);
   if (h === before) return 'same';
   fs.writeFileSync(file, h);
-  return `ok:消した${r.spots.length}・真ん中${mid !== undefined && mid > top ? 'あり' : 'なし'}`;
+  return `ok:消した${r.spots.length}・真ん中${hasMid ? 'あり' : 'なし'}・仕事の中身${jv && hasMid ? jv : 'なし'}`;
 }
 
 // 記事（投稿）かどうかは、WordPress から写したときの印 post_type":"post" で見る（固定ページ・一覧は直さない）。
