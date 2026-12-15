@@ -20,7 +20,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'site');
 const APPLY = 'https://studio.nijin.app/recruit/apply';
-const HEAD = `<!--nje-l--><link rel="stylesheet" href="/assets/nj-cta-2612.css?v=1"><link rel="stylesheet" href="/assets/nj-en-2612.css?v=2"><script defer src="/assets/nj-cta-2612.js?v=4"></script><!--/nje-l-->`;
+const HEAD = `<!--nje-l--><link rel="stylesheet" href="/assets/nj-cta-2612.css?v=1"><link rel="stylesheet" href="/assets/nj-en-2612.css?v=2"><script defer src="/assets/nj-cta-2612.js?v=5"></script><!--/nje-l-->`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unent = s => String(s).replace(/&#0?39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&#8217;/g, '’').replace(/&#8211;/g, '–').replace(/&#8212;/g, '—').replace(/&amp;/g, '&');
 
