@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-16",
+  "slug": "kyouin-idou-naiji-itsu",
+  "group": "B",
+  "position": 5.1,
+  "impressions": 21410,
+  "clicks": 205,
+  "goal": "A（4位以内）",
+  "mainQuery": "教員 異動 内示 いつ（あわせて「教員 異動 何年」）",
+  "oldTitle": "教員・先生の異動は何年ごと？内示は3月が多い｜東京都などの目安と準備",
+  "newTitle": "教員の異動の内示はいつ？3月が多い｜公表は3月下旬・何年ごとかの目安",
+  "oldDescription": "教員の異動の内示は多くの自治体で3月、公式の公表は3月下旬が多いです。小学校・中学校の先生が何年で異動の対象になるか、東京都・北海道・川崎市などの公式資料の目安と、内示の前後にすることを整理しました。",
+  "newDescription": "教員の異動の内示は多くの自治体で3月、一般への公表は3月下旬が多いです（2026年4月1日付けは東京都・大阪市が3月27日、神奈川県が3月30日）。何年ごとに異動するかは自治体でちがい、東京都・大阪府・北海道などの公式資料で確かめた目安と、内示の前後にすることをまとめました。",
+  "changes": [
+    "題名・説明文を「内示はいつ」の答えが先に出る形に変えた（h1・og・twitter・構造化データもそろえた）",
+    "リード文と1章の結論を、3月・公表は3月下旬・2027年4月分は未公表、の順に書き直した",
+    "「何年ごと」は自治体でちがうと明記し、確かめられた自治体（東京都・大阪府・北海道・川崎市・一宮市・川越市）だけを名前つきで残した",
+    "東京都の例外（6年到達でも具申・内申で対象外）と、校長・副校長の年数（58歳未満・同一校4年以上／副校長3年以上）を追加",
+    "FAQ に「内示は3月の何日か」「2027年4月の異動の内示はいつか」の2問を追加（計9問）",
+    "3章の「この記事を書いている10月は」を12月の状況（調整期・内示まで3か月）に更新",
+    "内部リンクに /kyouin-naiji-go-yameru/ を追加",
+    "更新日（2026-12-16 +09:00）と sitemap の lastmod をそろえた"
+  ],
+  "verifiedOn": "2026-12-16",
+  "sources": [
+    "東京都教育委員会「第4章 任用」 https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/02_03_04_3",
+    "東京都教育委員会「東京都公立学校教員の異動について（令和8年4月1日付け）」更新日2026年3月27日 https://www.kyoiku.metro.tokyo.lg.jp/information/topics/2026/03/2026032701",
+    "東京都教育委員会「令和8年度（令和9年4月1日異動）公立小中学校教員公募について（通知）」 https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/2026-06-24-140339-039",
+    "神奈川県「公立学校教職員の人事異動について（令和8年3月31日、4月1日付け）」2026年3月30日・教員異動3,220人 https://www.pref.kanagawa.jp/docs/y4g/prs/r2258268.html",
+    "川崎市教育委員会「令和7年度教職員人事異動実施要領（案）」 https://www.city.kawasaki.jp/880/cmsfiles/contents/0000168/168786/060820gian17siryo.pdf",
+    "大阪市「令和7年度末 大阪市立学校園の人事異動について」令和8年3月27日14時発表 https://www.city.osaka.lg.jp/hodoshiryo/kyoiku/0000675662.html",
+    "大阪府「令和9年度公立小中学校教職員人事取扱要領」 https://www.pref.osaka.lg.jp/documents/35667/r9syocyu.doc",
+    "大阪府「令和4年度の公立小中学校教職員人事取扱要領」 https://www.pref.osaka.lg.jp/documents/95007/r4syocyu.doc",
+    "北海道教育委員会「人事異動について」 https://www.dokyoi.pref.hokkaido.lg.jp/hk/kks/jinjiidounitsuite.html",
+    "一宮市教育委員会「令和8年度教職員定期人事異動方針について」 https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/066/421/2025.9gian.pdf",
+    "川越市教育委員会「令和8年度当初教職員人事異動の方針・細部事項について」 https://www.city.kawagoe.saitama.jp/_res/projects/default_project/_page_/001/018/083/shiryo7-7-2.pdf"
+  ]
+}
