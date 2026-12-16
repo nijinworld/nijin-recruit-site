@@ -59,6 +59,8 @@ const JOB_A_STRONG = ['在宅', 'リモート', 'テレワーク', '自宅', '�
 const JOB_A_WEAK = ['副業', '兼業', 'パート', '家庭', '不登校', 'フリースクール', '担任', '学童', '保育', 'すきま'];
 const JOB_B_STRONG = ['正社員', 'スタートアップ', 'ベンチャー', 'ビジネス', '起業', '経営', 'マーケティング', 'エンジニア', '営業', '広報', '二刀流', '転職', '異業種', '第二新卒', '民間', '一般企業', '会社員'];
 const JOB_B_WEAK = ['就職', '事業', 'キャリア', '年収', '給料', '昇給', '退職', '管理職', '面接', '職務経歴書', '志望動機', '求人', '社会人', '辞めたい', '辞める', 'やめたい', '向いてない', '休職', '復職', '働き方'];
+// 子どもの現場で働く仕事の記事（放課後・支援員・スタッフなど）は、先生の案内を優先する
+const JOB_A_SITE = ['放課後', '学童', 'アフタースクール', 'フリースクール', '支援員', '指導員', 'スタッフの仕事', 'スタッフ募集', '家庭教師', 'オンライン講師', '探究塾', 'マイクロスクール', '居場所'];
 
 /** この記事に出す「仕事の中身」の案内（'A'・'B'・null）。 */
 function jobVariant(slug, h) {
@@ -68,6 +70,8 @@ function jobVariant(slug, h) {
   const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   const t = slug + ' ' + title + ' ' + desc;
   const n = ks => ks.filter(k => t.includes(k)).length;
+  // 子どもの現場の仕事の記事は、強いビジネスの言葉がないかぎり先生の案内
+  if (JOB_A_SITE.some(k => t.includes(k)) && !n(JOB_B_STRONG)) return 'A';
   const a = 3 * n(JOB_A_STRONG) + n(JOB_A_WEAK), b = 3 * n(JOB_B_STRONG) + n(JOB_B_WEAK);
   if (!a && !b) return null;
   return a >= b ? 'A' : 'B';
