@@ -9,7 +9,7 @@
 :root{--nje-r:#d92626;--nje-ink:#1f2328;--nje-mut:#5b6470;--nje-line:#ece6e3}
 
 /* ---------- 1. 記事のヒーロー ---------- */
-html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post{color:var(--nje-ink);background:linear-gradient(160deg,#ffffff 0%,#fff8f5 55%,#ffefe9 100%);border:1px solid var(--nje-line);min-height:0;padding:44px 44px 40px;gap:18px;box-shadow:0 10px 34px rgba(31,35,40,.06)}
+html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post{color:var(--nje-ink);background:linear-gradient(160deg,#ffffff 0%,#fff8f5 55%,#ffefe9 100%)!important;border:1px solid var(--nje-line);min-height:0;padding:44px 44px 40px;gap:18px;box-shadow:0 10px 34px rgba(31,35,40,.06)}
 html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post::before{display:none}
 html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .njh__bg{display:none}
 html:is([lang^="en"],[lang^="es"]) body:not(#njh) .njh.njh--post .njh__more{display:none}
