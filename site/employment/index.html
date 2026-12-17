@@ -1623,6 +1623,30 @@ html,body{overflow-x:clip}
  .njv .em-shift__b::before{content:"教員のころ";display:block;margin-bottom:5px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#9a9188}
  .njv .em-shift__a::before{content:"NIJINで働いて";display:block;margin-bottom:5px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--rd)}
 }
+.njv .ul{background:linear-gradient(transparent 58%,#FFDFBB 58%);font-weight:700;padding:0 1px}
+.post_content .njv .ul{color:inherit !important}
+.njv .em-pt{padding:0;overflow:hidden}
+.njv .em-pt__img{display:block;aspect-ratio:16/9;overflow:hidden;background:#f6efe7}
+.post_content .njv .em-pt__img img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;display:block}
+.njv .em-pt__b{padding:20px 24px 24px}
+.njv .em-trw{list-style:none !important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1120px;margin:34px auto 0 !important;padding:0 !important;counter-reset:none}
+.njv .em-trw li{position:relative;margin:0 !important;padding:22px 22px 22px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 28px rgba(120,70,20,.07)}
+.njv .em-trw li::before{content:none !important}
+.post_content .njv .em-trw__no{display:flex;align-items:baseline;gap:10px;margin:0 0 8px !important}
+.njv .em-trw__no b{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-size:13px;font-weight:900;color:#fff;background:var(--r);border-radius:999px;padding:3px 11px;line-height:1.6}
+.njv .em-trw__no span{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--rd)}
+.post_content .njv .em-trw h3{font-size:18px !important;margin:0 0 7px !important}
+.njv .em-trw p{font-size:14.5px;line-height:1.75;color:var(--sub);margin:0 !important}
+.post_content .njv .em-trw__lead{max-width:860px;margin:40px auto 0 !important;text-align:center;font-size:16px;line-height:1.9;color:var(--sub)}
+.njv .em-people.em-trp{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.njv .em-trp .em-person__b{gap:6px;padding:14px 16px 16px}
+.njv .em-trp .em-person__name{font-size:17px}
+.njv .em-trp .em-person__name small{display:block;margin-left:0}
+.njv .em-trb{justify-content:center;margin-top:34px}
+.njv #training .njv-btn--ghost{background:#fff;color:var(--rd) !important;border:1.5px solid #F6C9A8;box-shadow:0 8px 20px rgba(120,70,20,.08)}
+.njv #training .njv-src{text-align:center;max-width:820px;margin-left:auto;margin-right:auto}
+@media (max-width:980px){.njv .em-trw{grid-template-columns:repeat(2,minmax(0,1fr))}.njv .em-people.em-trp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.njv .em-trw{grid-template-columns:1fr;gap:12px}.njv .em-trw li{padding:18px 18px}.njv .em-pt__b{padding:18px 18px 20px}}
 </style>
 <div class="njv">
 <section class="njv-full njv-hero em-hero">
@@ -1661,10 +1685,10 @@ html,body{overflow-x:clip}
 <p class="njv-lead"><span class="bx">学校を​離れる​ことは、​教育を​あきらめる​ことでは​ありません。​時間割も、​教科書も、​学区も​ない​場所だからこそ、​先生が​一から​つくれる​教育が​あります。</span></p>
 </div>
 <div class="em-pts">
-<div class="em-pt"><b>授業を一からつくる</b><h3><span class="bx">企業と、​授業そのものを​つくる</span></h3><p>教科書のとおりに進めるのではなく、企業の商品や現場を題材にして、世の中にまだない授業を一からつくれます。つくった授業は、全国の子どもが受けます。</p></div>
-<div class="em-pt"><b>仕組みをつくる</b><h3><span class="bx">自治体と、​学びの​仕組みを​つくる</span></h3><p>市や教育委員会と組んで、学校に行けない子の居場所や、出席扱いの仕組みそのものをつくれます。1つの教室ではなく、まちごと変えていく仕事です。</p></div>
-<div class="em-pt"><b>舞台をつくる</b><h3><span class="bx">子どもを、​社会の​舞台に​立たせる</span></h3><p>EDIX（教育総合展）やICCサミットなど、大人が本気で集まる場に子どもを連れていき、自分の言葉でプレゼンする舞台をつくります。</p></div>
-<div class="em-pt"><b>場所を選ばない</b><h3><span class="bx">先生も​子どもも、​どこからでも​つながれる</span></h3><p>メタバース校舎には、42都道府県の子どもが集まり、先生も全国どこからでも担任をしています。住んでいる場所で、学びも働き方もあきらめなくていい。正社員は、その「場所を選ばない仕組み」を全国へ広げていく役割です。</p></div>
+<div class="em-pt"><span class="em-pt__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/outside-kigyo-jugyo.jpg" alt="企業の方と子どもが、同じテーブルでワークショップに取り組んでいる様子" loading="lazy" class="lazyload"><noscript><img decoding="async" src="/images/2026-12/outside-kigyo-jugyo.jpg" alt="企業の方と子どもが、同じテーブルでワークショップに取り組んでいる様子" loading="lazy"></noscript></span><div class="em-pt__b"><b>授業を一からつくる</b><h3><span class="bx">企業と、​授業そのものを​つくる</span></h3><p>教科書のとおりに進めるのではなく、<span class="ul">企業の商品や現場を題材にして、世の中にまだない授業を一からつくれます。</span>つくった授業は、全国の子どもが受けます。</p></div></div>
+<div class="em-pt"><span class="em-pt__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/outside-jichitai-shikumi.jpg" alt="展示会のステージで、メタバースを使った不登校支援の取り組みを話すNIJINのメンバー" loading="lazy" class="lazyload"><noscript><img decoding="async" src="/images/2026-12/outside-jichitai-shikumi.jpg" alt="展示会のステージで、メタバースを使った不登校支援の取り組みを話すNIJINのメンバー" loading="lazy"></noscript></span><div class="em-pt__b"><b>仕組みをつくる</b><h3><span class="bx">自治体と、​学びの​仕組みを​つくる</span></h3><p>市や教育委員会と組んで、<span class="ul">学校に行けない子の居場所や、出席扱いの仕組みそのものをつくれます。</span>1つの教室ではなく、まちごと変えていく仕事です。</p></div></div>
+<div class="em-pt"><span class="em-pt__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/outside-shakai-butai.jpg" alt="EDIX（教育総合展）のステージで、NIJINのメンバーといっしょに登壇する子ども" loading="lazy" class="lazyload"><noscript><img decoding="async" src="/images/2026-12/outside-shakai-butai.jpg" alt="EDIX（教育総合展）のステージで、NIJINのメンバーといっしょに登壇する子ども" loading="lazy"></noscript></span><div class="em-pt__b"><b>舞台をつくる</b><h3><span class="bx">子どもを、​社会の​舞台に​立たせる</span></h3><p>EDIX（教育総合展）やICCサミットなど、大人が本気で集まる場に子どもを連れていき、<span class="ul">自分の言葉でプレゼンする舞台をつくります。</span></p></div></div>
+<div class="em-pt"><span class="em-pt__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/outside-metaverse.jpg" alt="ヘッドセットをつけて、自宅のパソコンからメタバース校舎の先生とつながる子ども" loading="lazy" class="lazyload"><noscript><img decoding="async" src="/images/2026-12/outside-metaverse.jpg" alt="ヘッドセットをつけて、自宅のパソコンからメタバース校舎の先生とつながる子ども" loading="lazy"></noscript></span><div class="em-pt__b"><b>場所を選ばない</b><h3><span class="bx">先生も​子どもも、​どこからでも​つながれる</span></h3><p>メタバース校舎には、42都道府県の子どもが集まり、<span class="ul">先生も全国どこからでも担任をしています。</span>住んでいる場所で、学びも働き方もあきらめなくていい。正社員は、その「場所を選ばない仕組み」を全国へ広げていく役割です。</p></div></div>
 </div>
 <p class="njv-src">数字と事例は、NIJINアカデミーの企業共創ページ（2026年12月時点）より。</p>
 </section>
@@ -1699,7 +1723,23 @@ html,body{overflow-x:clip}
 </div>
 <p class="njv-src">担当するクラス・教室・事業の分け方は、入社後に決めます。</p>
 </section>
-<section class="njv-sec" id="cases">
+<section class="njv-sec" id="people">
+<div class="njv-roles-head">
+<p class="njv-k"><span class="bx">NIJINの​仲間</span></p>
+<h2><span class="bx">教育と​ビジネスの​二刀流で​働く、​仲間たち</span></h2>
+<p class="njv-lead"><span class="bx">元教員、​民間企業の​出身、​子育て​中の​人。​いろいろな​経歴の​仲間が、​子どもの​担任を​しながら​事業も​つくっています。</span></p>
+</div>
+<div class="em-people">
+<a class="em-person" href="/interview-seren/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/08/%E7%B7%91-%E7%99%BD-%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB-%E5%89%AF%E6%A5%AD-%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81-%E3%83%96%E3%83%AD%E3%82%B0%E3%83%90%E3%83%8A%E3%83%BC-1024x576.jpg" alt="菊地 世恋さん（せれてぃー）" loading="lazy" width="1024" data-aspectratio="1024/576" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/08/%E7%B7%91-%E7%99%BD-%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB-%E5%89%AF%E6%A5%AD-%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81-%E3%83%96%E3%83%AD%E3%82%B0%E3%83%90%E3%83%8A%E3%83%BC-1024x576.jpg" alt="菊地 世恋さん（せれてぃー）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・企業連携・WEB</span><b class="em-person__name">菊地 世恋さん<small>（せれてぃー）</small></b><span class="em-person__career"><i>経歴</i>公立小学校の教員として、3〜6年生の担任や算数専科を経験</span><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-issa/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-17.jpg" alt="伊佐 隆さん（いっさ）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-17.jpg" alt="伊佐 隆さん（いっさ）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・東京学芸大学内ラボ校 教室長・企業連携</span><b class="em-person__name">伊佐 隆さん<small>（いっさ）</small></b><span class="em-person__career"><i>経歴</i>株式会社LITALICOで、オンライン教室のセールスマネージャー</span><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-aotari/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/07/aotari-featured-1200x675-1.jpg" alt="青田 梨沙さん（あおたり）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/07/aotari-featured-1200x675-1.jpg" alt="青田 梨沙さん（あおたり）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・放課後プロジェクト・自治体連携</span><b class="em-person__name">青田 梨沙さん<small>（あおたり）</small></b><span class="em-person__career"><i>経歴</i>公立中学校の英語科教員から、美容業界の会社へ</span><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-riku/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/08/%E5%AE%A3%E6%9D%90%E5%86%99%E7%9C%9F_20260401-1024x724.jpg" alt="森川 陸さん（りく）" loading="lazy" width="1024" data-aspectratio="1024/724" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/08/%E5%AE%A3%E6%9D%90%E5%86%99%E7%9C%9F_20260401-1024x724.jpg" alt="森川 陸さん（りく）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">先生キャリアコーチ 事業代表・企業連携</span><b class="em-person__name">森川 陸さん<small>（りく）</small></b><span class="em-person__career"><i>経歴</i>公立中学校の社会科教員を3年</span><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-aiai/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/06/0031_original-scaled.jpg" alt="田中 亜衣さん（あいあい）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/06/0031_original-scaled.jpg" alt="田中 亜衣さん（あいあい）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース・リアル教室・ニジ高の担任、名古屋中村校 教室長</span><b class="em-person__name">田中 亜衣さん<small>（あいあい）</small></b><span class="em-person__career"><i>経歴</i>高校の教員</span><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-kobaharu/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-5.jpg" alt="小林 遥さん（こばはる）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-5.jpg" alt="小林 遥さん（こばはる）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・自治体連携</span><b class="em-person__name">小林 遥さん<small>（こばはる）</small></b><span class="em-person__career"><i>経歴</i>3人の子どもを育てながら、メタバース担任に</span><span class="em-person__go">インタビューを読む →</span></span></a>
+</div>
+<p class="njv-src em-people__all"><a href="/staff/">すべてのインタビューを見る →</a></p>
+</section>
+<section class="njv-sec njv-sec--tint" id="cases">
 <div class="njv-roles-head">
 <p class="njv-k"><span class="bx">企業・​自治体との​連携事例</span></p>
 <h2><span class="bx">連携実績100社。​どれも、​先生が​つくっています。</span></h2>
@@ -1726,7 +1766,7 @@ html,body{overflow-x:clip}
 <p class="em-why__end" style="max-width:900px"><span class="bx">ここに​並ぶ​どれも、<strong>​現場の​先生が​動かして​います。</strong>​授業の​合間に​企業へ​連絡し、​企画書を​書き、​当日は​子どもの​となりに​立つ。​それが、​NIJINの​正社員の​仕事です。</span></p>
 <p class="njv-src">事例はNIJINアカデミーの企業共創ページより。<a href="https://academy.nijin.co.jp/co-creation/" target="_blank" rel="noopener">連携事例をもっと見る →</a></p>
 </section>
-<section class="njv-sec njv-sec--tint" id="grow">
+<section class="njv-sec" id="grow">
 <div class="njv-roles-head">
 <p class="njv-k"><span class="bx">身に​つく​こと</span></p>
 <h2><span class="bx">教員の​ままでは、​絶対に​出会えなかった​ビジネススキル。</span></h2>
@@ -1742,6 +1782,30 @@ html,body{overflow-x:clip}
 <figure><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/shakaika-kengaku.jpg" alt="子どもたちが企業の職場を見学している様子" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/images/2026-12/shakaika-kengaku.jpg" alt="子どもたちが企業の職場を見学している様子" loading="lazy"></noscript><figcaption>社会科見学・職場見学は、全国各地で年間を通して行われています。</figcaption></figure>
 <figure><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/edix-kodomo-presen.jpg" alt="教育総合展EDIXで子どもがプレゼンしている様子" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/images/2026-12/edix-kodomo-presen.jpg" alt="教育総合展EDIXで子どもがプレゼンしている様子" loading="lazy"></noscript><figcaption>EDIX（教育総合展）では、子どもが共創事例を自分でプレゼンします。</figcaption></figure>
 </div>
+</section>
+<section class="njv-sec njv-sec--tint" id="training">
+<div class="njv-roles-head">
+<p class="njv-k"><span class="bx">ビジネスの​経験が​ない、​という​方へ</span></p>
+<h2><span class="bx">「ビジネスの​経験が​ない」は、<br>​ここでは​弱みに​なりません。</span></h2>
+<p class="njv-lead"><span class="bx">いま​NIJINで​働く​メンバーも、​ほとんどが​学校の​先生でした。​SNSも、​プレスリリースも、​Webも、​営業も、​やったことが​ありませんでした。​だから​NIJINは、​選考の​中で​<strong>ビジネス研修プログラム</strong>​（6週間）を​ご案内して​います。​1週に​1つ、​手を​動かして​身に​つけて​から、​正社員を​目指せます。</span></p>
+</div>
+<ol class="em-trw">
+<li><p class="em-trw__no"><b>WEEK 1</b><span>SNS</span></p><h3><span class="bx">SNS</span></h3><p>自己紹介を、ショート動画と横動画にして、会社の YouTube に上げます。</p></li>
+<li><p class="em-trw__no"><b>WEEK 2</b><span>PRESS RELEASE</span></p><h3><span class="bx">プレスリリース</span></h3><p>自分の取り組みのプレスリリースを書き、どの記者・メディアに届けるかを考えます。</p></li>
+<li><p class="em-trw__no"><b>WEEK 3</b><span>WEB DESIGN</span></p><h3><span class="bx">Web デザイン</span></h3><p>AI（Claude）を使って、自分の取り組みを伝える Web ページをつくって公開します。</p></li>
+<li><p class="em-trw__no"><b>WEEK 4</b><span>VIBE CODING</span></p><h3><span class="bx">バイブコーディング</span></h3><p>AI と話しながら、仕事で使う小さなしくみ（申込・予約・一覧など）をつくります。</p></li>
+<li><p class="em-trw__no"><b>WEEK 5</b><span>SALES</span></p><h3><span class="bx">営業</span></h3><p>営業のお題に取り組み、お客さんに会って話を聞き、提案してみます。</p></li>
+<li><p class="em-trw__no"><b>WEEK 6</b><span>PRESENTATION</span></p><h3><span class="bx">プレゼン</span></h3><p>1〜5週目でつくったものをつないで、3分のプレゼン。メンター全員からフィードバックをもらいます。</p></li>
+</ol>
+<p class="em-trw__lead"><span class="bx">教えるのは、​お題ごとに​担当する​<strong>NIJINの​採用担当</strong>です。​同じように​教育から​来た人も、​民間から​来た人も​います。</span></p>
+<div class="em-people em-trp">
+<a class="em-person" href="/interview-juritarou/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/09/IMG_6627%E4%BF%AE%E6%AD%A3-768x576.jpg" alt="國吉 樹里（じゅりたろう）" loading="lazy" class="lazyload" style="object-position:30% 35%"><noscript><img decoding="async" src="/wp-content/uploads/2026/09/IMG_6627%E4%BF%AE%E6%AD%A3-768x576.jpg" alt="國吉 樹里（じゅりたろう）" loading="lazy" style="object-position:30% 35%"></noscript></span><span class="em-person__b"><span class="em-person__role">1週目｜SNS</span><b class="em-person__name">國吉 樹里さん<small>（じゅりたろう）</small></b><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-kocchan/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-11/kocchan-hanoi-lotus-fixed.jpg" alt="田原口 和華子（こっちゃん）" loading="lazy" class="lazyload" style="object-position:50% 18%"><noscript><img decoding="async" src="/images/2026-11/kocchan-hanoi-lotus-fixed.jpg" alt="田原口 和華子（こっちゃん）" loading="lazy" style="object-position:50% 18%"></noscript></span><span class="em-person__b"><span class="em-person__role">2週目｜プレスリリース</span><b class="em-person__name">田原口 和華子さん<small>（こっちゃん）</small></b><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-zono/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/zono-card.jpg" alt="中村 愛（ぞの）" loading="lazy" class="lazyload"><noscript><img decoding="async" src="/images/2026-12/zono-card.jpg" alt="中村 愛（ぞの）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">3週目｜Web デザイン</span><b class="em-person__name">中村 愛さん<small>（ぞの）</small></b><span class="em-person__go">インタビューを読む →</span></span></a>
+<a class="em-person" href="/interview-seren/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/2026-12/training-mentor-kikuchi.jpg" alt="菊地 世恋（せれてぃー）" loading="lazy" class="lazyload" style="object-position:50% 25%"><noscript><img decoding="async" src="/images/2026-12/training-mentor-kikuchi.jpg" alt="菊地 世恋（せれてぃー）" loading="lazy" style="object-position:50% 25%"></noscript></span><span class="em-person__b"><span class="em-person__role">4・5週目｜バイブコーディング・営業</span><b class="em-person__name">菊地 世恋さん<small>（せれてぃー）</small></b><span class="em-person__go">インタビューを読む →</span></span></a>
+</div>
+<div class="njv-btns em-trb"><a class="njv-btn" href="/training/">ビジネス研修プログラムを見る&nbsp;→</a><a class="njv-btn njv-btn--ghost" href="#apply">選考の流れを見る</a></div>
+<p class="njv-src">書類選考とプレゼン動画選考を通った方に、選考の中のメンタリングでご案内します（6週間・39,800円・税込）。研修のページから直接のお申し込みはできません。</p>
 </section>
 <section class="njv-sec" id="week">
 <div class="njv-roles-head">
@@ -1835,22 +1899,6 @@ html,body{overflow-x:clip}
 <h2><span class="bx">2023年9月から、​累計1,000人を​超える​子ども​たちが。</span></h2>
 <p>NIJINアカデミーには2023年9月から1,000人を超える子どもが入学し、50以上のリアル教室とメタバース校舎で学んでいます。</p>
 </div>
-</section>
-<section class="njv-sec" id="people">
-<div class="njv-roles-head">
-<p class="njv-k"><span class="bx">NIJINの​仲間</span></p>
-<h2><span class="bx">教育と​ビジネスの​二刀流で​働く、​仲間たち</span></h2>
-<p class="njv-lead"><span class="bx">元教員、​民間企業の​出身、​子育て​中の​人。​いろいろな​経歴の​仲間が、​子どもの​担任を​しながら​事業も​つくっています。</span></p>
-</div>
-<div class="em-people">
-<a class="em-person" href="/interview-seren/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/08/%E7%B7%91-%E7%99%BD-%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB-%E5%89%AF%E6%A5%AD-%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81-%E3%83%96%E3%83%AD%E3%82%B0%E3%83%90%E3%83%8A%E3%83%BC-1024x576.jpg" alt="菊地 世恋さん（せれてぃー）" loading="lazy" width="1024" data-aspectratio="1024/576" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/08/%E7%B7%91-%E7%99%BD-%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB-%E5%89%AF%E6%A5%AD-%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81-%E3%83%96%E3%83%AD%E3%82%B0%E3%83%90%E3%83%8A%E3%83%BC-1024x576.jpg" alt="菊地 世恋さん（せれてぃー）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・企業連携・WEB</span><b class="em-person__name">菊地 世恋さん<small>（せれてぃー）</small></b><span class="em-person__career"><i>経歴</i>公立小学校の教員として、3〜6年生の担任や算数専科を経験</span><span class="em-person__go">インタビューを読む →</span></span></a>
-<a class="em-person" href="/interview-issa/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-17.jpg" alt="伊佐 隆さん（いっさ）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-17.jpg" alt="伊佐 隆さん（いっさ）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・東京学芸大学内ラボ校 教室長・企業連携</span><b class="em-person__name">伊佐 隆さん<small>（いっさ）</small></b><span class="em-person__career"><i>経歴</i>株式会社LITALICOで、オンライン教室のセールスマネージャー</span><span class="em-person__go">インタビューを読む →</span></span></a>
-<a class="em-person" href="/interview-aotari/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/07/aotari-featured-1200x675-1.jpg" alt="青田 梨沙さん（あおたり）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/07/aotari-featured-1200x675-1.jpg" alt="青田 梨沙さん（あおたり）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・放課後プロジェクト・自治体連携</span><b class="em-person__name">青田 梨沙さん<small>（あおたり）</small></b><span class="em-person__career"><i>経歴</i>公立中学校の英語科教員から、美容業界の会社へ</span><span class="em-person__go">インタビューを読む →</span></span></a>
-<a class="em-person" href="/interview-riku/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/08/%E5%AE%A3%E6%9D%90%E5%86%99%E7%9C%9F_20260401-1024x724.jpg" alt="森川 陸さん（りく）" loading="lazy" width="1024" data-aspectratio="1024/724" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/08/%E5%AE%A3%E6%9D%90%E5%86%99%E7%9C%9F_20260401-1024x724.jpg" alt="森川 陸さん（りく）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">先生キャリアコーチ 事業代表・企業連携</span><b class="em-person__name">森川 陸さん<small>（りく）</small></b><span class="em-person__career"><i>経歴</i>公立中学校の社会科教員を3年</span><span class="em-person__go">インタビューを読む →</span></span></a>
-<a class="em-person" href="/interview-aiai/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/06/0031_original-scaled.jpg" alt="田中 亜衣さん（あいあい）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/06/0031_original-scaled.jpg" alt="田中 亜衣さん（あいあい）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース・リアル教室・ニジ高の担任、名古屋中村校 教室長</span><b class="em-person__name">田中 亜衣さん<small>（あいあい）</small></b><span class="em-person__career"><i>経歴</i>高校の教員</span><span class="em-person__go">インタビューを読む →</span></span></a>
-<a class="em-person" href="/interview-kobaharu/"><span class="em-person__img"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-5.jpg" alt="小林 遥さん（こばはる）" loading="lazy" class="lazyload" ><noscript><img decoding="async" src="/wp-content/uploads/2026/05/%E6%8E%A1%E7%94%A8HP-%E8%81%B7%E7%A8%AE-5.jpg" alt="小林 遥さん（こばはる）" loading="lazy"></noscript></span><span class="em-person__b"><span class="em-person__role">メタバース担任・自治体連携</span><b class="em-person__name">小林 遥さん<small>（こばはる）</small></b><span class="em-person__career"><i>経歴</i>3人の子どもを育てながら、メタバース担任に</span><span class="em-person__go">インタビューを読む →</span></span></a>
-</div>
-<p class="njv-src em-people__all"><a href="/staff/">すべてのインタビューを見る →</a></p>
 </section>
 <section class="njv-sec njv-sec--tint em-path" id="path">
 <div class="njv-roles-head">
