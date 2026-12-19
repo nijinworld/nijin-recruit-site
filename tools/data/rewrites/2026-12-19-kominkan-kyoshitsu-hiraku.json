@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-19",
+  "slug": "kominkan-kyoshitsu-hiraku",
+  "group": "rankup-1100",
+  "position": 5.7,
+  "impressions": 3956,
+  "clicks": 123,
+  "ctr": "3.11%",
+  "goal": "3位以内",
+  "mainQuery": "公民館 営利目的 基準",
+  "oldTitle": "公民館の営利目的の基準｜教室を開くときの月謝の扱いを7つの市で比較",
+  "newTitle": "公民館・公共施設の営利目的の基準｜教室を開くときの月謝の扱いと市の早見表",
+  "oldDescription": "公民館の営利目的の基準は、社会教育法第23条の「もっぱら営利」の禁止がもとで、線引きは市町村ごとです。月謝・会費・講師謝礼の扱いを7つの市で比較表にし、ほかの公共施設との違い、相談・登録・予約の流れと窓口で伝える5項目を紹介します。",
+  "newDescription": "公民館の営利目的の基準は、社会教育法第23条の「もっぱら営利」の禁止がもとで、線引きは市町村ごとです。公民館7市と公共施設3市の例を早見表にし、月謝・会費・受講料の扱い、使用料の割増、教室を開くまでの流れと窓口で伝える5項目を紹介します。",
+  "changes": [
+    "題名・説明文・パンくずに「公共施設」「早見表」を入れた",
+    "2章の最初に営利目的の基準の早見表、文部科学省の令和5年の事例の表を足した",
+    "「公共施設の営利目的の基準」の章（札幌市・北九州市・多摩市の比較表）を足し、章の番号を直した",
+    "よくある質問を1問足した（FAQPageも）",
+    "まとめからリアル校教室長の募集ページへ本文リンクを張った"
+  ],
+  "link_from": [
+    "freeschool-bukken",
+    "ryori-kyoshitsu-kaigyo",
+    "kyoshitsu-otona-kouza"
+  ],
+  "sources": [
+    "https://www.mext.go.jp/content/20241122-mxt_chisui01-100000060_1.pdf",
+    "https://www.mext.go.jp/content/20220616-mxt_chisui01-100000060_3.pdf",
+    "https://laws.e-gov.go.jp/law/322AC0000000067",
+    "https://www.city.sapporo.jp/s373/20761.html",
+    "https://www.city.kitakyushu.lg.jp/contents/15100017_00001.html",
+    "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/016/623/060315.pdf"
+  ]
+}
