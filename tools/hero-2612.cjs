@@ -44,7 +44,7 @@ function njgImage(slug) {
   return k ? `/wp-content/uploads/2026/11/nj-team-${k}-hero.jpg` : '/wp-content/uploads/2026/11/nj-team-remote.jpg';
 }
 const FAQ_IMG = '/wp-content/uploads/2026/03/02-1024x684.jpg';
-// 一覧の表紙：写真がはっきり見えるように、決めた写真を使う（ぼかさない）（2026-12-13 こっちゃん）
+// 一覧の表紙：写真がはっきり見えるように、決めた写真を使う（ぼかさない）（2026-12-13 採用チームの依頼）
 const LIST_IMG = [
   [/^category\/career-tips\/career-change(\/|$)/, '/wp-content/uploads/2026/05/採用HP-職種-17-1536x864.jpg', '58% 28%'], // 先生から転職したい：いっささん
   [/^category\/(workplace\/)?子育て中(\/|$)/, '/wp-content/uploads/2026/05/採用HP-職種-5-1536x864.jpg', '30% 30%'], // 子育て中：こばはるさん

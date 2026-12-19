@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-19",
+  "slug": "kyouin-ningenkankei-tsurai",
+  "group": "rankup-1100",
+  "position": 6.9,
+  "impressions": 4572,
+  "clicks": 104,
+  "ctr": "2.27%",
+  "goal": "3位以内",
+  "mainQuery": "教員 ストレス",
+  "oldTitle": "教員の人間関係のストレス｜学校・職員室がドロドロでつらいときの4つの選択肢",
+  "newTitle": "教員の人間関係とストレスの原因｜学校がドロドロでつらいときの相談先と4つの手",
+  "oldDescription": "学校の人間関係がドロドロでつらい先生へ。教員のストレスの要因は、休職の要因でも指導26.5％・職場の対人関係23.2％が上位です。こじれやすい4つの理由、職員室が冷たいと感じるときの整理、相談先と4つの選択肢を解説します。",
+  "newDescription": "教員のストレスの原因は、事務の量、難しい子どもへの対応、職員室の人間関係が上位です。公的な調査の数字を原因別の早見表にし、学校の人間関係がドロドロでつらいときの整理のしかた、無料の相談窓口と受付時間、4つの選択肢を紹介します。",
+  "changes": [
+    "題名・説明文・パンくずを「教員 人間関係」「教員 ストレス」の語に合わせて変えた",
+    "「教員・教師のストレスの原因は？」の章に原因別の早見表（共済組合の分析・文部科学省の調査）と令和7年労働安全衛生調査の数字を足した",
+    "「教師のストレスが、生徒・児童への対応から来ているとき」の見出しと答えを足した",
+    "共済組合・こころの耳の無料相談窓口の受付時間の表を足した",
+    "よくある質問を1問足し、1問を新しい数字に直した"
+  ],
+  "link_from": [
+    "kyouin-byoukyuu",
+    "kyouin-tekiou-shougai",
+    "kyouin-yametai-shogakko"
+  ],
+  "sources": [
+    "https://www.mext.go.jp/a_menu/shotou/jinji/1411820_00009.htm",
+    "https://www.mext.go.jp/content/20251217-mxt_syoto01-000046407_10.pdf",
+    "https://www.mext.go.jp/content/20240726-mxt_zaimu-000037162_10.pdf",
+    "https://www.mhlw.go.jp/toukei/list/r07-46-50b.html",
+    "https://www.kouritu.or.jp/kumiai/kousei/kenkosodanjigyo/index.html",
+    "https://kokoro.mhlw.go.jp/tel-soudan/"
+  ]
+}
