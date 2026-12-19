@@ -139,3 +139,5 @@ html:is([lang^="en"],[lang^="es"]) .nj26 h2.nj26-h::before,html:is([lang^="en"],
 /* 段の図：狭い画面では数字を次の行に（切れないように） */
 .njd-ladder li{flex-wrap:wrap}
 @media (max-width:640px){.njd-ladder li{flex-direction:column;align-items:flex-start;gap:2px}.njd-ladder span{white-space:normal;overflow-wrap:anywhere}.njd-bars li{grid-template-columns:1fr}.njd-bars li span{font-size:13px}}
+/* 2026-12-19：英語・スペイン語の表で、単語の途中で折り返さない（SWELL の td,th は break-all） */
+html:is([lang^="en"],[lang^="es"]) .njg :is(th,td){word-break:normal;overflow-wrap:break-word}
