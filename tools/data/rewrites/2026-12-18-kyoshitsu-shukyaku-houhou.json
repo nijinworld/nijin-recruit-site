@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "slug": "kyoshitsu-shukyaku-houhou",
+  "group": "rankup-1100",
+  "position": 9.5,
+  "impressions": 869,
+  "clicks": 7,
+  "ctr": "0.81%",
+  "goal": "3位以内",
+  "mainQuery": "教室 集客",
+  "oldTitle": "教室の集客方法｜生徒募集のコツと生徒の集め方7つの手順・春の月別準備",
+  "newTitle": "教室の集客方法｜生徒募集のコツと生徒の集め方7つの手順・春の月別準備",
+  "changes": [
+    "題名・説明文は変えない（11/22 に題のテスト済み）",
+    "h3「生徒募集のコツ5つ」の直後に答えを足した",
+    "h3「生徒募集の方法は？｜段階ごとに合う方法の早見表」と答え・表を足した",
+    "まとめの最後に本文で https://recruit.nijin.co.jp/nijinacademy-real/ へのリンクを足した",
+    "よくある質問に2問（生徒募集の方法／うまくいかないときの見直し）",
+    "更新日の表示を12月18日に",
+    "リンク元3本から「教室の集客方法」「生徒募集のコツ」の語でリンク"
+  ],
+  "linkFrom": [
+    "juku-shoshika-taisaku",
+    "kyouin-yamete-juku-kaigyo",
+    "eikaiwa-kyoshitsu-keiei"
+  ]
+}
