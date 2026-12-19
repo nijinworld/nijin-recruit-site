@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "slug": "freeschool-riyouryou-hojo",
+  "group": "rankup-1100",
+  "position": 8.8,
+  "impressions": 699,
+  "clicks": 6,
+  "ctr": "0.86%",
+  "goal": "3位以内",
+  "mainQuery": "フリースクール お金 がない",
+  "oldTitle": "フリースクールの費用と補助・助成｜自治体の4制度・平均・お金がないとき",
+  "newTitle": "フリースクールの費用と補助・助成｜自治体の4制度・平均・お金がないとき",
+  "changes": [
+    "題名・説明文は変えない（12/7 に題のテスト済み）",
+    "h3「フリースクールにお金がないとき」の直後に答えを足した",
+    "h3「補助・助成・支援｜名前はちがっても利用料の一部を出す制度」と答え・4自治体の呼び名の表を足した",
+    "「設立の補助金」は主の記事 freeschool-shunyugen へ本文でリンクを足した",
+    "よくある質問に2問（補助・助成・支援の違い／東京都の申請期間）",
+    "更新日の表示を12月18日に",
+    "リンク元3本から「フリースクールの補助・助成」「お金がない」の語でリンク"
+  ],
+  "linkFrom": [
+    "freeschool-kobetsu-kengaku",
+    "freeschool-kengakugo-follow",
+    "freeschool-hogosha-mendan-susumekata"
+  ]
+}
