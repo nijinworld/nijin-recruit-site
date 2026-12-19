@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-18",
+  "slug": "kyouin-kaigai-hataraku",
+  "group": "rankup-1100",
+  "position": 7.6,
+  "impressions": 4548,
+  "clicks": 124,
+  "ctr": "2.73%",
+  "goal": "A（3位以内）をねらうランクアップ",
+  "mainQuery": "日本人学校 教員募集／教員 海外派遣",
+  "oldTitle": "教員が海外で働く4つの方法｜日本人学校の教員募集・派遣・協力隊を比較",
+  "newTitle": "日本人学校の教員募集と教員の海外派遣｜2027年度の時期と4つの方法",
+  "oldDescription": "教員が海外で働く方法を、日本人学校の教員募集（学校採用）・文部科学省の海外派遣・JICA海外協力隊・オンラインの4つで比較。日本人学校は世界91校（2026年4月）。現職のまま行ける制度、応募資格と時期、窓口、帰国後を公式情報で整理し、海外の求人の探し方も解説。",
+  "newDescription": "日本人学校の教員募集は、JOESの学校採用と、文部科学省の教員の海外派遣（現職・シニア・プレ）が主な窓口です。2027年度の募集の時期の表と応募資格、JICA海外協力隊・オンラインを含む4つの方法を公式情報で比べました。",
+  "changes": [
+    "題名を「日本人学校の教員募集と教員の海外派遣｜2027年度の時期と4つの方法」に（2つの語を頭に）",
+    "説明文の最初で窓口（JOESの学校採用・文部科学省の現職・シニア・プレ派遣）を答える形に",
+    "3章の h2 の直後に「教員の海外派遣」の答えを足した",
+    "h3「在外教育施設派遣教師の種類と、2027年度（令和9年度）の募集の時期」と答え・表（現職派遣・シニア派遣・プレ派遣・JOES学校採用 × 対象・窓口・時期・国内の給与）を足し、nihonjin-gakko-kyouin-naruniha へ本文リンク（そのページは直していない）",
+    "よくある質問を1問足した（2027年赴任の募集はまだ間に合うか）",
+    "パンくずの最後を新しい題に",
+    "内部リンク3本（nihonjin-gakko-kyouin-kikokugo・genchi-saiyou-kikokugo-shigoto・kaigai-zaiju-online-sensei から本文で）",
+    "dateModified・article:modified_time を 2026-12-18 に"
+  ],
+  "linkFrom": [
+    "nihonjin-gakko-kyouin-kikokugo",
+    "genchi-saiyou-kikokugo-shigoto",
+    "kaigai-zaiju-online-sensei"
+  ]
+}

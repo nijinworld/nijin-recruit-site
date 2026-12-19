@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-17",
+  "slug": "kyouin-mensetsu-nittei-chousei",
+  "group": "rankup-1100",
+  "position": 7.3,
+  "impressions": 692,
+  "clicks": 3,
+  "ctr": "0.43%",
+  "goal": "A（3位以内）をねらうランクアップ",
+  "mainQuery": "先生の都合に合わせます 敬語／面接日程変更メール例文 転職／転職 面接 日程 変更 メール",
+  "oldTitle": "教員の転職面接の日程調整メール例文3つ｜候補日の返し方と変更のお願い",
+  "newTitle": "教員の転職面接の日程調整メール例文3つ｜候補日の返し方と変更のお願い",
+  "changes": [
+    "題・説明文は変えない（11/19 の題のテストから28日以内）",
+    "新しい h2「面接の日程変更メール例文（転職）と『ご都合に合わせます』の敬語」と答え（nj-answer）を冒頭に足し、答えの直後に日程変更のお願いの例文（候補3つ・ご都合に合わせます）を置いた",
+    "言い方の表（ふだんの言い方→メールでの丁寧な言い方→使う場面、6行）を足した。「先生様」と重ねない注意も",
+    "よくある質問を2問足した（「先生のご都合に合わせます」は正しい敬語か／日程変更はメールと電話のどちらか）。FAQPage も同じ中身に",
+    "目次に足した",
+    "内部リンク3本（kyouin-mensetsu-orei-mail・kyouiku-mensetsu-shitsumon-ichiran・kyouin-mensetsu-gyakushitsumon から本文で）",
+    "dateModified・article:modified_time を 2026-12-17 に"
+  ],
+  "linkFrom": [
+    "kyouin-mensetsu-orei-mail",
+    "kyouiku-mensetsu-shitsumon-ichiran",
+    "kyouin-mensetsu-gyakushitsumon"
+  ]
+}
