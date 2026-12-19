@@ -259,3 +259,5 @@ for (const d of dirs) {
   if (only || k === 'skip') console.log(d, res);
 }
 console.log(tally);
+// 2026-12-17：CTA を入れた記事には、監修の人（採用チーム4人）と会社の構造化データも必ずそろえる（tools/author-2612.cjs）。
+require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'author-2612.cjs'), ...process.argv.slice(2)], { stdio: 'inherit' });
