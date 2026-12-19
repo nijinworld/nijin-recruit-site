@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-19",
+  "slug": "kyouin-nendo-tochu-taishoku",
+  "group": "rankup-1100",
+  "position": 5.5,
+  "impressions": 3983,
+  "clicks": 112,
+  "ctr": "2.81%",
+  "goal": "3位以内",
+  "mainQuery": "教員 途中退職",
+  "oldTitle": "年度途中の退職｜教員・教師は辞められる？手続き・退職願の時期と相談先",
+  "newTitle": "教員の年度途中の退職はできる？時期別の早見表｜いつ言う・ボーナス・退職手当",
+  "oldDescription": "年度途中の退職は、教員・教師でもできます。法律に「年度末まで」という決まりはなく、公立は教育委員会の発令、私立は就業規則と民法が手がかりです。退職願の出し方、ボーナスの基準日、突然辞めるときの子どもへの影響と相談先も整理。",
+  "newDescription": "教員の退職は、年度途中でもできます。12月末・1〜2月・3月末・5月・7月の時期ごとに、いつ言うか、ボーナスの基準日、引き継ぎの違いを早見表にしました。退職手当の考え方、退職後20日以内の共済の手続き、退職届と相談先も紹介します。",
+  "changes": [
+    "題名・説明文・パンくずを「教員 年度途中 退職」「早見表」に変えた",
+    "退職の時期別の早見表（いつ言う・ボーナスの基準日・区切り）を足した",
+    "退職手当の要件（宮城県の例）と共済の任意継続20日以内を公式で確かめて足した",
+    "「教員の途中退職はできる？」の見出しに変えた",
+    "よくある質問を2問足した",
+    "やること・伝え方・3月末のお金の記事へ本文リンクで分けた"
+  ],
+  "link_from": [
+    "kyouin-taishoku-yarukoto",
+    "kyouin-10nenme-yametai",
+    "kyouin-yamete-koukai"
+  ],
+  "sources": [
+    "https://laws.e-gov.go.jp/law/325AC1000000095",
+    "https://www.pref.miyagi.jp/soshiki/hukuri/taisyokuteateqa-mokuji.html",
+    "https://www.kouritu.or.jp/kumiai/kyosai/nini/nini/index.html",
+    "https://www.kouritu.or.jp/kumiai/kyosai/kumiai/hoken/index.html"
+  ]
+}
