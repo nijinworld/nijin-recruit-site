@@ -32,6 +32,8 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   const h = fs.readFileSync(f, 'utf8');
   pages++;
   if (rel === '/404.html') continue;
+  // Google Search Console の所有権確認ファイル（中身は Google が決めた1行だけ。題名や canonical は入れない）
+  if (/^\/google[0-9a-f]+\.html$/.test(rel)) continue;
   const pagePath = rel.replace(/index\.html$/, '');
   if (!/<title>[^<]+<\/title>/.test(h)) add('タイトルが無い', rel, '');
   // PR のぶつかりを直しきれずに残った印（<<<<<<< / >>>>>>>）。そのまま公開すると、題名や本文が2つずつ出てしまう
