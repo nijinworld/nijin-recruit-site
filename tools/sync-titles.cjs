@@ -31,17 +31,19 @@ function live(slug) {
   const un = x => x ? x.replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').trim() : '';
   let title = un(t && t[1]);
   if (title.endsWith(SUFFIX)) title = title.slice(0, -SUFFIX.length).trim();
-  return { title, desc: un(d && d[1]) };
+  // 記事の大見出し（h1）。一覧に出る題名はこちらに合わせているので、<title> と違うことがある
+  const h1 = un(((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/<[^>]*>/g, ''));
+  return { title, h1, desc: un(d && d[1]) };
 }
 
 const pairs = [], skipped = [];
 for (const e of logs) {
   const cur = live(e.slug);
   if (!cur) { skipped.push(`${e.slug}：記事が見つかりません`); continue; }
-  for (const [o, n, kind, now] of [[e.oldTitle, e.newTitle, '題名', cur.title], [e.oldDescription, e.newDescription, '説明文', cur.desc]]) {
+  for (const [o, n, kind, ...nows] of [[e.oldTitle, e.newTitle, '題名', cur.title, cur.h1], [e.oldDescription, e.newDescription, '説明文', cur.desc]]) {
     if (!o || !n || o === n) continue;
     // 記録が古い（記事の今の中身と違う）ときは広げない
-    if (now !== n.trim()) { skipped.push(`${e.slug}：記録の${kind}が今の記事と違うので飛ばしました`); continue; }
+    if (!nows.filter(Boolean).includes(n.trim())) { skipped.push(`${e.slug}：記録の${kind}が今の記事と違うので飛ばしました`); continue; }
     for (const [a, b] of [[o, n], [esc(o), esc(n)], [escLite(o), escLite(n)]]) {
       if (!pairs.some(p => p.from === a && p.slug === e.slug)) pairs.push({ slug: e.slug, from: a, to: b });
     }
