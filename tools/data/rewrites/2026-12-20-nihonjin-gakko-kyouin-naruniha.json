@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-20",
+  "slug": "nihonjin-gakko-kyouin-naruniha",
+  "group": "rankup-1100",
+  "position": 7.1,
+  "positionNote": "依頼文では平均7〜8位",
+  "impressions": 63,
+  "clicks": 3,
+  "goal": "3位以内",
+  "mainQuery": "日本人学校 教員募集",
+  "oldTitle": "日本人学校の教員になるには｜派遣と現地採用の違いと帰国後のキャリア",
+  "newTitle": "日本人学校の教員になるには｜現職・プレ・シニア派遣と学校採用の違い",
+  "changes": [
+    "h1・ld+json・パンくずを <title> にそろえた（説明文は変えない）",
+    "募集のいまの状況の表（2026年12月20日）",
+    "いま募集している日本人学校4件の締切・条件・給料の表（JOES の一覧17件から）",
+    "2028年度の派遣をめざす先生の暦（文部科学省の2026年の日程の図）",
+    "シニア派遣の締切（2026年6月8日）・直接募集の件数を更新",
+    "派遣の効果の調査の数字",
+    "よくある質問2問",
+    "きょうだい記事4本と教員の転職ガイドへの本文リンク"
+  ],
+  "linkFrom": [
+    "kyouin-working-holiday",
+    "kyouin-kara-nihongo-kyoushi",
+    "international-school-kyujin"
+  ],
+  "ctr": 4.76
+}
