@@ -1,0 +1,10 @@
+/* 記事の「執筆・監修・最終更新日」の行（2026-12-20 せれてぃー「全記事に入れる」）。
+   道具 tools/author-2612.cjs が、この行を持っていなかった記事に入れる。 */
+.post_content > .meta{
+  font-size:13px; line-height:1.9; color:#666;
+  margin:0 0 18px; padding:0 0 12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+}
+.post_content > .meta a.nj-reviewer{ color:#1a7f8c; text-decoration:underline; white-space:nowrap; }
+.post_content > .meta a.nj-reviewer:hover{ text-decoration:none; }
