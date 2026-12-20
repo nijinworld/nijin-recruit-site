@@ -5,9 +5,11 @@
 //  1. 日本語の記事の書き手の行「執筆：NIJIN 採用チーム」に、監修の人（採用チーム3人のうち、記事の内容に近い経歴の人）とその人のインタビューへのリンクを足す
 //  2. 構造化データ：会社の名前を「株式会社NIJIN」に直し、代表者・SNS（sameAs）を入れる。書き手のリンク先（404 だった /author/nijin_recruit/）を /staff/ に。
 //     記事のページ（WebPage）に reviewedBy（監修の人）を入れる
+//  3. 書き手の行がまだ無い記事には、その行ごと入れる（2026-12-20 せれてぃー「全記事に入れる」）。見た目は site/assets/nj-meta-2612.css
 const fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
 const ORIGIN = "https://recruit.nijin.co.jp";
+const META_CSS = '<link rel="stylesheet" id="nj-meta-2612-css" href="/assets/nj-meta-2612.css" media="all">';
 
 // 採用チーム3人（チーム表 2026-12-17）。経歴は本人のインタビューページから。
 const PEOPLE = {
@@ -55,7 +57,18 @@ function run(file) {
   const ja = /<html[^>]*lang="ja/.test(h);
   const isArticle = /"@type":"Article"/.test(h) || /"@type":\["Article"/.test(h);
   const title = (h.match(/<title>([^<]*)/) || [, ""])[1];
-  const who = ja && isArticle && /<div class="meta">執筆：NIJIN 採用チーム/.test(h) && !/^interview-/.test(slug) ? pick(slug, title) : null;
+  const isPost = /post_type":"post"/.test(h);
+  const target = ja && isArticle && isPost && !/^interview-/.test(slug);
+  // 書き手の行がまだ無い記事には、本文のいちばん上に入れる（最終更新日は記事の dateModified から）
+  if (target && !/<div class="meta">執筆：NIJIN 採用チーム/.test(h)) {
+    const d = (h.match(/"dateModified":"(\d{4})-(\d{2})-(\d{2})/) || h.match(/article:modified_time" content="(\d{4})-(\d{2})-(\d{2})/) || [])
+      .slice(1).map(Number);
+    const when = d.length === 3 ? `／最終更新日：${d[0]}年${d[1]}月${d[2]}日` : "";
+    h = h.replace(/(<div class="post_content[^"]*"[^>]*>)/,
+      `$1\n<!-- nj-meta2612:start --><div class="meta">執筆：NIJIN 採用チーム${when}</div><!-- nj-meta2612:end -->`);
+  }
+  if (!h.includes("/assets/nj-meta-2612.css") && /<!-- nj-meta2612:start -->/.test(h)) h = h.replace("</head>", `${META_CSS}\n</head>`);
+  const who = target && /<div class="meta">執筆：NIJIN 採用チーム/.test(h) ? pick(slug, title) : null;
   // 構造化データ
   h = h.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, a, body, c) => {
     let j; try { j = JSON.parse(body); } catch { return all; }
@@ -65,7 +78,8 @@ function run(file) {
   // 書き手の行
   if (who) {
     const p = PEOPLE[who];
-    h = h.replace(/<div class="meta">執筆：NIJIN 採用チーム(?:／監修：.*?<\/a>[^／<]*)?／/, `<div class="meta">執筆：NIJIN 採用チーム／監修：<a href="${p.page}" class="nj-reviewer">${p.nick}（${p.name}）</a>・${p.short}／`);
+    h = h.replace(/<div class="meta">執筆：NIJIN 採用チーム(?:／監修：.*?<\/a>[^／<]*)?(／|<\/div>)/, (all, tail) =>
+      `<div class="meta">執筆：NIJIN 採用チーム／監修：<a href="${p.page}" class="nj-reviewer">${p.nick}（${p.name}）</a>・${p.short}${tail === "／" ? "／" : "</div>"}`);
   }
   if (h !== before) { fs.writeFileSync(file, h); return who || "org"; }
   return "";
