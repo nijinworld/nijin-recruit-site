@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-22",
+  "slug": "hsp-kyouin-mukanai",
+  "group": "B",
+  "position": 7.6,
+  "impressions": 1676,
+  "clicks": 49,
+  "goal": "A（4位以内）",
+  "mainQuery": "HSP 教員 向いてない／HSP 教師 つらい／繊細 先生 向いてない",
+  "oldTitle": "HSPの教師・教員は向いてない？繊細で学校がつらい先生へ｜強みと働き方",
+  "newTitle": "HSPの教師・教員は向いてない？いいえ、環境で変わる｜繊細でつらい先生の強み",
+  "oldDescription": "HSPの教師・教員は向いてないのか。HSPは診断名ではなく研究中の気質の考え方です。論文と文部科学省の調査をもとに、学校で刺激が重なる場面、繊細さが強みになる場面、守り方、相談先、家庭教師や少人数など働き方の選び方を紹介します。",
+  "newDescription": "HSPの教師・教員は向いてない、とは言えません。HSPは診断名ではなく気質の考え方です。学校でつらくなる場面、繊細さが強みになる場面、今日からできる守り方、公的な相談先、働き方を選ぶ3つの道を、論文と文部科学省の令和6年度調査（7,090人）をもとにまとめました。",
+  "changes": [
+    "題名に答え（いいえ、環境で変わる）を入れ、「繊細」「つらい」を題名と説明文の前のほうに置いた",
+    "1章の答えに「HSPは医学的な診断名ではない」をはっきり書いた",
+    "5章の文部科学省の数字を、2026年12月18日に出し直された令和6年度の資料で直した（7,087人→7,090人・20代1,310人→1,311人・40代の行を追加・在職者922,776人・令和5年度から29人減）。リンク切れになっていたPDFの住所も新しくした",
+    "7章の相談先を2026年12月22日に確かめ直した（こころの耳の受付締切、統一ダイヤルのIP電話の注意、公立学校共済組合のメンタルヘルスサイト「ここりんく」と手引き「とまり木」を追加）",
+    "よくある質問7問を構造化データ（FAQPage）にそろえた",
+    "6章から「教員・教師の適応障害とうつ病」への内部リンクを足し、医療の話はそちらにすみ分けた",
+    "更新日の表示を足し、dateModified・article:modified_time を2026-12-22にした"
+  ],
+  "sources": [
+    "文部科学省「令和6年度公立学校教職員の人事行政状況調査について」 https://www.mext.go.jp/a_menu/shotou/jinji/1411820_00009.htm",
+    "同 調査結果（概要）PDF https://www.mext.go.jp/content/20261218-mxt_syoto01-000046407_00.pdf",
+    "同 1-1-4 精神疾患による病気休職者の学校種別・性別・職種別・年代別状況（過去5年間）PDF https://www.mext.go.jp/content/20261218-mxt_syoto01-000046407_04.pdf",
+    "同 1-1-19 休職の要因に関する教育委員会の認識 PDF https://www.mext.go.jp/content/20251217-mxt_syoto01-000046407_20.pdf",
+    "厚生労働省 こころの耳「働く人の『こころの耳電話相談』」 https://kokoro.mhlw.go.jp/tel-soudan/",
+    "厚生労働省「電話相談」（こころの健康相談統一ダイヤル・#いのちSOS） https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html",
+    "公立学校共済組合「メンタルヘルス対策事業」 https://www.kouritu.or.jp/kumiai/kyosai/jigyo/fukushi/mentalhealth/index.html",
+    "公立学校共済組合 メンタルヘルスサイト「ここりんく」各種サポート https://kokolink.kouritu.or.jp/support/index.html"
+  ]
+}
