@@ -24,7 +24,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'site');
 const APPLY = 'https://studio.nijin.app/recruit/apply';
 const CSS = '<link rel="stylesheet" href="/assets/nj-cta-2612.css?v=1">';
-const JS = '<script defer src="/assets/nj-cta-2612.js?v=5"></script>';
+const JS = '<script defer src="/assets/nj-cta-2612.js?v=6"></script>';
 
 // 真ん中に出す3人（GA4 の表示回数の多い順。2026-09-09〜12-07：ハイジ 487・せれてぃー 472・いっさ 456）。
 // インタビューの記事の中では、その人の代わりに4番目（こばはる 353）を出す。
@@ -39,14 +39,14 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const applyUrl = (slug, medium, content, job) => `${APPLY}?${job ? `job=${job}&amp;` : ''}utm_source=recruit&amp;utm_medium=${medium}&amp;utm_campaign=cta2612&amp;utm_content=${encodeURIComponent(content)}&amp;article_id=${encodeURIComponent(slug)}`;
 
 function topBlock(slug) {
-  // 見出しは案A（JS が動かない人・検索エンジンにはこれが見える）。案は assets/nj-cta-2612.js の VARIANTS。
+  // 見出しは案B（2026-12-21 いちばん押された案。JS が動かない人・検索エンジンにはこれが見える）。案は assets/nj-cta-2612.js の VARIANTS。
   return `<!-- nj-cta2612:top:start --><aside class="nj26 nj26-top" data-nj26="top" data-slug="${esc(slug)}" aria-label="NIJINアカデミーの先生の募集">
 <img class="nj26-photo" src="/wp-content/uploads/2026/06/NIJINアカデミー-メタバース授業-768x576.jpg" alt="NIJINアカデミーのメタバースの授業" width="768" height="576" loading="lazy">
 <div class="nj26-main"><p class="nj26-eyebrow">NIJINアカデミー　先生募集</p>
-<p class="nj26-h" data-nj26-h>学校の外で、<wbr>もう一度「担任」に。</p>
-<p class="nj26-t" data-nj26-t>不登校の小中学生が通うオンラインの学校「NIJINアカデミー」。8人のクラスを、自宅から受け持ちます。</p>
+<p class="nj26-h" data-nj26-h>教員の経験は、<wbr>学校の外でこそ生きる。</p>
+<p class="nj26-t" data-nj26-t>学校に行きづらい子が通う「NIJINアカデミー」で、8人のクラスの担任を。自宅からメタバースの校舎に入ります。</p>
 <ul class="nj26-chips"><li>フルリモート</li><li>週3日から</li><li>副業・兼業OK</li><li>教員免許は不要</li></ul>
-<div class="nj26-btns"><a class="nj26-btn" data-nj26-apply href="${applyUrl(slug, 'article_top', `${slug}|top-A`, 'academy-teacher')}">NIJINアカデミーの先生に応募する</a><a class="nj26-sub" href="/nijinacademy-teacher/">仕事の中身を見る →</a></div>
+<div class="nj26-btns"><a class="nj26-btn" data-nj26-apply href="${applyUrl(slug, 'article_top', `${slug}|top-B`, 'academy-teacher')}">NIJINアカデミーの先生に応募する</a><a class="nj26-sub" href="/nijinacademy-teacher/">仕事の中身を見る →</a></div>
 <p class="nj26-note">応募は約20〜30分。途中で保存して、あとから続けられます。</p></div>
 </aside><!-- nj-cta2612:top:end -->`;
 }
