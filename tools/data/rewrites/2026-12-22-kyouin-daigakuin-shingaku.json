@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-22",
+  "slug": "kyouin-daigakuin-shingaku",
+  "group": "rankup-1100",
+  "position": 6.6,
+  "impressions": 2996,
+  "clicks": 94,
+  "goal": "3位以内",
+  "mainQuery": "働きながら大学院／教職大学院 働きながら／教職大学院 現職教員 給与",
+  "oldTitle": "働きながら大学院に通う教員へ｜教職大学院の給与と大学院修学休業制度",
+  "newTitle": "働きながら大学院に通う教員へ｜教職大学院の給与と大学院修学休業制度",
+  "changes": [
+    "題・説明文は変えない（本文だけ）",
+    "「働きながら大学院に通う方法」の章に、4つの通い方（夜間・休日／オンライン／長期履修／1年目だけ専念）の比べ表を足した",
+    "立命館大学の現職教員の支援の案内を出典に足した",
+    "本文から「教員の転職」で kyouin-tenshoku-guide へリンク"
+  ],
+  "linkFrom": [
+    "kyouin-yaritai-kyouiku-dekinai",
+    "kyouin-tenshoku-senkou-jitai",
+    "futoko-shien-shikaku-ichiran"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-22",
+  "slug": "teacher-career-outside-school",
+  "group": "rankup-1100",
+  "position": 7.2,
+  "impressions": 3901,
+  "clicks": 43,
+  "goal": "3位以内",
+  "mainQuery": "教育関係 仕事／教育系 仕事／教える仕事",
+  "oldTitle": "教育関係の仕事｜学校の外で先生の経験を活かす4つの関わり方",
+  "newTitle": "教育関係の仕事｜学校の外で先生の経験を活かす4つの関わり方",
+  "changes": [
+    "題と説明文は変えず本文だけ直した（題を14日以内に変えているため）",
+    "「教える仕事｜学校の先生以外で人に教える6つの働き先」の h3・答え・表（教える相手・資格の目安・経験が生きるところ）を足した（日本語教師の登録日本語教員は文部科学省で確認、job tag を案内）",
+    "よくある質問「教える仕事」の答えから新しい表へリンク",
+    "重なっていた古い書き手の行（最終更新日 12/11）を外し、更新日を2026年12月22日に",
+    "記事の案内の箱に「教員の転職」で kyouin-tenshoku-guide を1本",
+    "関連3記事から本文でリンク"
+  ],
+  "linkFrom": [
+    "kyouiku-gyoukai-shokushu-ichiran",
+    "online-oshieru-shigoto-hikaku",
+    "eigo-kyouin-tenshoku"
+  ]
+}

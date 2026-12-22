@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-22",
+  "slug": "part-time-teaching-side-job",
+  "group": "rankup-1100",
+  "position": 5.6,
+  "impressions": 8503,
+  "clicks": 149,
+  "goal": "3位以内",
+  "mainQuery": "会計年度任用職員 副業／非常勤講師 副業",
+  "oldTitle": "非常勤講師は副業できる？会計年度任用職員の兼業の条件と届出の手続き",
+  "newTitle": "非常勤講師は副業できる？会計年度任用職員の兼業の条件と届出の手続き",
+  "changes": [
+    "題と説明文は変えず本文だけ直した（題を14日以内に変えているため）",
+    "結論の h2 を「会計年度任用職員・非常勤講師の副業は、パートタイムなら許可不要」に",
+    "総務省の事務処理マニュアル（令和8年10月）で確かめた、フルタイム／パートタイムの見分け方（1週間の勤務時間）と兼業の扱いの表と要点の箱を足した（問1－6・問7－1）",
+    "「教員の転職」で kyouin-tenshoku-guide へ1本",
+    "最終更新日を2026年12月22日に",
+    "関連3記事から本文でリンク"
+  ],
+  "linkFrom": [
+    "teacher-side-job-rules",
+    "school-support-staff",
+    "kyouiku-gyousei-shigoto-ichiran"
+  ]
+}

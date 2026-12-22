@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-22",
+  "slug": "kodomo-shokudo-hajimekata",
+  "group": "rankup-1100",
+  "position": 9.4,
+  "impressions": 4716,
+  "clicks": 58,
+  "goal": "3位以内",
+  "mainQuery": "子ども食堂を始めるには／子ども食堂 補助金・利用条件",
+  "oldTitle": "子ども食堂を始めるには｜保健所・保険・補助金の準備と利用条件の早見表",
+  "newTitle": "子ども食堂を始めるには｜保健所・保険・補助金の準備と利用条件の早見表",
+  "changes": [
+    "題と説明文は変えず本文だけ直した（題を14日以内に変えているため）",
+    "補助金の h2 の直後に答え（nj-answer）を足した",
+    "愛知県の令和8年度子ども食堂推進事業費補助金（開設費10万円以内など・第3回の受付期間・要件）の表を足した",
+    "よくある質問に「まずどこに相談すればいいか」を1問足した",
+    "「教員の転職」で kyouin-tenshoku-guide へ1本",
+    "最終更新日を2026年12月22日に",
+    "関連3記事から本文でリンク"
+  ],
+  "linkFrom": [
+    "young-carer-shien-shigoto",
+    "futoko-oya-kigyo",
+    "freeschool-kaigyo-hojokin"
+  ]
+}
