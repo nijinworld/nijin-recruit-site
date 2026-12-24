@@ -123,3 +123,6 @@ for (const f of files) {
 }
 console.log(`ページ ${files.length}・書きかえ ${changed}`);
 console.log(count);
+
+// 2026-12-24：題名を変えたら、X のシェアボタンに入る文も同じ題名にそろえる（tools/share-2612.cjs）。
+require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'share-2612.cjs'), ...process.argv.slice(2)], { stdio: 'inherit' });
