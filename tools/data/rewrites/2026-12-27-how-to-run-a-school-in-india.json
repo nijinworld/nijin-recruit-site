@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-27",
+  "slug": "how-to-run-a-school-in-india",
+  "group": "B",
+  "position": null,
+  "impressions": null,
+  "clicks": null,
+  "goal": "A（4位以内）",
+  "mainQuery": "how to run a school in india",
+  "note": "順位データが無いため、順位は推定。数字は入れていない",
+  "oldTitle": "How to Run a School in India: 6 Jobs Every School Leader Manages",
+  "newTitle": "How to Run a School in India: 6 Jobs, a Weekly Plan and a Compliance Checklist",
+  "oldDescription": "How to run a school in India: six jobs, from a weekly leadership rhythm and teachers to RTE and CBSE compliance, fees and costs, parents, and measuring quality.",
+  "newDescription": "How to run a school in India: the 6 jobs of a school leader, a weekly plan, RTE and CBSE rules, 50 hours of teacher training, fees, parents and quality checks.",
+  "changes": [
+    "題名は「6つの仕事」なのに本文が「5つ」だったので、6つにそろえた（学びの質を6つめに）",
+    "冒頭を「3つの土台と6つの仕事」がすぐ分かる形に書き直した",
+    "図解を0→4つ（3つの土台・1週間の流れ・先生1人あたりの子どもの数・毎月見る数字）",
+    "CBSE の研修の決まりを更新：年50時間（CBSE か政府の研修25時間＋校内25時間）",
+    "UDISE+ 2025-26 の公表日を直した（PIB の資料は2026年8月17日）と、出典を足した",
+    "よくある質問を足した（校長の1週間・先生の研修時間）"
+  ]
+}
