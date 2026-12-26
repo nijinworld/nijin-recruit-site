@@ -2102,6 +2102,15 @@ body:has(#academy-teacher .at-dock:not([hidden])) .p-fixBtnWrap {
 /* 応募ボタン：矢印なし・文字は真ん中 */
 #academy-teacher .at-button{justify-content:center!important;text-align:center}
 #academy-teacher .at-button:not(.at-dock *){min-width:240px}
+/* いちばん下の応募ボタン：丸く大きく、押せる厚みをつける（2026-12-27） */
+#academy-teacher .at-final .at-button{position:relative;min-width:340px;min-height:80px;padding:18px 44px;border:0;border-radius:999px;background:#fff;color:#C94200;font-size:23px;font-weight:800;letter-spacing:.06em;box-shadow:0 6px 0 #FFD08A,0 16px 30px rgba(90,25,0,.32);transition:transform .18s ease,box-shadow .18s ease;animation:atFinalGlow 2.8s ease-out infinite}
+#academy-teacher .at-final .at-button:hover{background:#FFF8E8;transform:translateY(-3px);box-shadow:0 9px 0 #FFD08A,0 22px 36px rgba(90,25,0,.36);animation:none}
+#academy-teacher .at-final .at-button:active{transform:translateY(5px);box-shadow:0 1px 0 #FFD08A,0 6px 14px rgba(90,25,0,.3);animation:none}
+#academy-teacher .at-final .at-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+#academy-teacher .at-final .at-button+.at-note{margin-top:28px}
+@keyframes atFinalGlow{0%{box-shadow:0 6px 0 #FFD08A,0 16px 30px rgba(90,25,0,.32),0 0 0 0 rgba(255,255,255,.4)}60%,100%{box-shadow:0 6px 0 #FFD08A,0 16px 30px rgba(90,25,0,.32),0 0 0 18px rgba(255,255,255,0)}}
+@media(max-width:767px){#academy-teacher .at-final .at-button{min-width:0;width:100%;max-width:340px;min-height:72px;font-size:20px;padding:16px 20px}}
+@media(prefers-reduced-motion:reduce){#academy-teacher .at-final .at-button{animation:none;transition:none}}
 </style>
 <div id="academy-teacher" class="at-root">
 <section class="at-hero" aria-labelledby="at-title" aria-roledescription="写真のスライドショー">
@@ -2285,7 +2294,7 @@ body:has(#academy-teacher .at-dock:not([hidden])) .p-fixBtnWrap {
           <div class="nj-q__a"><p>選考の中に、約1か月のオンライン実習があります。メタバース校舎でNIJINの日常を体験したうえで、お互いに判断できます。</p></div>
         </details>
       </div><a class="at-textlink" href="/faq/">よくある質問をすべて見る ↗</a></div></section>
-<section class="at-final"><div class="at-wrap"><p class="at-label">NIJINアカデミーの先生募集</p><h2 class="bx">自分らしく、<br>誰かを​幸せに。</h2><p>この教育を、<br>一緒につくっていきませんか。</p><a class="at-button" href="https://studio.nijin.app/recruit/apply?job=academy-teacher&amp;utm_source=nijin.co.jp&amp;utm_medium=recruit_page&amp;utm_campaign=nijinacademy-teacher&#038;article_id=nijinacademy-teacher%7Cother">先生にエントリー</a><p class="at-note">応募は約20〜30分。履歴書は画面上で作成できます。</p></div></section>
+<section class="at-final"><div class="at-wrap"><p class="at-label">NIJINアカデミーの先生募集</p><h2 class="bx">自分らしく、<br>誰かを​幸せに。</h2><p>この教育を、<br>一緒につくっていきませんか。</p><a class="at-button" href="https://studio.nijin.app/recruit/apply?job=academy-teacher&amp;utm_source=nijin.co.jp&amp;utm_medium=recruit_page&amp;utm_campaign=nijinacademy-teacher&#038;article_id=nijinacademy-teacher%7Cother">先生に応募する</a><p class="at-note">応募は約20〜30分。履歴書は画面上で作成できます。</p></div></section>
 <div class="at-other at-wrap"><details class="at-detail"><summary class="bx">ほかの​関わり方・キャリアの​相談</summary><div class="at-detail-body"><div class="nj-q__rel">
           <a href="/nijinacademy-personal-support/">専任サポート（1対1で伴走する先生）</a>
           <a href="/nijin-high-school/">ニジ高（通信制サポート校・NIJIN高等学院）の先生</a>
