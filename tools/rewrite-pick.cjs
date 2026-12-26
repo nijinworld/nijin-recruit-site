@@ -8,7 +8,7 @@
 //
 // 選び方：
 //   - 日本語の記事だけ（応募の案内 nj-cta2612 が入っている記事＝日本語の記事）。
-//   - 社員インタビュー（interview-…）は、本人の言葉なので選ばない。
+//   - インタビューの記事（interview-… と、下の INTERVIEW_SLUGS）は、本人の言葉なので選ばない。
 //   - この30日のうちにリライトした記事（tools/data/rewrites/<日付>-<スラッグ>.json。1本＝1ファイル）と、--skip の記事（PR を出してまだマージされていない記事）は選ばない。
 //   - 記事の中の「更新日」（ld+json の dateModified）がこの7日のうちの記事も選ばない。
 //     記録ファイルを書かずにリライトされた記事（ほかの回がまとめて直した分など）も、これで対象から外れる。
@@ -101,7 +101,18 @@ for (const p of pages.values()) {
 const counts = { A: 0, B: 0, C: 0 };
 for (const x of list) counts[x.group]++;
 
-const usable = x => !/^interview-/.test(x.slug) && !recent.has(x.slug) && !skip.has(x.slug) && !editedRecently(x.modified);
+// インタビューの記事のうち、住所が interview- で始まらないもの（2026-12-26 に見つけたぶん）。
+// 本人の言葉なのでリライトしない。新しくインタビューの記事を足したら、ここにも足してください。
+const INTERVIEW_SLUGS = new Set([
+  "nike",              // 元教員のリモート勤務｜…メタバース担任のにけさん
+  "internship-maho",   // 渡邊真帆｜教育インターンで見た不登校の子の輝き
+  "volunteer-micchi",  // みっちー先生インタビュー
+  "volunteer-koji",    // …コージーさんが語る言葉の力
+  "jugyo-terrace-fan", // 横山竜也さん（ファン先生）
+  "note-2",            // NIJIN CROSS TALK｜ママ先生が語るニジアカという働き方
+]);
+const isInterview = slug => /^interview-/.test(slug) || INTERVIEW_SLUGS.has(slug);
+const usable = x => !isInterview(x.slug) && !recent.has(x.slug) && !skip.has(x.slug) && !editedRecently(x.modified);
 const score = x => x.impressions / x.position;
 const pick = (g, n) => list.filter(x => x.group === g && usable(x)).sort((a, b) => score(b) - score(a)).slice(0, n)
   .map(x => ({ ...x, goal: g === 'B' ? 'A（4位以内）' : 'B（20位以内）' }));
