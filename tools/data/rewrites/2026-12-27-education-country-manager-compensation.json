@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-27",
+  "slug": "education-country-manager-compensation",
+  "group": "C",
+  "position": null,
+  "impressions": null,
+  "clicks": null,
+  "goal": "B（20位以内）",
+  "mainQuery": "country manager meaning",
+  "note": "順位データが無いため、順位は推定。数字は入れていない",
+  "oldTitle": "Country Manager in Education: Role and Pay Models",
+  "newTitle": "Country Manager Meaning: What the Role Does, Who It Reports To and How It Is Paid",
+  "oldDescription": "Country manager meaning: the senior executive who runs a company in one country. What a country manager does, how it differs from a CEO, and 3 ways they are paid.",
+  "newDescription": "A country manager runs an organisation’s whole business in one country. See the 8 main duties, reporting line, KPIs, salary data for 2025 and 3 pay models.",
+  "changes": [
+    "見出しの組み立てを作り直し：意味 → 仕事8つ → だれに報告するか → 数字（KPI） → 似た肩書きとの違い → 給料 → 報酬の3つの形",
+    "冒頭を短くし、最初の2文で意味に答えた（同じ意味の説明が2回あったのを1つに）",
+    "給料の章を新設：米国労働統計局 2025年5月の中央値と、英国の採用会社の目安",
+    "図解を0→4つ（仕事の8つ・報告の流れ・給料の横棒・報酬の3つの形）",
+    "古い数字を更新：学校に通えない子ども 2億7,200万→2億7,300万（UNESCO 2026年）、日本の不登校 353,970人→359,424人（令和7年度）",
+    "本文に手書きで残っていた応募ボタンの囲みを外した（応募の案内は共通の CTA に）",
+    "よくある質問を足した（給料・だれに報告するか）"
+  ]
+}
