@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-28",
+  "slug": "how-to-start-a-private-school-in-nigeria",
+  "group": "B→A",
+  "position": 5.0,
+  "impressions": 231,
+  "clicks": 6,
+  "goal": "A（1〜3位）",
+  "mainQuery": "how to start a private school in nigeria",
+  "note": "順位・表示・クリックは Search Console の7日分（2026-12-20〜12-26・ページ別）",
+  "oldTitle": "How to Start a Private School in Nigeria: 7 Steps",
+  "newTitle": "How to Start a Private School in Nigeria: Requirements, 7 Steps",
+  "oldDescription": "How to start a private school in Nigeria: CAC registration, state Ministry of Education approval (with Lagos OEQA as an example), steps and cost items.",
+  "newDescription": "How to start a private school in Nigeria: CAC registration, state approval in 7 steps, and what Lagos asks for in land, lease, class size and teachers.",
+  "changes": [
+    "ラゴス州の公式ガイドライン（2016年版）の数字を入れた：土地・賃貸の年数・教室の広さ・クラスの人数・先生の条件",
+    "承認までの6段階・CACと州のちがい・クラスの人数の図解3つを足した",
+    "「土地と広さ」の見出しと、よくある質問4つ（条件・土地・賃貸・期間）を足し、FAQ の構造化データを入れた",
+    "学校に行けない子どもの数を2024年の2億7300万人に、NIJIN の教室数を60+に更新した",
+    "題名に Requirements（条件）を入れ、説明文も合わせた"
+  ]
+}
