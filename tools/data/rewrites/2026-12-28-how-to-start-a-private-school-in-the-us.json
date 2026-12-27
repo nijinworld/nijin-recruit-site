@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-28",
+  "slug": "how-to-start-a-private-school-in-the-us",
+  "group": "C→B",
+  "position": 26.7,
+  "impressions": 132,
+  "clicks": 0,
+  "goal": "B（4〜10位）",
+  "mainQuery": "how to start a private school",
+  "note": "順位・表示・クリックは Search Console の7日分（2026-12-20〜12-26・ページ別）",
+  "oldTitle": "How to Start a Private School in the US: State Rules to Accreditation",
+  "newTitle": "How to Start a Private School in the US: 5 Steps, State Rules",
+  "oldDescription": "To start a private school in the US, read your state's rules (no federal licence), form an entity, pass building and health checks, set a curriculum. 5 steps.",
+  "newDescription": "How to start a private school in 5 steps: state rules for CA, TX, FL, NY and NC, legal form, inspections, accreditation, plus the 2027 tax credit.",
+  "changes": [
+    "記事の先頭に「5つのステップ」の答えと流れの図を置き、統計は後ろへ移した",
+    "州ごとの表に、カリフォルニア・テキサス・ニューヨークを足し、フロリダとノースカロライナを州の公式ページの内容に新しくした（5州→8州）",
+    "2027年1月に始まる連邦の奨学金の税額控除の見出しと図を足した",
+    "「生徒を集めて開校する」の見出しと、初日にそろえる書類を足した",
+    "州ごとの提出の時期の図を足し、よくある質問に、免許・カリフォルニア・フロリダ・ノースカロライナ・費用を足した。FAQ の構造化データも入れた"
+  ]
+}
