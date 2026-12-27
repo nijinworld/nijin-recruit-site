@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-27",
+  "slug": "how-to-start-a-school-in-ireland",
+  "group": "B",
+  "position": null,
+  "impressions": null,
+  "clicks": null,
+  "goal": "A（4位以内）",
+  "mainQuery": "how to start a school in ireland",
+  "note": "順位データが無いため、順位は推定。数字は入れていない",
+  "oldTitle": "How to Start a School in Ireland: Routes, Rules and Tusla",
+  "newTitle": "How to Start a School in Ireland: 4 Routes, Tusla Steps and Documents to Prepare",
+  "oldDescription": "Four routes: a State school via patronage, an independent private school with Tusla registration, a pre-school, or a TrustEd Ireland English school.",
+  "newDescription": "How to start a school in Ireland: compare the State, independent, pre-school and English-language routes, with Tusla steps, the R2 documents and 2026 figures.",
+  "changes": [
+    "冒頭を「4つの道と、最初に連絡する所」がすぐ分かる形に書き直した",
+    "図解を0→3つ（道の選び方・独立系の学校の流れ・在宅教育の登録の人数）",
+    "開校前に出す書類の一覧を足した（Tusla の R2 記入ガイドで確認）",
+    "古い数字を更新：独立系の学校 61→63校、在宅教育の登録 2,325→2,637人（Tusla 2026年3月末）、欠席 2024/25年度",
+    "よくある質問を足した（必要な書類・人数・開校前に出すもの）",
+    "確認日を2026年12月27日に"
+  ]
+}
