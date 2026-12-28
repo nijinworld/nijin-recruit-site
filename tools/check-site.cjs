@@ -7,12 +7,68 @@
 //   - hreflang（日本語・英語・スペイン語の対応）の行き先があるか
 //   - PR のぶつかりの印（<<<<<<< など）が残っていないか
 //   - 応募リンクに article_id（どのページから応募したかの印）が付いているか
+//   - 題名の頭の言葉が、決まり17番のとおりか（3本の役割分担が上書きされていないか）
+//   - 新しい年度が出たのに、古い統計の数字が残っていないか
 const fs = require('fs'), path = require('path');
+
+// ───────────────────────────────────────────────────────────
+// 【1】題名の頭の言葉（CLAUDE.md 17番）
+//
+// 下の3本は、検索での役割を分けるため、題名の頭の言葉が決まっています。
+// 同じ言葉で始まる記事が2本あると、どちらも6〜7位で止まってしまいます
+// （2026-12-21 せれてぃー）。実際に 12/24 の一括処理で上書きされて、
+// 26日間だれも気づきませんでした。そのため、ここで見張ります。
+//
+// ★題名を変えたいときは、先に採用のリーダーに一声かけてから、
+//   この表と CLAUDE.md 17番の両方を直してください。
+// ★新しく「役割を決めた記事」が増えたら、ここに1行足してください。
+const TITLE_HEADS = {
+  '/teacher-career-outside-school/': '教育関係の仕事',
+  '/kyouinnkeikennoikaserusigoto/': '教員経験を活かせる仕事',
+  '/education-jobs-other-than-teacher/': '資格なしで教育に関わる仕事',
+};
+
+// ───────────────────────────────────────────────────────────
+// 【2】古くなった統計の数字
+//
+// 新しい年度の調査が出たのに古い数字が残っていると、「過去最多」などが
+// 事実と違ってしまいます（2026-12-28 に、不登校の数字が50ページで
+// 古いままなのが見つかりました）。
+//
+// ★新しい調査が出たら、ここに「古い数字」を1つ足してください。
+// ★わざと残すページ（前年との比較・年度つきのグラフ・年度の列がある表など）は
+//   「残してよいページ」に住所を書いてください。書いていないページに
+//   その数字があると「だめ」になります。
+const OLD_NUMBERS = [
+  {
+    数字: '353,970',
+    なにの数字か: '令和6年度の不登校（小・中学校のみ）。令和7年度は357,708人、特別支援学校（小・中学部）を合わせると359,424人（前年度355,401人）',
+    残してよいページ: [
+      '/aichi-nagoya-kyoin-tenshoku/',   // 愛知県・名古屋市・全国を並べた表。令和7年度の都道府県別データがまだ無い
+      '/edu-startup-tenshoku/',          // 令和3〜7年度の移り変わりを見せる棒グラフの、令和6年度の棒
+      '/freeschool-shukyaku/',           // 列の見出しが「令和6年度の結果」の表
+      '/freeschool-shusseki-atsukai/',   // 同上
+      '/futoko-ibasho-zukuri/',          // 「ひとつ前の令和6年度は…」と年度つきで前年と比べている
+      '/futoukou-nicchu-juku-ibasho/',   // 表の「前の年度」の列
+      '/jiki-gakushu-shidou-youryou/',   // 年度つきで前年と比べている
+      '/juku-freeschool-heisetsu/',      // 棒グラフの令和6年度の棒
+      '/juku-shinki-jigyo/',             // 列の見出しが「令和6年度の結果」の表
+    ],
+  },
+];
+
 const ROOT = path.join(__dirname, '..', 'site');
 const HOST = 'https://recruit.nijin.co.jp';
 const redirects = fs.readFileSync(path.join(__dirname, '..', 'nginx', 'redirects.conf'), 'utf8');
 const redirectFrom = new Set([...redirects.matchAll(/^\s+"(\/[^"]*)"\s+"[^"]+";/gm)].map(m => m[1]));
 
+// 題名の中の &amp; などを、ふつうの文字にもどす（頭の言葉をくらべるため）
+function unescapeHtml(t) {
+  return t.replace(/&#x([0-9a-f]+);/gi, (_, c) => String.fromCodePoint(parseInt(c, 16)))
+          .replace(/&#(\d+);/g, (_, c) => String.fromCodePoint(+c))
+          .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+          .replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+}
 function walk(d, o = []) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p, o) : o.push(p); } return o; }
 const files = walk(ROOT);
 const exists = new Set(files.map(f => '/' + path.relative(ROOT, f).split(path.sep).join('/')));
@@ -37,6 +93,26 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   if (/^\/google[0-9a-f]+\.html$/.test(rel)) continue;
   const pagePath = rel.replace(/index\.html$/, '');
   if (!/<title>[^<]+<\/title>/.test(h)) add('タイトルが無い', rel, '');
+  // 決まり17番：題名の頭の言葉（上の TITLE_HEADS）
+  const titleText = unescapeHtml(((h.match(/<title>([^<]*)<\/title>/) || [])[1] || '').trim());
+  if (titleText) {
+    const mustStart = TITLE_HEADS[pagePath];
+    if (mustStart && !titleText.startsWith(mustStart)) {
+      add('題名の頭の言葉が決まりと違う（CLAUDE.md 17番）', rel, `「${mustStart}」で始めてください／今：「${titleText.slice(0, 30)}」`);
+    }
+    // 自分のものではない「役割の言葉」で始まっていないか（ほかの記事と競合する）
+    for (const [owner, word] of Object.entries(TITLE_HEADS)) {
+      if (owner !== pagePath && titleText.startsWith(word)) {
+        add('ほかの記事の題名の言葉で始まっている（CLAUDE.md 17番）', rel, `「${word}」で始めてよいのは ${owner} だけです`);
+      }
+    }
+  }
+  // 古くなった統計の数字（上の OLD_NUMBERS）
+  for (const n of OLD_NUMBERS) {
+    if (!h.includes(n.数字)) continue;
+    if (n.残してよいページ.includes(pagePath)) continue;
+    add('古い統計の数字が残っている', rel, `${n.数字}（${n.なにの数字か}）`);
+  }
   // PR のぶつかりを直しきれずに残った印（<<<<<<< / >>>>>>>）。そのまま公開すると、題名や本文が2つずつ出てしまう
   if (/^(<{7}|>{7})( |$)/m.test(h)) add('ぶつかりの印が残っている', rel, '<<<<<<< や >>>>>>> の行');
   const canon = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
