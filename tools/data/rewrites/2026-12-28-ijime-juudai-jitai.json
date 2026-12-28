@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28",
+  "slug": "ijime-juudai-jitai",
+  "group": "C",
+  "position": null,
+  "impressions": null,
+  "clicks": null,
+  "goal": "採用への接続（仕事の記事への内部リンク）",
+  "mainQuery": "",
+  "oldTitle": "いじめの重大事態とは｜「疑い」で動く決まりと、保護者が申し立てたときの扱い",
+  "newTitle": "いじめの重大事態とは｜「疑い」で動く決まりと、保護者が申し立てたときの扱い",
+  "changes": [
+    "本文の『よくある質問』の前に「この分野の仕事」の囲みを足し、仕事の記事へ内部リンクを張った（ssw-kyouin-kara／school-lawyer）",
+    "題名・説明文は変えていない",
+    "更新日（dateModified・article:modified_time・c-postTimes__modified）を今日にそろえた"
+  ]
+}
