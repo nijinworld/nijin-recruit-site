@@ -6,6 +6,7 @@
 //   - どのページにも <title> と canonical（recruit.nijin.co.jp の同じページ）があるか
 //   - hreflang（日本語・英語・スペイン語の対応）の行き先があるか
 //   - PR のぶつかりの印（<<<<<<< など）が残っていないか
+//   - 応募リンクに article_id（どのページから応募したかの印）が付いているか
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'site');
 const HOST = 'https://recruit.nijin.co.jp';
@@ -46,6 +47,9 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   const hNoGa = h.split('page_location:"https://nijin.co.jp/recruit"+').join('');
   if (/nijin\.co\.jp\/recruit|nijin\.co\.jp\\\/recruit/.test(hNoGa)) add('古い住所が残っている', rel, (hNoGa.match(/.{0,40}nijin\.co\.jp\\?\/recruit.{0,40}/) || [''])[0]);
   if (/wp-json|admin-ajax/.test(h)) add('WordPress の API が残っている', rel, (h.match(/.{0,40}(wp-json|admin-ajax).{0,20}/) || [''])[0]);
+  // 印が無いと、その記事から来た応募が「参照ページ不明」になる（2026-12-28 ぞの）
+  const noId = [...h.matchAll(/href="https:\/\/studio\.nijin\.app\/recruit\/apply([^"]*)"/g)].filter(m => !/[?&;]article_id=[^&"]/.test(m[1])).length;
+  if (noId) add('応募リンクに article_id が無い（node tools/applyid-2612.cjs で直る）', rel, `${noId}か所`);
   for (const m of h.matchAll(/\b(?:href|src|data-src)=["'](\/[^"'\s]*)["']/g)) {
     if (m[1].startsWith('//')) continue;
     if (!resolves(m[1])) add('リンク切れ（サイトの中）', rel, m[1]);

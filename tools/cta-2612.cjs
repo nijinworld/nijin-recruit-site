@@ -261,3 +261,5 @@ for (const d of dirs) {
 console.log(tally);
 // 2026-12-17：CTA を入れた記事には、監修の人（採用チーム4人）と会社の構造化データも必ずそろえる（tools/author-2612.cjs）。
 require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'author-2612.cjs'), ...process.argv.slice(2)], { stdio: 'inherit' });
+// 2026-12-28（ぞの）：どの記事から応募が来たか数えられるように、応募リンクの article_id の付け忘れを必ず直す（tools/applyid-2612.cjs）。
+require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'applyid-2612.cjs'), ...process.argv.slice(2)], { stdio: 'inherit' });
