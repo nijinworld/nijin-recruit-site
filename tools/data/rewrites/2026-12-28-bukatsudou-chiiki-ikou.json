@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28",
+  "slug": "bukatsudou-chiiki-ikou",
+  "group": "C",
+  "position": null,
+  "impressions": null,
+  "clicks": null,
+  "goal": "採用への接続（仕事の記事への内部リンク）",
+  "mainQuery": "",
+  "oldTitle": "部活動の地域移行はどうなった？「地域展開」への言い換えと令和8年度からの6年間",
+  "newTitle": "部活動の地域移行はどうなった？「地域展開」への言い換えと令和8年度からの6年間",
+  "changes": [
+    "本文の『よくある質問』の前に「この分野の仕事」の囲みを足し、仕事の記事へ内部リンクを張った（chiiki-club-shidousha／kyouin-menkyo-zaitaku-work）",
+    "題名・説明文は変えていない",
+    "更新日（dateModified・article:modified_time・c-postTimes__modified）を今日にそろえた"
+  ]
+}

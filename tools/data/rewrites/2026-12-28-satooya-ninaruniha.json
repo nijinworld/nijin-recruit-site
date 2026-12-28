@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28",
+  "slug": "satooya-ninaruniha",
+  "group": "C",
+  "position": null,
+  "impressions": null,
+  "clicks": null,
+  "goal": "採用への接続（仕事の記事への内部リンク）",
+  "mainQuery": "",
+  "oldTitle": "里親になるには？4つの種類と登録の流れ｜研修は合計4日程度",
+  "newTitle": "里親になるには？4つの種類と登録の流れ｜研修は合計4日程度",
+  "changes": [
+    "本文の『よくある質問』の前に「この分野の仕事」の囲みを足し、仕事の記事へ内部リンクを張った（kodomo-fukushi-shihou-shigoto／jiritsu-enjo-home）",
+    "題名・説明文は変えていない",
+    "更新日（dateModified・article:modified_time・c-postTimes__modified）を今日にそろえた"
+  ]
+}
