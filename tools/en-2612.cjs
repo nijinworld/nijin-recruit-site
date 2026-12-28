@@ -341,3 +341,6 @@ for (const f of files) {
   if (h !== h0) { fs.writeFileSync(f, h); count.changed++; }
 }
 console.log(count);
+
+// 2026-12-28（ぞの）：どの記事から応募が来たか数えられるように、応募リンクの article_id の付け忘れを必ず直す（tools/applyid-2612.cjs）。
+require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'applyid-2612.cjs'), ...process.argv.slice(2)], { stdio: 'inherit' });

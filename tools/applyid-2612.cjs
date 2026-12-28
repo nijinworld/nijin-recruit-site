@@ -7,6 +7,7 @@
 // この道具は、ページの中の応募リンク（studio.nijin.app/recruit/apply）のうち article_id が無いものに、
 // そのページのスラッグを article_id として足します。utm_* はそのまま残します。
 // 何も付いていない応募リンク（横の列）には utm_* も足します。何度動かしても同じ結果です。
+// 2026-12-28：新しい記事のメニューに付け忘れが出ていたので、cta-2612・en-2612 のあとに必ず一緒に動くようにした。付け忘れは check-site が「だめ」にする。
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'site');
 const APPLY = 'https://studio.nijin.app/recruit/apply';
@@ -34,9 +35,9 @@ function fix(html, slug) {
   return { out, n };
 }
 
-const only = process.argv[2];
+const only = process.argv.slice(2);
 let files = walk(ROOT).filter(f => f.endsWith('index.html'));
-if (only) files = [path.join(ROOT, only, 'index.html')];
+if (only.length) files = only.map(s => path.join(ROOT, s, 'index.html'));
 let pages = 0, links = 0;
 for (const f of files) {
   if (!fs.existsSync(f)) { console.error('ありません:', f); process.exitCode = 1; continue; }
