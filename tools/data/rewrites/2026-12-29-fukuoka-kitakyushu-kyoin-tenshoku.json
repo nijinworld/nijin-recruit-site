@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-29",
+  "slug": "fukuoka-kitakyushu-kyoin-tenshoku",
+  "group": "rankup-1100",
+  "position": 7.6,
+  "impressions": 2155,
+  "clicks": 19,
+  "goal": "3位以内",
+  "mainQuery": "福岡県教員採用試験 倍率／福岡市 教員採用試験 倍率／北九州市 教員採用試験 倍率",
+  "oldTitle": "福岡県教員採用試験の倍率は約2.5倍｜福岡市・北九州市との違いと校種別の表",
+  "newTitle": "福岡県教員採用試験の倍率は約2.5倍｜福岡市・北九州市との違いと校種別の表",
+  "oldDescription": "福岡県教員採用試験の倍率は約2.5倍、小学校は約1.3倍です（令和9年度採用・2026年実施の志願者÷二次合格者）。校種別の表、福岡市と北九州市の最新の発表、採用が別々の3つの教育委員会の比較、受け直しや転職の道を公式の資料で整理しました。",
+  "newDescription": "福岡県教員採用試験の倍率は約2.5倍、小学校は約1.3倍です（令和9年度採用・2026年実施の志願者÷二次合格者）。校種別の表、福岡市と北九州市の最新の発表、採用が別々の3つの教育委員会の比較、受け直しや転職の道を公式の資料で整理しました。",
+  "changes": [
+    "3章に h3「福岡市教員採用試験の倍率｜令和9年度の校種別」と表を足した（福岡市教育委員会の志願者数・名簿登載者数の PDF から、受験者数÷名簿登載者数を校種ごとに計算。全体約4.2倍・小学校約4.0倍・中学校約4.3倍）",
+    "3章に h3「中学校の教科別の倍率｜福岡県と福岡市」と表を足した（県の志願状況 資料1〔志願者数÷採用予定数〕と市の名簿登載者数。保健体育・社会が高く、理科・技術は低い）",
+    "よくある質問に「福岡市の教員採用試験の倍率は？」を足した",
+    "1章の案内の文に「教員の転職」で kyouin-tenshoku-guide へのリンクを足した",
+    "NIJIN の報酬・選考の書き方は古い形が無いことを確かめた（報酬の記載なし。8人のクラス・週3日から・業務委託は募集ページと同じ）",
+    "題名・説明文は変えていない。更新日を今日にそろえた",
+    "リンク元：kyouin-uturn-tenshoku・aichi-nagoya-kyoin-tenshoku・chiba-kyoin-tenshoku",
+    "出典：https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoshokuin/ed/documents/02shigan_tousai_ALL.pdf https://www.pref.fukuoka.lg.jp/uploaded/life/828659_62967527_misc.pdf https://www.pref.fukuoka.lg.jp/site/kyouiku/saiyousigan10.html https://www.mext.go.jp/a_menu/shotou/senkou/1416039_00013.html"
+  ],
+  "linkFrom": [
+    "kyouin-uturn-tenshoku",
+    "aichi-nagoya-kyoin-tenshoku",
+    "chiba-kyoin-tenshoku"
+  ]
+}
