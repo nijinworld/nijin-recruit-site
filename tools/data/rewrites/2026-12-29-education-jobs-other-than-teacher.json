@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-29",
+  "slug": "education-jobs-other-than-teacher",
+  "group": "rankup-1100",
+  "position": 6.7,
+  "impressions": 2932,
+  "clicks": 83,
+  "goal": "A（3位以内）",
+  "mainQuery": "教育関係 仕事 教師以外",
+  "oldTitle": "資格なしで教育に関わる仕事15選｜未経験から始める道と資格早見表",
+  "newTitle": "資格なしで教育に関わる仕事15選｜未経験から始める道と資格早見表",
+  "changes": [
+    "2章に h3「学校で働く、教員以外の仕事｜法令で決まっている8つの職」と答えの段落・横に動かせる表（事務職員・SC・SSW・ICT支援員・特別支援教育支援員・教員業務支援員・医療的ケア看護職員・部活動指導員）を足した。「学校で働く 教員以外」（31表示・6.5位）向け。条文は e-Gov で確認",
+    "その下から gakushu-shienin-towa・kyouin-menkyo-nashi-shigoto・「教員の転職」で kyouin-tenshoku-guide へリンク",
+    "よくある質問に「学校で働く、教員以外の仕事には何がありますか？」を1問",
+    "最終更新日・更新日の表示を2026年12月29日に",
+    "題名・説明文は変えていない"
+  ],
+  "linkFrom": [
+    "kodomo-shigoto-seishain",
+    "futoko-personal-support-shigoto",
+    "shouninzu-kyouiku-shigoto"
+  ]
+}
