@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-31",
+  "slug": "deped-hiring",
+  "group": "C",
+  "position": 25.0,
+  "impressions": 3377,
+  "clicks": 39,
+  "goal": "B（20位以内）",
+  "mainQuery": "deped hiring 2026 / deped hiring 2027",
+  "oldTitle": "DepEd Hiring 2026–2027: 64,530 Posts, Steps and Non-Teaching",
+  "newTitle": "DepEd Hiring 2026–2027: 64,530 Posts to Fill, Steps, Ranking",
+  "oldDescription": "DepEd hiring 2026–2027 at a glance: 32,916 new teacher posts, 64,530 to fill in 2027, the DO 7 steps and 100-point ranking, plus non-teaching staff jobs.",
+  "newDescription": "DepEd hiring 2026–2027: ₱31.220 billion to fill 64,530 authorised posts, the DO 7 steps, the 100-point ranking, non-teaching jobs, and where the 2027 budget stands.",
+  "changes": [
+    "題名の「64,530 Posts」を「64,530 Posts to Fill」に直した（新しく作る枠ではなく、すでにある枠を埋める数なので）",
+    "題名に「Ranking」を入れた（100点の順位づけで検索する人を拾うため）",
+    "説明文を、2027年度予算がどうなっているかから書き出す形に変えた",
+    "書き出しに「2026年12月31日時点でまだ法律ではない」の1文を足した",
+    "「Where the 2027 budget stands, as of 31 December 2026」の囲みを新設（12/23に両院が可決・大統領のもとにある・12/29の予算長官の発言）",
+    "FAQ「Will there be DepEd hiring in 2027?」に、いまの状況を足した",
+    "出典にDBMの12/23と12/29の発表を2本足した"
+  ]
+}
