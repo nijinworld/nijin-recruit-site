@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-31",
+  "slug": "how-to-become-a-paraprofessional",
+  "group": "C",
+  "position": 20.7,
+  "impressions": 95,
+  "clicks": 0,
+  "goal": "B（20位以内）",
+  "mainQuery": "how to become a paraprofessional / paraprofessional requirements by state",
+  "oldTitle": "How to Become a Paraprofessional: Requirements by State",
+  "newTitle": "How to Become a Paraprofessional: Test Scores and Rules by State",
+  "oldDescription": "How to become a paraprofessional in the US: Title I rules, the ParaPro test, Texas, Georgia and Illinois requirements, BLS pay for 2025 and routes to teaching.",
+  "newDescription": "How to become a paraprofessional: pick your route, see ParaPro and ParaPathways passing scores by state, rules in 12 states, and what changes after August 2027.",
+  "changes": [
+    "見出しの順番を作り直した（自分に合う道 → 手順 → 合格点 → 州の決まり → 国の決まり → 仕事内容）",
+    "約40の州の合格点の表を新しく足した",
+    "州の決まりの表を、確かめられた3州から12州に増やした",
+    "試験が ParaPro から ParaPathways に変わることを足した",
+    "0だった図解を3つにした",
+    "FAQを足した（カリフォルニア・合格点・試験の終わり）"
+  ]
+}
