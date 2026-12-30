@@ -126,6 +126,17 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   // 印が無いと、その記事から来た応募が「参照ページ不明」になる（2026-12-28 ぞの）
   const noId = [...h.matchAll(/href="https:\/\/studio\.nijin\.app\/recruit\/apply([^"]*)"/g)].filter(m => !/[?&;]article_id=[^&"]/.test(m[1])).length;
   if (noId) add('応募リンクに article_id が無い（node tools/applyid-2612.cjs で直る）', rel, `${noId}か所`);
+  // 印は「有るか」だけでなく「中身が正しいか」も見る（2026-12-30 せれてぃー）。
+  // 募集要項のページの応募ボタンに article_id=employment%7Cother のような値が 435本 残っていて、
+  // Studio 側で記事を照合できていませんでした。スラッグ以外の字が入っていたら「だめ」にします。
+  for (const m of h.matchAll(/href=(["'])https:\/\/studio\.nijin\.app\/recruit\/apply([^"']*)\1/g)) {
+    const v = (m[2].match(/[?&;](?:amp;|#038;)?article_id=([^&"']*)/) || [])[1];
+    if (!v) continue;
+    let d = v; try { d = decodeURIComponent(v); } catch {}
+    // カテゴリのスラッグには日本語が入る（category/子育て中 など）ので、字の種類では見ない。
+    // 壊れ方は「|」から後ろに職種の名前の作りかけが付くこと。これだけを「だめ」にします。
+    if (/[|\s]/.test(d)) add('応募リンクの article_id の中身が正しくない（node tools/applyid-2612.cjs で直る）', rel, d);
+  }
   for (const m of h.matchAll(/\b(?:href|src|data-src)=["'](\/[^"'\s]*)["']/g)) {
     if (m[1].startsWith('//')) continue;
     if (!resolves(m[1])) add('リンク切れ（サイトの中）', rel, m[1]);
