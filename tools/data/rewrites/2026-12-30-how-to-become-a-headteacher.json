@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-30",
+  "slug": "how-to-become-a-headteacher",
+  "group": "C",
+  "position": 25.8,
+  "impressions": 101,
+  "clicks": 0,
+  "goal": "B（20位以内）",
+  "mainQuery": "how to become a headteacher（ページ×キーワードの表が無いため、題名から推定。順位は2026-12-20〜26の7日間）",
+  "oldTitle": "How to Become a Head Teacher in the UK: Steps, NPQH and 2026 Pay",
+  "newTitle": "How to Become a Headteacher: 5 Steps, Years and Salary 2026",
+  "oldDescription": "How to become a head teacher (headteacher) in the UK, step by step: from teacher to deputy head, whether you need the NPQH, Scotland's rules and 2026 pay.",
+  "newDescription": "How to become a headteacher in the UK in 5 steps: how many years it takes (18 to 21 in England), 2026/27 salary by school size, and whether you need the NPQH.",
+  "changes": [
+    "見出しの順番を作り直した：5つのステップ → 何年かかるか → 給料 → 仕事の中身 → 4つの国の決まり",
+    "「何年かかるか」の見出しを足した（教育省の報告書。小学校18年・中学校以上21年の中央値）",
+    "「校長の1日の仕事」と「続けている人の割合」を足した",
+    "図解を2つ足した：役職までの年数の横棒、先生と校長の仕事の比べ方",
+    "年数・給料・資格の質問を足し、FAQ の構造化データを入れた",
+    "題名に「5 Steps, Years and Salary」を入れ、つづりを検索の多い headteacher にそろえた"
+  ]
+}
