@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-31",
+  "slug": "deped-promotion",
+  "group": "B",
+  "position": 5.4,
+  "impressions": 8375,
+  "clicks": 46,
+  "goal": "A（4位以内）",
+  "mainQuery": "deped promotion",
+  "oldTitle": "DepEd Promotion 2026: Teacher I to VII, Salary Grades and Rules",
+  "newTitle": "DepEd Promotion 2027: Teacher I to VII, Salary Grades and Rules",
+  "oldDescription": "DepEd promotion in 2026: reclassification vs natural vacancy, the 3 salary grade rule, requirements from Teacher II to VII and Master Teacher, and the DepEd Orders behind them.",
+  "newDescription": "DepEd promotion in 2027: reclassification vs natural vacancy, the 3 salary grade rule, requirements from Teacher II to VII and Master Teacher, the salary grades, and the DepEd Orders behind them.",
+  "changes": [
+    "題名・説明文・見出しの「2026」を「2027」に（法令の年と給料の施行日はそのまま）",
+    "給料の金額5つを DBM NBC 601 の Annex A（原本のスキャン）で1つずつ確かめた。すべて一致",
+    "「これは第3段階の金額で、2027年度に第4段階がある」の囲みを新設（EO 64 s.2024 第5条）",
+    "FAQ「Will teacher salaries change in 2027?」を1問足した",
+    "図解の見出しを「The DepEd ladder in 2026」から「effective 1 January 2026」に（いつから有効かが分かるように）"
+  ],
+  "verified": {
+    "source": "DBM National Budget Circular No. 601, 22 January 2026, Annex A（第3段階・2026年1月1日から）",
+    "SG18": 53818,
+    "SG19": 59153,
+    "SG20": 66052,
+    "SG21": 73303,
+    "SG22": 81796,
+    "note": "EO 64 s.2024 第5条：更新後の給料表は FY2024〜FY2027 の4段階で実施。2027年度の金額は確かめられなかったので書いていない。"
+  }
+}
