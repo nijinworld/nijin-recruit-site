@@ -37,14 +37,23 @@ const MIGRATION_DATES = ['2026-12-06', '2026-12-07'];  // WordPress から写し
 const CTR_LOG_DIR = path.join(__dirname, 'data', 'ctr');   // 題名・説明文だけ直した記録（本文のリライトとは別に数える）
 const CTR_COOLDOWN_DAYS = 14;  // 題名・説明文を直してから、次に直すまで何日あけるか
 const CTR_MIN_IMPRESSIONS = 2000;  // 表示回数がこれ未満の記事は、題名を直しても拾える数が少ないので選ばない
+// 2026-12-31：11位以下（検索結果の2ページ目）の記事は --ctr では選びません。
+// 2ページ目はそもそも人が見に行かないので CTR が低いのは当たり前で、原因は題名ではなく順位です。
+// 例：/pbb-deped/ は11位・CTR 0.08%。題名を直しても拾えません。先に順位を上げる側（--b/--c）の仕事です。
+const CTR_MAX_POSITION = 10;
 
 // 順位は高いのにクリックされない理由が「題名」ではなく「検索した人の目的と記事が合っていない」ページ。
 // 題名を直しても拾えないので、--ctr では選びません。
 // 調べ方：サーチコンソールのクエリ別を見て、表示回数の多いクエリがその記事の話題と違っていたら、ここに足す。
 // 2026-12-30 時点：/kyouin-fuyu-bonus/ は表示 370,300 のうち約 170,000 が「公務員 ボーナス」「冬のボーナス いつ」など
 //   教員と関係ない検索でした（同じ記事でも「教員 ボーナス 冬」では CTR 11.0%）。
+// 2026-12-31 時点：/shumu-kyouyu-towa/ は表示 29,876・CTR 1.06%。「主務教諭とは」（表示252）では CTR 7.1%、
+//   「主務教諭」（表示245）では 6.1% ですが、表示の大半は「令和8年度 東京都公立学校 主任教諭 選考 合格者 名簿」
+//   （表示2,747・CTR 0.7%）「主任教諭選考 令和8年度」（表示2,311・CTR 1.4%）など、別の階級（主任教諭・主幹教諭）の
+//   選考結果を探している検索でした。合格発表を探している人は、用語の解説記事を開きません。
 const MISMATCH_SLUGS = new Set([
   'kyouin-fuyu-bonus',
+  'shumu-kyouyu-towa',
 ]);
 
 const args = process.argv.slice(2);
@@ -155,7 +164,8 @@ const pick = (g, n) => list.filter(x => x.group === g && usable(x)).sort((a, b) 
 // --ctr：題名と説明文だけを直して、取りこぼしクリックを拾う。本文は変えないので、
 // 本文のリライトのお休み期間（30日）とは別に数える（CTR_COOLDOWN_DAYS）。
 const ctrUsable = x => !isInterview(x.slug) && !skip.has(x.slug) && !ctrRecent.has(x.slug)
-  && !MISMATCH_SLUGS.has(x.slug) && x.impressions >= CTR_MIN_IMPRESSIONS && x.ctr < targetCtr;
+  && !MISMATCH_SLUGS.has(x.slug) && x.impressions >= CTR_MIN_IMPRESSIONS && x.ctr < targetCtr
+  && x.position > 0 && x.position <= CTR_MAX_POSITION;
 const pickCtr = n => list.filter(ctrUsable).sort((a, b) => b.headroom - a.headroom).slice(0, n)
   .map(x => ({ ...x, goal: `CTR ${targetCtr}%（いま ${x.ctr}%）`, work: '題名と説明文だけ' }));
 
@@ -180,7 +190,8 @@ const results = log.map(e => { const now = bySlug.get(e.slug); return { slug: e.
 const skippedByEdit = list.filter(x => editedRecently(x.modified) && !recent.has(x.slug)).map(x => `${x.slug}（更新日 ${x.modified}）`);
 const byLang = {};
 for (const x of list) byLang[x.lang] = (byLang[x.lang] || 0) + 1;
-const headroomTotal = list.filter(x => !MISMATCH_SLUGS.has(x.slug) && x.impressions >= CTR_MIN_IMPRESSIONS)
+const headroomTotal = list.filter(x => !MISMATCH_SLUGS.has(x.slug) && x.impressions >= CTR_MIN_IMPRESSIONS
+    && x.position > 0 && x.position <= CTR_MAX_POSITION)
   .reduce((a, x) => a + x.headroom, 0);
 const out = { date: today.toISOString().slice(0, 10), mode: ctrMode ? 'ctr' : 'rank', counts, byLang,
   headroomTotal, targetCtr, picked, results, skippedByEdit };
