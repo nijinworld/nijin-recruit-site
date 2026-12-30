@@ -1,5 +1,8 @@
 // 検索順位を見て、その日にリライトする記事を選ぶ道具（2026-12-08）。
 //   node tools/rewrite-pick.cjs <ページの順位の表.json> [ページ×キーワードの表.json] [--b 2] [--c 2] [--skip スラッグ,スラッグ] [--all]
+//   node tools/rewrite-pick.cjs <表.json> --ctr 4            ← 題名・説明文だけ直して、取りこぼしクリックを拾う
+//   --lang ja,en,es   どの言語の記事を対象にするか（はじめから3つとも。ja だけにしたいときは --lang ja）
+//   --target 3        --ctr のときの目標CTR（%）。表示回数 ×（目標CTR − 今のCTR）が大きい順に選ぶ
 //
 // 順位の分け方（Google サーチコンソールの「平均掲載順位」。小数は四捨五入）：
 //   A … 1〜4位
@@ -7,7 +10,9 @@
 //   C … 21位より下 → リライトして B（20位以内）へ
 //
 // 選び方：
-//   - 日本語の記事だけ（応募の案内 nj-cta2612 が入っている記事＝日本語の記事）。
+//   - 日本語・英語・スペイン語の記事（日本語は応募の案内 nj-cta2612、英語とスペイン語は njg- が入っている記事）。
+//     2026-12-30 まで日本語だけでした。英語・スペイン語のページは njg- なので道具から見えておらず、
+//     11〜29位・表示回数が数千あるページが手つかずで残っていました（10万UU を目指すため対象に入れました）。
 //   - インタビューの記事（interview-… と、下の INTERVIEW_SLUGS）は、本人の言葉なので選ばない。
 //   - この30日のうちにリライトした記事（tools/data/rewrites/<日付>-<スラッグ>.json。1本＝1ファイル）と、--skip の記事（PR を出してまだマージされていない記事）は選ばない。
 //   - 記事の中の「更新日」（ld+json の dateModified）がこの7日のうちの記事も選ばない。
@@ -29,11 +34,27 @@ const LOG_DIR = path.join(__dirname, 'data', 'rewrites');
 const COOLDOWN_DAYS = 30;      // 記録ファイルに残っているリライトから、何日あけるか
 const RECENT_EDIT_DAYS = 7;    // 記事の「更新日」から、何日あけるか（記録が無いリライトも外すため）
 const MIGRATION_DATES = ['2026-12-06', '2026-12-07'];  // WordPress から写した日（リライトではない）
+const CTR_LOG_DIR = path.join(__dirname, 'data', 'ctr');   // 題名・説明文だけ直した記録（本文のリライトとは別に数える）
+const CTR_COOLDOWN_DAYS = 14;  // 題名・説明文を直してから、次に直すまで何日あけるか
+const CTR_MIN_IMPRESSIONS = 2000;  // 表示回数がこれ未満の記事は、題名を直しても拾える数が少ないので選ばない
+
+// 順位は高いのにクリックされない理由が「題名」ではなく「検索した人の目的と記事が合っていない」ページ。
+// 題名を直しても拾えないので、--ctr では選びません。
+// 調べ方：サーチコンソールのクエリ別を見て、表示回数の多いクエリがその記事の話題と違っていたら、ここに足す。
+// 2026-12-30 時点：/kyouin-fuyu-bonus/ は表示 370,300 のうち約 170,000 が「公務員 ボーナス」「冬のボーナス いつ」など
+//   教員と関係ない検索でした（同じ記事でも「教員 ボーナス 冬」では CTR 11.0%）。
+const MISMATCH_SLUGS = new Set([
+  'kyouin-fuyu-bonus',
+]);
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); if (i < 0) return def; const v = args[i + 1]; args.splice(i, 2); return v; };
 const nB = Number(opt('--b', 2)), nC = Number(opt('--c', 2));
 const skip = new Set(String(opt('--skip', '')).split(',').map(s => s.trim()).filter(Boolean));
+const ctrMode = args.includes('--ctr') ? true : false; if (ctrMode) args.splice(args.indexOf('--ctr'), 1);
+const nCtr = Number(opt('--ctr-n', 4));
+const targetCtr = Number(opt('--target', 3));
+const langs = String(opt('--lang', 'ja,en,es')).split(',').map(s => s.trim()).filter(Boolean);
 const all = args.includes('--all'); if (all) args.splice(args.indexOf('--all'), 1);
 const [pagesFile, queriesFile] = args;
 if (!pagesFile) { console.error('使い方：node tools/rewrite-pick.cjs <ページの順位の表.json> [ページ×キーワードの表.json] [--b 2] [--c 2] [--skip a,b]'); process.exit(2); }
@@ -80,9 +101,14 @@ function readArticle(slug) {
   const f = path.join(ROOT, slug, 'index.html');
   if (!fs.existsSync(f)) return null;
   const h = fs.readFileSync(f, 'utf8');
-  if (!/<html lang="ja"/.test(h) || !h.includes('nj-cta2612:top:start')) return null;
+  const lm = h.match(/<html lang="([a-z]{2})"/);
+  const lang = lm ? lm[1] : null;
+  if (!lang || !langs.includes(lang)) return null;
+  // 記事かどうかの見分け：日本語は nj-cta2612（cta-2612.cjs が入れる）、英語・スペイン語は njg-（en-2612.cjs が入れる）
+  const isArticle = lang === 'ja' ? h.includes('nj-cta2612:top:start') : h.includes('njg-');
+  if (!isArticle) return null;
   const m = h.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
-  return { modified: m ? m[1] : null };
+  return { modified: m ? m[1] : null, lang };
 }
 // 記事の「更新日」がこの7日のうちか（＝ごく最近リライトされたか）。写した日（MIGRATION_DATES）は数えない。
 function editedRecently(modified) {
@@ -96,7 +122,10 @@ for (const p of pages.values()) {
   const art = readArticle(p.slug);
   if (!art) continue;
   const position = Math.round(p.posSum / p.impressions * 10) / 10;
-  list.push({ slug: p.slug, group: group(position), position, impressions: p.impressions, clicks: p.clicks, modified: art.modified, url: `https://recruit.nijin.co.jp/${p.slug}/` });
+  const ctr = p.impressions ? Math.round(p.clicks / p.impressions * 10000) / 100 : 0;
+  // 取りこぼしクリック＝表示回数 ×（目標CTR − 今のCTR）。「あと何クリック拾えるか」の見積もり。
+  const headroom = Math.max(0, Math.round(p.impressions * (targetCtr - ctr) / 100));
+  list.push({ slug: p.slug, lang: art.lang, group: group(position), position, impressions: p.impressions, clicks: p.clicks, ctr, headroom, modified: art.modified, url: `https://recruit.nijin.co.jp/${p.slug}/` });
 }
 const counts = { A: 0, B: 0, C: 0 };
 for (const x of list) counts[x.group]++;
@@ -112,11 +141,25 @@ const INTERVIEW_SLUGS = new Set([
   "note-2",            // NIJIN CROSS TALK｜ママ先生が語るニジアカという働き方
 ]);
 const isInterview = slug => /^interview-/.test(slug) || INTERVIEW_SLUGS.has(slug);
+
+// 題名・説明文だけ直した記録（本文のリライトとは別の引き出し）
+const ctrLog = fs.existsSync(CTR_LOG_DIR)
+  ? fs.readdirSync(CTR_LOG_DIR).filter(f => f.endsWith('.json'))
+      .map(f => ({ date: f.slice(0, 10), slug: f.slice(11, -5) }))
+  : [];
+const ctrRecent = new Set(ctrLog.filter(e => (today - new Date(e.date)) / 864e5 < CTR_COOLDOWN_DAYS).map(e => e.slug));
 const usable = x => !isInterview(x.slug) && !recent.has(x.slug) && !skip.has(x.slug) && !editedRecently(x.modified);
 const score = x => x.impressions / x.position;
 const pick = (g, n) => list.filter(x => x.group === g && usable(x)).sort((a, b) => score(b) - score(a)).slice(0, n)
   .map(x => ({ ...x, goal: g === 'B' ? 'A（4位以内）' : 'B（20位以内）' }));
-const picked = [...pick('B', nB), ...pick('C', nC)];
+// --ctr：題名と説明文だけを直して、取りこぼしクリックを拾う。本文は変えないので、
+// 本文のリライトのお休み期間（30日）とは別に数える（CTR_COOLDOWN_DAYS）。
+const ctrUsable = x => !isInterview(x.slug) && !skip.has(x.slug) && !ctrRecent.has(x.slug)
+  && !MISMATCH_SLUGS.has(x.slug) && x.impressions >= CTR_MIN_IMPRESSIONS && x.ctr < targetCtr;
+const pickCtr = n => list.filter(ctrUsable).sort((a, b) => b.headroom - a.headroom).slice(0, n)
+  .map(x => ({ ...x, goal: `CTR ${targetCtr}%（いま ${x.ctr}%）`, work: '題名と説明文だけ' }));
+
+const picked = ctrMode ? pickCtr(nCtr) : [...pick('B', nB), ...pick('C', nC)];
 
 // 3. 選んだ記事のキーワード
 if (queriesFile) {
@@ -135,6 +178,11 @@ const results = log.map(e => { const now = bySlug.get(e.slug); return { slug: e.
   .sort((a, b) => a.date < b.date ? 1 : -1);
 
 const skippedByEdit = list.filter(x => editedRecently(x.modified) && !recent.has(x.slug)).map(x => `${x.slug}（更新日 ${x.modified}）`);
-const out = { date: today.toISOString().slice(0, 10), counts, picked, results, skippedByEdit };
+const byLang = {};
+for (const x of list) byLang[x.lang] = (byLang[x.lang] || 0) + 1;
+const headroomTotal = list.filter(x => !MISMATCH_SLUGS.has(x.slug) && x.impressions >= CTR_MIN_IMPRESSIONS)
+  .reduce((a, x) => a + x.headroom, 0);
+const out = { date: today.toISOString().slice(0, 10), mode: ctrMode ? 'ctr' : 'rank', counts, byLang,
+  headroomTotal, targetCtr, picked, results, skippedByEdit };
 if (all) out.all = list.sort((a, b) => a.position - b.position);
 console.log(JSON.stringify(out, null, 2));
