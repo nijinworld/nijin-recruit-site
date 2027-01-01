@@ -1,0 +1,21 @@
+{
+  "date": "2027-01-01",
+  "slug": "how-to-become-a-teacher-in-india",
+  "group": "B",
+  "position": 5.1,
+  "impressions": 7270,
+  "clicks": 24,
+  "goal": "A（4位以内）",
+  "mainQuery": "how to become a teacher in india",
+  "oldTitle": "Teacher Education in India: B.Ed vs D.El.Ed, CTET and Steps",
+  "newTitle": "How to Become a Teacher in India: NCTE Rules, B.Ed and CTET",
+  "oldDescription": "NCTE teacher qualification in India: D.El.Ed for Classes 1-5, B.Ed for 6-8 and up, CTET or state TET (60% to pass, valid for life), ITEP and routes after 12th.",
+  "newDescription": "How to become a teacher in India: D.El.Ed for Classes 1-5, B.Ed for 6-8 and up, CTET or state TET (60% to pass, valid for life), and the routes after 12th.",
+  "changes": [
+    "題名に主役の検索語「How to Become a Teacher in India」を入れた（前の題名にはこの言葉が1つも入っていなかった）",
+    "説明文も同じ書き出しにそろえた",
+    "本文・数字は変えていない（インドの公式サイトで新しい数字を確かめられなかったため）",
+    "題名が3通りに分かれていた（title／h1／一覧用）ので1つにそろえた"
+  ],
+  "note": "5.1位なのにCTR 0.33%。本文とFAQは『how to become a teacher in india』にきちんと答えているのに、題名だけがその言葉を持っていなかった。共食いする記事は無い（この言葉で始まる記事は他に無し）。"
+}
