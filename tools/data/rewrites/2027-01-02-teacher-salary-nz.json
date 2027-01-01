@@ -1,0 +1,34 @@
+{
+  "date": "2027-01-02",
+  "slug": "teacher-salary-nz",
+  "lang": "en",
+  "group": "B",
+  "position": 7.3,
+  "impressions": 7423,
+  "clicks": 29,
+  "ctr": "0.39%",
+  "goal": "A（4位以内）",
+  "mainQuery": "teacher salary nz",
+  "oldTitle": "Teacher Salary NZ 2026: Pay Scale from $62,862 to $105,686",
+  "newTitle": "Teacher Salary NZ 2027: $64,119 to $107,886 from 28 January",
+  "oldH1": "Teacher Pay Scale NZ 2026: $62,862 to $105,686 by Step",
+  "newH1": "Teacher Salary NZ 2027: $64,119 to $107,886 from 28 January",
+  "oldDescription": "Teacher salary NZ 2026: the pay scale from $62,862 (step 1) to $105,686 (step 10), your starting step, primary vs secondary units, hourly and relief pay.",
+  "newDescription": "Teacher salary NZ 2027: on 28 January the pay scale rises to $64,119 (step 1) and $107,886 (step 10). Your starting step, primary vs secondary units, hourly and relief pay.",
+  "changes": [
+    "題名が2026年のままで、h1とも別の文言だった（title/og/headline/パンくず/h1 の5種7か所を1つにそろえた）",
+    "いちばん上に「What changes on 28 January 2027」の囲みを追加：ステップ1 $62,862→$64,119、ステップ10 $105,686→$107,886、小学校の unit $5,100→$5,250",
+    "リード文を、1月28日に変わることと、27日までの金額の両方を書く形に",
+    "給料表の列見出し「2026 rate」を、小学校・中等それぞれの発効日がわかる書き方に",
+    "FAQ「What is the teacher salary in NZ in 2026?」を2027に。答えの金額も2027年の表に合わせた",
+    "FAQ「starting salary」の資格グループ別の金額も2027年の表を先に書いた"
+  ],
+  "verified": {
+    "source": "署名済みの労働協約2本（PDF）を pdftotext で読んで、全部の金額を照合",
+    "primary": "Primary Teachers’ Collective Agreement 2026-2028, 3.2 Base Salary Scale：列見出しは Rates effective 2 December 2024 / 2 April 2026 / 28 January 2027。ステップ1 $61,329 / $62,862 / $64,119、ステップ10 $103,086 / $105,686 / $107,886",
+    "secondary": "Secondary Teachers’ Collective Agreement 2025-2027（2026-04-20 変更）：列見出しは until 27 January 2026 / 28 January 2026 / 28 January 2027。金額は小学校と同一。本文にも「$105,686 from 28 Jan 2026, increasing to $107,886 from 28 Jan 2027」",
+    "units": "PTCA 3.10.2：1 April 2026まで $4,500／2 April 2026から $5,100／28 January 2027から $5,250／2 October 2028から $5,500。STCA 4.3.2：$5,000、28 January 2026から $5,500",
+    "note": "記事が元から載せていた金額は、すべて原文と一致していた。変えたのは題名まわりと、1月28日の変更の見せ方"
+  },
+  "bodyFactsChanged": false
+}
