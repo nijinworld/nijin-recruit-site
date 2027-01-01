@@ -1,11 +1,14 @@
 # 採用サイトを本番（Cloud Run：nijin-recruit-site）に出す手順。
-# 使い方（main に入ったあと）：
-#   gcloud builds submit --region=global --config=cloudbuild.yaml --substitutions=_TAG=<commitの先頭8文字> .
-# 確認用だけ（本番の住所には出さない）：_TRAFFIC=none と _PREVIEW=pr-<番号> を付ける。
+# ふだんは GitHub の main に入ると .github/workflows/release.yml が自動でこれを動かす（2027-01-01〜）。
+# 手で出すとき：GitHub の Actions → release → 「Run workflow」。main の分を手元から gcloud builds submit しない（二重になる）。
+# 確認用だけ（本番の住所には出さない）：_TRAFFIC=none と _PREVIEW=pr-<番号> を付けて gcloud builds submit。
+# 同じ commit を 2 回ビルドしない：画像がもうあれば作らずに出す。版がもうあれば作らずに流れ先だけ 100% にする。機械は E2_MEDIUM。
 substitutions:
   _TAG: manual
   _TRAFFIC: all
   _PREVIEW: ''
+serviceAccount: projects/nijin-ai-teacher-training/serviceAccounts/site-builder@nijin-ai-teacher-training.iam.gserviceaccount.com
+timeout: 1800s
 options:
   machineType: E2_MEDIUM
   logging: CLOUD_LOGGING_ONLY
@@ -14,12 +17,14 @@ steps:
     id: check
     entrypoint: node
     args: ['tools/check-site.cjs']
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: have-image
+    entrypoint: bash
+    args: ['-c', 'if gcloud artifacts docker images describe asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin-sites/recruit-site:${_TAG} >/dev/null 2>&1; then echo "画像はもうあります。作りません。"; touch /workspace/.have-image; fi']
   - name: gcr.io/cloud-builders/docker
     id: build
-    args: ['build', '-t', 'asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/recruit-site:${_TAG}', '.']
-  - name: gcr.io/cloud-builders/docker
-    id: push
-    args: ['push', 'asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/recruit-site:${_TAG}']
+    entrypoint: bash
+    args: ['-c', 'if [ -f /workspace/.have-image ]; then exit 0; fi; docker build -t asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin-sites/recruit-site:${_TAG} . && docker push asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin-sites/recruit-site:${_TAG}']
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
     id: deploy
     entrypoint: bash
@@ -27,13 +32,19 @@ steps:
       - -c
       - |
         set -e
-        extra=""
-        if [ "${_TRAFFIC}" = "none" ]; then extra="--no-traffic --tag=${_PREVIEW}"; fi
-        gcloud run deploy nijin-recruit-site \
-          --image=asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/recruit-site:${_TAG} \
-          --region=asia-northeast1 --platform=managed \
-          --port=8080 --cpu=1 --memory=1Gi --concurrency=200 \
-          --min-instances=0 --max-instances=5 \
-          --revision-suffix=${_TAG} $extra
-images:
-  - asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/recruit-site:${_TAG}
+        if gcloud run revisions describe nijin-recruit-site-${_TAG} --region=asia-northeast1 >/dev/null 2>&1; then
+          echo "版 nijin-recruit-site-${_TAG} はもうあります。作りません。"
+        else
+          extra=""
+          if [ "${_TRAFFIC}" = "none" ]; then extra="--no-traffic --tag=${_PREVIEW}"; fi
+          gcloud run deploy nijin-recruit-site \
+            --image=asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin-sites/recruit-site:${_TAG} \
+            --region=asia-northeast1 --platform=managed \
+            --port=8080 --cpu=1 --memory=1Gi --concurrency=200 \
+            --min-instances=0 --max-instances=5 \
+            --service-account=site-runtime@nijin-ai-teacher-training.iam.gserviceaccount.com \
+            --revision-suffix=${_TAG} $$extra
+        fi
+        if [ "${_TRAFFIC}" != "none" ]; then
+          gcloud run services update-traffic nijin-recruit-site --region=asia-northeast1 --to-revisions=nijin-recruit-site-${_TAG}=100
+        fi

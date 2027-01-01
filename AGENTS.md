@@ -38,4 +38,4 @@
 1. AI がブランチを作って直し、PR を出す
 2. PR ごとに確認用のページ（Cloud Run のタグ付きの住所）ができる
 3. 採用のリーダーが確認用のページを見て、PR を承認してマージ
-4. main に入ると、自動で recruit.nijin.co.jp に出る
+4. main に入ると、GitHub の自動処理（Actions の release）がチェックして本番に出す（10 分ほど。Cloud Run：nijin-recruit-site）。手で `gcloud builds submit` はしない（二重になる）。Actions が緑なら公開ずみ、赤なら本番は前のまま。赤のときは AI に「Actions の release が赤です。直して」と頼む
