@@ -1,0 +1,23 @@
+{
+  "date": "2027-01-01",
+  "slug": "teacher-workload-philippines",
+  "group": "C",
+  "position": 23.7,
+  "impressions": 2377,
+  "clicks": 4,
+  "goal": "B（20位以内）",
+  "mainQuery": "teacher workload philippines",
+  "oldTitle": "Teacher Workload Philippines: 6+2 Hours and Overload Pay Rules",
+  "newTitle": "Teacher Workload Philippines: 6+2 Hours and Overload Pay Rules",
+  "oldDescription": "DepEd Order 5, s. 2024: an 8-hour day of 6 teaching hours plus 2 ancillary hours. Overload is capped at 2 hours a day and paid at least 25% extra.",
+  "newDescription": "DepEd Order 5, s. 2024: an 8-hour day of 6 teaching hours plus 2 ancillary hours. Overload is capped at 2 hours a day and paid at least 25% extra.",
+  "changes": [
+    "「Who the work moves to: from 5,000 posts to 32,268」の節を新設",
+    "2026年度予算で非教員の職員32,268人分が予算化された事実を足した（DBM 2026年1月5日の発表で確認）。記事は2024年の5,000人で止まっていた",
+    "横棒の図解を1つ足した（5,000 → 32,268）。図解は11個→12個",
+    "「予算がついた＝人が入った、ではない」ことと、deped-hiring への内部リンクを足した",
+    "出典に DBM 2026年1月5日の発表を足した",
+    "題名・説明文・本文のほかの部分は変えていない"
+  ],
+  "note": "23.7位。題名・h1・headline はもともとそろっていて、書き出しも答えから始まっていた。足りなかったのは新しさ。DO 2 s.2024（教員から事務仕事を外す）の実現は、受け皿の職員が何人いるかで決まるのに、その数字が2024年のままだった。"
+}
