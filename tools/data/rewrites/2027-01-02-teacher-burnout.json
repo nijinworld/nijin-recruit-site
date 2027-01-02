@@ -1,0 +1,22 @@
+{
+  "date": "2027-01-02",
+  "slug": "teacher-burnout",
+  "group": "B",
+  "position": 19.7,
+  "impressions": 91,
+  "clicks": 1,
+  "goal": "10位以内（1ページ目）",
+  "mainQuery": "teacher burnout",
+  "oldTitle": "Teacher Burnout: Symptoms, 2026 Statistics and What to Do",
+  "newTitle": "Teacher Burnout: 7 Signs, 2026 Statistics and a 4-Week Plan",
+  "oldDescription": "Teacher burnout explained: WHO's definition, a symptoms self-check, RAND and NCES statistics, causes, steps at school and questions before you quit.",
+  "newDescription": "Teacher burnout: a 7-sign self-check, the 2026 statistics and why the numbers disagree, the main causes, and a 4-week plan to change the work before you quit.",
+  "changes": [
+    "見出しの順番から組み直した（7つのサイン → 意味 → 数字 → 原因 → 4週間の計画）",
+    "最初の3行に、燃え尽きの割合（2025年 53%）を入れた",
+    "「44%・53%・90%はどれが正しいのか」を比べる表を足した",
+    "校長先生へのお願いの文の例と、4週間の計画を足した",
+    "0だった図解を3つにした",
+    "FAQを1問足し、1問を新しくした"
+  ]
+}
